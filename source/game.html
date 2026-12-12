@@ -1493,9 +1493,10 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
-function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent='クリック／タップではじめる';}
+function maouTest1213(){return new URLSearchParams(location.search).get('debug')==='maou';}
+function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent=maouTest1213()?'タップで魔王戦へ　｜　デバッグプレイ':'クリック／タップではじめる';}
 // 遊んでいる間に自分のキャラのモデルが届いたら、その場で箱から本物に替える
 /* MOBILE_LOADING_1117 */
 const MOBILE_DEPS={"stages":{"valley":["tree_pine","tree_oak","jungle_rockspire_1116","rock_big","col_broken","cliff_waterfall","crag_peak","aqueduct","ruin","house2","house","mill","well","stall","warehouse","watchtower","rocktorii","royalbanner"],"dungeon":["tree_pine","tree_oak","gdoor","dunarch","hpillar","htorch","hbanner","hwindow","hstairs","hprops","hrubble","hstatue","dwall","dstairs","portcullis"],"golem":["tree_pine","tree_oak","gdoor","sealdoor","dunarch","hpillar","htorch","hbanner","hwindow","hstairs","hstatue","hrubble","hprops","dwall"],"maou":["tree_pine","tree_oak","gdoor","sealdoor","dunarch","hpillar","htorch","hbanner","hwindow","hstairs","hprops","hstatue","dwall","hrubble"],"town":["tree_pine","tree_oak","jungle_rockspire_1116","house2","house","warehouse","smithy","inn","church","well","stall","logwall","watchtower","royalbanner"],"castle":["tree_pine","tree_oak","jungle_rockspire_1116","castle_wall","castle_tower","castle_keep","castle_gate","castle_wall_burning","siege_tower","kingdom_barracks_1117","war_banner","catapult","house","warehouse","house2","inn","smithy","church","mill","watchtower","royalcastle","royalcastle2","royalbanner"],"sea":["tree_pine","tree_oak","jungle_rockspire_1116","house","house2","warehouse","well","watchtower","lighthouse","seaspire","buoy"],"orcwood":["tree_pine","tree_oak","jungle_rockspire_1116","orctent","logwall","watchtower","wardrum","bonfire","weaponrack","orchut"],"orcfort":["tree_pine","tree_oak","jungle_rockspire_1116","orcfort","logwall","orcwall","siege_tower","orctower","orctent","wardrum","weaponrack","bonfire","watchtower","orchut"],"orcking":["tree_pine","tree_oak","jungle_rockspire_1116","dragonskull","war_banner","orcthrone","orctotem","orctent","logwall","wardrum","bonfire","weaponrack","watchtower","orchut"],"hellgate":["tree_pine","tree_oak","jungle_rockspire_1116","dgate","dtower","dcastle","ruin","lavaspire","bonefence","deadtree","royalbanner","hrubble","tombstones","bonearch","demonhut"],"bonefield":["tree_pine","tree_oak","bonearch","dcastle","tombstones","deadtree","bonefence","royalbanner","ribcage","hrubble","demonhut","bonehut"],"maoujo":["tree_pine","tree_oak","gdoor","dunarch","hpillar","htorch","hbanner","hwindow","hstairs","hbrazier","hstatue","hrubble","dthrone","dtower","lavaspire","bonefence","hprops","demonhut","throne_dais_1117","maou_castle_1116"],"peak":["tree_pine","tree_oak","jungle_rockspire_1116","ruin","dragonskull","skytemple","bonehut"],"dragongrave":["tree_pine","tree_oak","jungle_rockspire_1116","dragonskull","dragonskel","ribcage","ruin","tombstones","deadtree","royalbanner","bonehut"],"dragonking":["tree_pine","tree_oak","jungle_rockspire_1116","dkthrone","obelisk","ruin","dragonskull","dragonskel","royalbanner","bonehut"],"skygate":["tree_pine","tree_oak","skyisle","cloudgate","angelstatue","skytower","ruin","skytemple","skypillar","angelfountain","holycrystal","colonnade","house","skychapel"],"skytemple":["tree_pine","tree_oak","skyisle","skytower","colonnade","angelstatue","skytemple","ruin","skyfort","skypillar","angelfountain","holycrystal","skystairs","house","skychapel"],"archangel":["tree_pine","tree_oak","skyisle","colonnade","angelstatue","ruin","skytemple","skypillar","holycrystal","skytower","house","angelfountain","skychapel"],"coralsea":["tree_pine","tree_oak","jungle_rockspire_1116","house","house2","fishhut","shelltower","coralreef","clam","seaarch","lighthouse","seaspire","buoy"],"deepsea":["tree_pine","tree_oak","jungle_rockspire_1116","shipwreck","searuin","coralreef","clam","shelltower","seaarch","lighthouse","seaspire","buoy","fishhut"],"seaking":["tree_pine","tree_oak","jungle_rockspire_1116","seapalace","shellthrone","shelltower","searuin","coralreef","clam","lighthouse","seaspire","buoy","fishhut"],"p8war":["tree_pine","tree_oak","sandbags","hedgehog","tankwreck","p8battleship","deadtree","p8ruin","p8watertower","p8apart","p8factory","p8shop","military_freight_1117"],"p8robo":["tree_pine","tree_oak","container","neonlamp","cyber_factory_1117","p8tower","p8neonbldg","deb_metal","p8kiosk"],"p8dino":["tree_pine","dino_canopy_small_1116","jungle_rockspire_1116","rock_big","fern","dino_canopy_1116","dino_fern_1116","volcano","volcanic_basalt_1117","p8bones"],"p8anc":["tree_pine","tree_oak","dogu_city_tower_1116","anc_dogutemple"],"p8poly":["tree_pine","tree_oak","poly_cube_district_1117"],"y9town":["tree_pine","tree_oak","jungle_rockspire_1116","y_toro","rocktorii","lavaspire","volcano","y_demonstatue","y_tenshu","y_pagoda","y_machiya1","y_machiya2","y_lanternpole"],"y9castle":["tree_pine","tree_oak","jungle_rockspire_1116","y_toro","y_machiya1","field_cannon_1116","y_pagoda","y_tenshu","y_machiya2"],"y9lord":["tree_pine","tree_oak","jungle_rockspire_1116","y_toro","rocktorii","y_demonstatue","y_tenshu","y_pagoda","y_machiya2","y_lotus","y_bronzebell","y_machiya1"],"fairywood":["fairy_root_bridge_1117","fairy_tree_stair_1117","fairy_root_1117","tree_pine","tree_oak","fairy_treehouse_1117","fairy_treetower_1117","fairy_giantflower_1117","dino_canopy_small_1116","dino_fern_1116","fairy_blossom_1116"],"fairylake":["fairy_flower_bridge_1117","tree_pine","tree_oak","fairy_treehouse_1117","fairy_treetower_1117","fairy_giantflower_1117","fairy_blossom_1116","dino_fern_1116"],"fairypalace":["fairy_hollow_gate_1117","tree_pine","tree_oak","fairy_treehouse_1117","fairy_treetower_1117","fairy_giantflower_1117","fairy_blossom_1116","dino_fern_1116"],"park_entry":["tree_pine","tree_oak","park_generator_1117","park_ferris_wheel_1117","hpillar","park_ironfence_1117","park_ticketbooth_1117","park_rustlamp_1117","dino_fern_1116","park_ruined_facade_1117","park_clockcastle_1117","park_coaster_station_1117","park_carnival_theatre_1117","park_coaster_track_1117","park_coaster_support_1117","orctent","stall"],"park_ride":["tree_pine","tree_oak","park_generator_1117","park_carousel_1117","hpillar","park_ironfence_1117","park_ticketbooth_1117","park_rustlamp_1117","dino_fern_1116","park_ruined_facade_1117","park_clockcastle_1117","park_coaster_station_1117","park_carnival_theatre_1117","park_coaster_track_1117","park_coaster_support_1117","stall","orctent"],"park_control":["tree_pine","tree_oak","park_generator_1117","park_ferris_wheel_1117","park_carousel_1117","hpillar","park_ironfence_1117","park_ticketbooth_1117","park_rustlamp_1117","dino_fern_1116","park_ruined_facade_1117","park_clockcastle_1117","park_coaster_station_1117","park_carnival_theatre_1117","park_coaster_track_1117","park_coaster_support_1117","orctent","stall","p8tower"],"col_gate":["tree_pine","tree_oak","jungle_rockspire_1116","colosseum_seats_1117","anc_villager_crowd_lod_1117","colosseum_arch_1117","portcullis"],"col_trial":["tree_pine","tree_oak","jungle_rockspire_1116","colosseum_seats_1117","anc_villager_crowd_lod_1117","colosseum_arch_1117"],"col_final":["tree_pine","tree_oak","jungle_rockspire_1116","colosseum_seats_1117","anc_villager_crowd_lod_1117","colosseum_arch_1117"]},"characters":{"dragon":["dragon"],"wyvern":["wyvern3","wyvern2"],"ground":["ground2"],"hero":["hero","hero_pegasus_game_1116","pegasus"],"army":["shieldman","soldier","archer","angelarcher","redcap","fishbow","field_cannon_1116"],"golem":["golem"],"orctank":["kingtank","orcking"],"airship":["airship"],"redcap":["redcap","redcap_hawk_game_1116"],"kraken":["kraken2","kraken"],"archangel":["archangel_sacred_1117"],"dragonknight":["wyvern2","blackknight"],"seaking":["seaking_royal_1116"],"bomber":["p8bomber","bomber_modern_bomb","p8fighter"],"maou":["demon"],"ufo":["p8ufo","p8mech"],"gwizard":["wizard","gwizard"],"cube":["cube_module_1117"],"slime":["slime2"],"dragonking":["dragonking_winged_1116"],"necromancer":["skelmage","necrobonehound_1116","skel","skeleton"],"nurarihyon":["nurarihyon","y_origami","y_oni","yokai_lantern_1116","y_firetoad","y_kirin","y_bronzebell"]},"waves":{"valley":[["cstalag","chest","choard","cbones","dunarch","hbrazier","crystalc","bgolem","golem","bgolem2","bigcannon","orctank","slime2","hero","captain","merchant","roardragon","slime","bat","wizard"],["wyvern2","wyvern3","bgolem","golem","bgolem2","slime2","kingtank","orctank","ogre","slime","bat"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bat"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","kingtank","ogre","bat"]],"dungeon":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","goblin","slime","skeleton"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bat","skeleton","goblin","redcap"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","drak","skeleton","goblin"]],"golem":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2"]],"maou":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","sealstone","imp","goblin","skeleton","ogre"],["gdoor","dunarch","hpillar","htorch","hbanner","hwindow","hstairs","hbrazier","hrubble","bgolem","golem","bgolem2","bigcannon","orctank","slime2","demon","imp","anc_darkdemon","dwall","seal_pillar_1117","hstatue"]],"town":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","dknight","shieldman","soldier","archer","field_cannon_1116"],["shieldman","bgolem","golem","bgolem2","bigcannon","orctank","slime2","soldier","archer","field_cannon_1116","catapult","captain","airship","wizard"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","dknight","captain","shieldman","soldier","field_cannon_1116","catapult","airship","wizard"],["dslayer","bgolem","golem","bgolem2","shieldman","bigcannon","orctank","slime2","soldier","field_cannon_1116","airship","dknight","wizard"]],"castle":[["soldier","bgolem","golem","bgolem2","bigcannon","orctank","slime2","dknight","shieldman","archer","field_cannon_1116","catapult","airship"],["bgolem","golem","bgolem2","captain","bigcannon","orctank","slime2","dknight","shieldman","soldier","wizard","airship"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wizard"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","hero","soldier","shieldman","field_cannon_1116","captain","dknight","wizard"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","walker","airship","dknight","field_cannon_1116","shieldman"]],"sea":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","dknight","ship","airship","wizard","archer"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","dknight","ship","airship","wizard"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","battleship","ship","dknight","airship","wizard"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bigairship","airship","dknight","ship","wizard"]],"orcwood":[["orc","bgolem","golem","bgolem2","dogrider"],["hawkrider","bgolem","golem","bgolem2","dogrider","orcknight","orc","troll","ogre","bigcannon","orctank","slime2","redcap"],["orcgeneral","bgolem","golem","bgolem2","ogre","orc","troll","hawkrider","dogrider"]],"orcfort":[["orc","ballista","hawkrider","dogrider"],["orc","ballista","wooddragon","hawkrider","dogrider"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","redcap","gianttank","orcgeneral","troll","orc","hawkrider","dogrider"]],"orcking":[["orc","bgolem","golem","bgolem2","orcgeneral","ogre","bigwolf","troll","hawkrider","dogrider","orctank","ballista"],["orcgeneral","bgolem","golem","bgolem2","ogre","orc","hawkrider","dogrider"],["orcking","bgolem","golem","bgolem2","ogre","orc"]],"hellgate":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","devilsoldier","skeleton","skelmage","imp","ogre","catapult","field_cannon_1116","ballista"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","skelmage","skeleton","devilsoldier","imp","ogre"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","imp","bat","griffin"],["bgolem","golem","bgolem2","ogre","devilsoldier","bigcannon","orctank","slime2","skeleton","skelmage","imp"]],"bonefield":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bigskeleton","skeleton","skelmage","devilsoldier","catapult","field_cannon_1116","ballista"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bigskeleton","skeleton","skelmage","devilsoldier"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","archer","skelmage","skeleton"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","bigskeleton","skeleton","skelmage","devilsoldier"]],"maoujo":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","cerberus","devilsoldier","skeleton","skelmage","catapult","field_cannon_1116","ballista"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","blackknight","skeleton","skelmage"],["bgolem","golem","bgolem2","ogre","bigcannon","orctank","slime2","bigskeleton","skelmage"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","demon","imp","skelmage"]],"peak":[["bgolem","golem","bgolem2","wyvern","bigcannon","orctank","slime2","rival"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","elder"]],"dragongrave":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wyvern","ground2","wyvern2","catapult","field_cannon_1116","icedrake","thundrake","ballista"],["wyvern2","bgolem","golem","bgolem2","wyvern","ground2","bigcannon","orctank","slime2","icedrake"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wyvern","ground2","wyvern2","icedrake","thundrake"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wyvern","ground2","bonedrake"]],"dragonking":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wyvern","bonedrake","ballista"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","wyvern","catapult","field_cannon_1116","bonedrake","thundrake"],["blackknight","bgolem","golem","bgolem2","wyvern"]],"skygate":[["bgolem","golem","bgolem2","angel","angelsword","angelarcher","pegasus","bigcannon","orctank","slime2","griffin","skychariot","dknight","ballista","godballista"],["bgolem","golem","bgolem2","pegasus","bigcannon","orctank","slime2","griffin","angel","angelsword","angelarcher","catapult","field_cannon_1116","skychariot","dknight"],["bgolem","golem","bgolem2","pegasus","angel","angelarcher","angelsword","bigcannon","orctank","slime2","griffin","skychariot","dknight","godballista"]],"skytemple":[["bgolem","golem","bgolem2","angel","angelsword","angelarcher","pegasus","bigcannon","orctank","slime2","griffin","catapult","field_cannon_1116","skychariot","dknight","ballista","godballista"],["bgolem","golem","bgolem2","angelgeneral","angel","pegasus","bigcannon","orctank","slime2","griffin","angelarcher","skychariot","dknight","angelsword","godballista"],["bgolem","golem","bgolem2","angel","pegasus","angelarcher","angelsword","bigcannon","orctank","slime2","griffin","skychariot","dknight","godballista"]],"archangel":[["bgolem","golem","bgolem2","angel","pegasus","angelarcher","angelsword","catapult","field_cannon_1116","skychariot","dknight","ballista","godballista"],["bgolem","golem","bgolem2","pegasus","bigcannon","orctank","slime2","griffin","angel","angelarcher","skychariot","dknight","angelsword","godballista"],["archangel_sacred_1117","bgolem","golem","bgolem2","angel","pegasus","angelarcher","bigcannon","orctank","slime2","griffin","skychariot","dknight","angelsword","archangel","godballista"]],"coralsea":[["bgolem","golem","bgolem2","fishman","fishbow","shark","ogre","crab","leviathan","seaserpent","bigcannon","orctank","slime2","dknight","catapult","field_cannon_1116","slime","ballista"],["bgolem","golem","bgolem2","ogre","crab","fishman","fishbow","shark","leviathan","seaserpent","bigcannon","orctank","slime2","griffin","airship","slime"],["bgolem","golem","bgolem2","ogre","crab","fishman","fishbow","shark","leviathan","seaserpent","bigcannon","orctank","slime2","dknight","griffin"]],"deepsea":[["bgolem","golem","bgolem2","shark","leviathan","seaserpent","fishman","fishbow","bigcannon","orctank","slime2","griffin","catapult","field_cannon_1116","slime","ballista"],["bgolem","golem","bgolem2","bigcannon","orctank","slime2","kraken","leviathan","seaserpent","shark","fishman","fishbow","ogre","crab","dknight","airship"],["bgolem","golem","bgolem2","leviathan","seaserpent","shark","fishman","fishbow","ogre","crab","bigcannon","orctank","slime2","dknight","griffin","airship"]],"seaking":[["bgolem","golem","bgolem2","fishman","fishbow","shark","leviathan","seaserpent","bigcannon","orctank","slime2","dknight","ballista"],["bgolem","golem","bgolem2","ogre","crab","fishman","fishbow","shark","leviathan","seaserpent","bigcannon","orctank","slime2","griffin","airship","catapult","field_cannon_1116","slime"],["bgolem","golem","bgolem2","seakingman","fishman","fishbow","shark","leviathan","seaserpent","bigcannon","orctank","slime2","dknight","griffin","airship"]],"p8war":[["bgolem","golem","bgolem2","p8rifle","field_cannon_1116","p8flak","dknight","p8fighter"],["bgolem","golem","bgolem2","p8tank","p8rifle","dknight","p8fighter","p8bomber"],["bgolem","golem","bgolem2","p8supertank","p8tank","p8rifle","field_cannon_1116","p8flak","dknight","p8fighter"],["bgolem","golem","bgolem2","p8train","p8traincar","p8rifle","dknight","p8fighter"]],"p8robo":[["bgolem","golem","bgolem2","p8robot","p8drone","p8car","p8ufo"],["bgolem","golem","bgolem2","p8mech","p8robot","p8drone","p8futank","p8car","p8ufo"],["bgolem","golem","bgolem2","p8titan","p8robot","p8drone"],["bgolem","golem","bgolem2","p8mothership","p8ufo","p8futank"]],"p8dino":[["bgolem","golem","bgolem2","p8raptor","p8ptera","p8ufo"],["bgolem","golem","bgolem2","p8trike","p8raptor","p8ptera"],["bgolem","golem","bgolem2","p8rex","p8raptor","p8ptera"]],"p8anc":[["bgolem","golem","bgolem2","anc_dogu","anc_haniwa","anc_tribal","anc_dogustatue","anc_dragonfly","anc_doguhead","anc_crow","anc_shaman","anc_haniwabird","anc_wolf"],["bgolem","golem","bgolem2","anc_mammoth","anc_boar","anc_bear","anc_dogu","anc_dragonfly","anc_palanquin","anc_spiritbear","anc_wolf","anc_haniwabird"],["bgolem","golem","bgolem2","anc_sunking","anc_chief","anc_dogu","anc_haniwa","anc_shaman","anc_haniwabird"],["bgolem","golem","bgolem2"]],"p8poly":[["bgolem","golem","bgolem2","p8face"],["bgolem","golem","bgolem2","p8goddess","p8face"],["bgolem","golem","bgolem2"],["bgolem","golem","bgolem2","p8supertank"],["bgolem","golem","bgolem2","p8titan"],["bgolem","golem","bgolem2","p8rex"],["bgolem","golem","bgolem2","anc_sunking"],["bgolem","golem","bgolem2","p8goddess","p8face"]],"y9town":[["bgolem","golem","bgolem2","y_oni","y_clockwork","bat","y_origami","y_samuraihunter","y_tengu","y_ninja","y_karasu","y_oboro"],["bgolem","golem","bgolem2","y_samuraihunter","y_crystalmonk","y_oni","bat","y_origami","y_mikoarcher","y_onmyoji","y_ninjakite","y_warcart"],["bgolem","golem","bgolem2","y_firetoad","y_oni","bat","y_origami","y_samuraihunter","y_onispider","y_tengu","y_karasu"]],"y9castle":[[],[],[]],"y9lord":[["bgolem","golem","bgolem2","y_whitefox","y_kirin","ogre","y_fierywarrior","y_oni","y_samuraihunter","y_kyubi","y_foxsorc","y_karasu"],["bgolem","golem","bgolem2","ogre","y_fierywarrior","y_oni","y_firetoad","y_samuraihunter","bat","y_origami","y_heli","y_gasha","y_tsuchigumo","y_toadlord","y_tengu"],["bgolem","golem","bgolem2","nurarihyon","y_whitefox","y_kirin","y_samuraihunter","y_onisamurai","y_onmyoji","y_karasu","y_ninjakite"]],"fairywood":[["bgolem","golem","bgolem2","angel","anc_tribal"],["fairy_blossom_1116","bgolem","golem","bgolem2","anc_spiritbear","anc_tribal"]],"fairylake":[["bgolem","golem","bgolem2","anc_dragonfly","angel"],["fairy_blossom_1116","bgolem","golem","bgolem2","leviathan","anc_dragonfly"]],"fairypalace":[["bgolem","golem","bgolem2","anc_tribal","angel"],["fairy_blossom_1116","bgolem","golem","bgolem2","p8goddess","angel"]],"park_entry":[["park_marionette_1117","park_toysoldier_1117","park_mascot_1117"],["park_mascot_1117"]],"park_ride":[["park_marionette_1117","park_clown_1117","park_toysoldier_1117","park_android_1117"],["park_clown_1117","park_toysoldier_1117","park_marionette_1117"]],"park_control":[["park_marionette_1117","park_clown_1117","park_toysoldier_1117","park_android_1117","park_mascot_1117"],["park_android_1117","park_toysoldier_1117","park_marionette_1117","park_mascot_1117"]],"col_gate":[["bgolem","golem","bgolem2","bigcannon","orctank","slime2","hero"],["bgolem","golem","bgolem2","ogre","bigcannon","orctank","slime2","soldier","archer"],["bgolem","golem","bgolem2","ogre","bigcannon","orctank","slime2"]],"col_trial":[["golem"]],"col_final":[["blackknight"]]}};
@@ -1900,9 +1901,12 @@ function mobilePrepareGate(ids,valid,canCancel=false){
  });
 }
 
+{const normal=mobileWaveIds;mobileWaveIds=function(i,n){
+ return normal(i,i===3&&n===0&&maouTest1213()?1:n);
+};}
 function mobileStartGame(context,args){
  if(state!=='select')return;
- const i=args[0]??reached,key=charKey,scn=SCN;
+ if(maouTest1213()){CKPT=null;reached=0;args=[3];}const i=args[0]??reached,key=charKey,scn=SCN;
  if(mobileArt.start?.i===i&&mobileArt.start.key===key&&mobileArt.start.scn===scn)return;
  if(location.protocol==='file:'||!THREE.GLTFLoader)return mobileArt.baseStart.apply(context,args);
  mobileArt.titleOpen=true;
@@ -4718,7 +4722,8 @@ function kink(ki,key){let h=0;for(const c of String(key))h=(h*31+c.charCodeAt(0)
 function kpull(ka,kz){try{if(ka.style.display==='none')return;const o=document.createElement('div');o.className='kpaper';
   const c=kz.cloneNode(true);c.removeAttribute('id');const ci=c.querySelector('img');if(ci)ci.removeAttribute('id');const ck=c.querySelector('.kink');if(ck)ck.removeAttribute('id');
   c.style.animation='none';c.style.transform=getComputedStyle(kz).transform;o.appendChild(c);ka.appendChild(o);void o.offsetWidth;o.classList.add('go');setTimeout(()=>o.remove(),900);}catch(e){}}
-function storyImageV2(key){if(/^(park_(entry|ride|control)|col_(gate|trial|final))_1$/.test(key))return 'story/st/'+key+'.jpg?v='+ASSET_V;return 'story/v2/'+key+'.jpg'+(key.startsWith('p8_anc_')?'?v='+ASSET_V:'');}
+function storyImageV2(key){
+ if(storyDragon()&&['maou_burn_1119','maou_ash_1119'].includes(key))return 'story/v2/'+(key.includes('burn')?'defeat':'ashes')+'-1213.webp';if(/^(park_(entry|ride|control)|col_(gate|trial|final))_1$/.test(key))return 'story/st/'+key+'.jpg?v='+ASSET_V;return 'story/v2/'+key+'.jpg'+(key.startsWith('p8_anc_')?'?v='+ASSET_V:'');}
 function kamiShow(){const k=KAMI,sd=k.sl[k.i],n=k.sl.length,last=k.i>=n-1;
   const ka=$('kami'),kz=$('kz'),ki=$('kink'),im=$('stPic'),key=sd.img,idx=k.i;
   const live=$('story').style.display==='flex'&&ka.style.display!=='none'&&!!im.getAttribute('src');
@@ -10516,7 +10521,7 @@ function clearWorld(){document.body.classList.remove('escape-paper-cut');orcWolf
 // 章のはじめの強さ（レベルと強化）を覚えておく。やられても、ページを開き直しても、その章のはじめの強さで続けられる
 let CKPT=null,combo=0,comboT=0,maxCombo=0,best=0;try{best=+localStorage.getItem('dragon_best')||0;}catch(e){}
 function checkpointSkillTier(t){return Number.isFinite(t)?clamp(Math.round(t),1,3):1;}
-function saveGame(){try{localStorage.setItem('dragon_save',JSON.stringify({reached,ck:CKPT,ch:charKey}));}catch(e){}}
+function saveGame(){if(maouTest1213())return;try{localStorage.setItem('dragon_save',JSON.stringify({reached,ck:CKPT,ch:charKey}));}catch(e){}}
 function loadGame(){try{const s=JSON.parse(localStorage.getItem('dragon_save')||'null');if(s&&s.reached>0&&s.reached<STAGES.length){reached=s.reached;CKPT=s.ck||null;return CH[s.ch]?s.ch:null;}}catch(e){}return null;}
 function showCombo(){const el=$('combo');if(combo<3)return;el.innerHTML='<b>'+combo+'</b>コンボ';el.style.opacity=1;el.classList.toggle('big',combo>=30);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
   if(combo===10||combo===30||combo===50||combo===100)banner('🔥 '+combo+' コンボ！',1.4);}
@@ -10525,9 +10530,9 @@ function startGame(from){initAudio();
   score=0;kills=0;bldKills=0;waveWait=0;TS=1;P.sp=C.sp;P.sp2=C.sp2;resetLv();startTime=performance.now();const st=from!==undefined?from:reached;setupStage(st);combo=0;comboT=0;maxCombo=0;$('combo').style.opacity=0;
   if(CKPT&&CKPT.stage===st&&st>0){LV=CKPT.LV;XP=CKPT.XP;UP=Object.assign({},CKPT.UP);score=CKPT.score||0;kills=CKPT.kills||0;bldKills=CKPT.bldKills||0;P.maxHp=Math.round(C.hp*Math.pow(1.15,UP.hp||0));P.hp=P.maxHp;if(charKey==='redcap'||charKey==='dragonking'){const n=Number(UP.pet);UP.pet=Number.isFinite(n)?clamp(Math.trunc(n),0,3):0;}
   for(let i=0;i<(UP.pet||0);i++)addPet();if(CKPT.ch===charKey){if(charKey==='orctank')orcLoad(CKPT);else if(charKey==='ufo')ufoLaserLoad(CKPT);else if(charKey==='cube')Object.assign(P,cubeLoadSkills(CKPT));else if(charKey==='necromancer')Object.assign(P,necroLoadSkills(CKPT));else Object.assign(P,fixedSkillSave([C.sp,C.sp2],CKPT));}}
-  skUI();$('enl').textContent=`⚡ 必殺ゲージ（${SPC()}で必殺技）`;updLvHud();showStory(st);}
+  skUI();$('enl').textContent=`⚡ 必殺ゲージ（${SPC()}で必殺技）`;updLvHud();if(maouTest1213()&&st===3)return openMaou1213();showStory(st);}
 function updSeld(){const b=$('seld'),c=document.querySelector('#cards .card.on')||document.querySelector('#cards .card[data-k="'+charKey+'"]');if(!b||!c)return;const x=c.cloneNode(true);const st=[...x.querySelectorAll('.st')];const w=document.createElement('div');w.className='sts';st.forEach(e=>w.appendChild(e));x.appendChild(w);b.innerHTML=x.innerHTML;}
-function updGo(){setTimeout(updSeld,0);$('go').textContent=reached?`${C.name}で${STAGES[reached].ch}から`:(document.body.classList.contains('honpen')?'物語をはじめる':C.name+'で出撃');$('first').style.display=reached?'inline-block':'none';renderSk();}
+function updGo(){setTimeout(updSeld,0);if(maouTest1213()){$('go').textContent='魔王戦から始める';$('first').style.display='none';return;}$('go').textContent=reached?`${C.name}で${STAGES[reached].ch}から`:(document.body.classList.contains('honpen')?'物語をはじめる':C.name+'で出撃');$('first').style.display=reached?'inline-block':'none';renderSk();}
 // 選んでいるキャラの技3つ（小さな絵・操作・名前・ひとこと）。絵が読めなくても文字だけで分かる
 // 11/16 ふみさん「キャラ選択画面で、変身（上級技）や仲間も表示」
 function skExtra(){try{
@@ -10578,7 +10583,7 @@ function showEnd(win){state=win?'clear':'over';
   const sec=Math.round((performance.now()-startTime)/1000);
   $('ovT').textContent=win?'完全勝利！':'やられた…';
   if(win){reached=0;CKPT=null;}else reached=stage;saveGame();
-  const nb=score>best;if(nb){best=score;try{localStorage.setItem('dragon_best',String(best));}catch(e){}}
+  const nb=!maouTest1213()&&score>best;if(nb){best=score;try{localStorage.setItem('dragon_best',String(best));}catch(e){}}
   $('ovS').textContent=win?`${C.name}は、魔物も軍隊も勇者も悪魔もライバルも倒した。空はきみのものだ。`:`${C.name}は ${STAGES[stage].ch}「${STAGES[stage].title}」（${STAGES[stage].place}）でたおれた。竜をえらびなおして、この章から続けられる（レベルと強化は、この章のはじめの時のまま）。`;
   $('ovR').innerHTML=`スコア <b style="font-size:28px;color:#ffd27a">${score}</b><br>倒した敵 ${kills}　こわした建物と岩 ${bldKills}　最大 ${maxCombo} コンボ　${Math.floor(sec/60)}分${sec%60}秒<br>最高記録 ${best}${nb&&score>0?'　🎉 新記録！':''}`;
   $('again').textContent=win?'もう一度（竜をえらぶ）':'竜をえらびなおして続ける';$('over').style.display='flex';}
@@ -10758,7 +10763,7 @@ function frame(now){
   drawSpeed(rdt,vv);
   if(window.CAMOV){cam.position.copy(CAMOV.p);if(DUN.castle&&CAMOV.msf)castleCameraFit(cam.position,false);cam.lookAt(CAMOV.t);}fadeClouds();colSightUpdate(rdt);colGuideUpdate();treeFade();ufoBarrierArtTick(rdt);gwizardFeetPlace();R.render(scene,cam);bomberBombCameraAfterRender(bombView);
 }
-TER=Object.assign(TER,STAGES[0].ter);setChar('dragon');setupStage(0);{const sc=loadGame();if(reached)setupStage(reached);if(sc||reached)setChar(sc||'dragon');}sizeAll();updMood(0,true);loadModels();
+TER=Object.assign(TER,STAGES[0].ter);setChar('dragon');setupStage(0);{const sc=maouTest1213()?null:loadGame();if(reached)setupStage(reached);if(sc||reached)setChar(sc||'dragon');}sizeAll();updMood(0,true);loadModels();
 requestAnimationFrame(frame);
 /* ---- 敵のアイコンを、その敵の3Dモデルから撮った絵にする（chara/en/<モデル>.webp）。読めた絵だけ使う ---- */
 const ENI=['hero','soldier','archer','demon','airship','walker','elder','golem','bigcannon','wooddragon','wizard','bigairship','ship','battleship','kraken','seaserpent','wyvern','ground','dragon','ogre','griffin','dknight','captain','wyvern2','catapult','bgolem','goblin','skel','drak','orc','orcking','skeleton','skelmage','bigskeleton','devilsoldier','blackknight','cerberus','dragonking','dogrider','hawkrider','ballista','orcfort','orctank','troll','angel','archangel','angelgeneral','angelarcher','angelsword','fishman','fishbow','redcap','orcknight','skyfort','pegasus','seaking','shark','crab','leviathan','orccart','kingtank','gianttank','shieldman','gwizard','slime','bat','imp','cannon','priest','seal','bigslime','rival','icedrake','thundrake','bonedrake','merchant','p8admin','p8battleship','p8bomber','p8car','p8carbot','p8cube','p8drone','p8face','p8fighter','p8flak','p8futank','p8goddess','p8mech','p8mothership','p8octa','p8ptera','p8raptor','p8rex','p8rifle','p8robot','p8supertank','p8tank','p8tetra','p8titan','p8train','p8traincar','p8trike','p8ufo','anc_mammoth','anc_sunking','p8cubebeast'],ENIX={},ENTM={skel:'skeleton',devilsol:'devilsoldier',bigskel:'bigskeleton',bknight:'blackknight',orctank:'kingtank',biggolem:'bgolem',orccart:'orctank'};
@@ -29946,7 +29951,7 @@ function valleyPaceHealth1120(e,hp){e.hp=e.maxHp=hp;}
 {const before=valleyRoyalColumns;valleyRoyalColumns=function(){const rows=before.apply(this,arguments);return valleyPaceScope1120()?rows.map(row=>row.model==='captain'?{...row,depth:30}:row):rows;};}
 {const before=valleyRoyalPatrol;valleyRoyalPatrol=function(){const n=EN.length,r=before.apply(this,arguments);if(valleyPaceScope1120()){
  const actors=EN.slice(n).filter(e=>e.royalPatrol),rows=valleyRoyalColumns();
- actors.forEach((e,i)=>{const row=rows[i];e.valleyPaceRoyal1120=true;if(row?.model==='captain'){e.valleyPaceCaptain1120=true;VALLEY_PACE_1120.captain=e;valleyPaceHealth1120(e,1380);}else valleyPaceHealth1120(e,e.type==='cannon'?370:e.type==='archer'?185:225);});
+ actors.forEach((e,i)=>{const row=rows[i];e.valleyPaceRoyal1120=true;if(row?.model==='captain'){e.valleyPaceCaptain1120=true;VALLEY_PACE_1120.captain=e;valleyPaceHealth1120(e,930);}else valleyPaceHealth1120(e,e.type==='cannon'?430:e.type==='archer'?220:265);});
  }return r;};}
 function valleyPaceRetreatBegin1120(){const s=VALLEY_PACE_1120;if(!s.pending||s.retreat||!valleyPaceScope1120()||state!=='play'||PRESENTATION.owner)return false;
  const actors=EN.filter(e=>!e.dead&&e.valleyPaceRoyal1120).map(e=>({e,start:e.mesh.position.clone(),inv:e.inv}));
@@ -29970,7 +29975,9 @@ function valleyPaceRetreatTick1120(dt){const s=VALLEY_PACE_1120,q=s.retreat;if(!
 }
 function valleyPaceRetreatAbort1120(){const s=VALLEY_PACE_1120,q=s.retreat;s.pending=false;s.retreat=null;if(q){q.actors.forEach(a=>{a.e.inv=a.inv;a.e.royalRetreat1120=false;});presentationEnd(q.id);}}
 {const before=killEnemy;killEnemy=function(e,quiet){const was=!!e?.dead,r=before.apply(this,arguments);if(!quiet&&!was&&e?.dead&&e.valleyPaceCaptain1120&&valleyPaceScope1120()&&state==='play'){VALLEY_PACE_1120.pending=true;valleyPaceRetreatBegin1120();}return r;};}
-{const before=updEnemies;updEnemies=function(dt){if(valleyPaceScope1120()&&state==='play'){
+{const before=updEnemies;updEnemies=function(dt){
+ if(dt>0&&state==='play'&&storyDragon()&&curWaves()[wave]?.royalPatrol&&signalReserve1213())return;
+ if(valleyPaceScope1120()&&state==='play'){
  if(VALLEY_PACE_1120.pending&&valleyPaceRetreatBegin1120())return;
  const key=EN.some(e=>!e.dead&&e.cave&&e.type==='hero')?'hero':EN.some(e=>!e.dead&&e.wyv)?'wyvern':EN.some(e=>!e.dead&&e.valleyPaceRoyal1120)?'army':null;if(key)VALLEY_PACE_1120.combat[key]+=Math.max(0,dt);
  }return before.apply(this,arguments);};}
@@ -29980,7 +29987,7 @@ function valleyPaceRetreatAbort1120(){const s=VALLEY_PACE_1120,q=s.retreat;s.pen
 {const before=firstplayMission;firstplayMission=function(){if(valleyPaceScope1120()&&curWaves()[wave]?.royalPatrol){if(VALLEY_PACE_1120.retreat)return `隊長を撃破！ 残る${VALLEY_PACE_1120.retreat.count}体が谷の外へ撤退中`;if(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead)return '目的：王国の隊長を倒す。隊長が倒れると残兵は撤退する';}return before.apply(this,arguments);};}
 {const before=clearWorld;clearWorld=function(){valleyPaceRetreatAbort1120();VALLEY_PACE_1120.captain=null;return before.apply(this,arguments);};}
 {const before=setupStage;setupStage=function(i){if(i===0&&SCN===1&&charKey==='dragon'&&EASY){VALLEY_PACE_1120.combat={hero:0,wyvern:0,army:0};VALLEY_PACE_1120.retreated=0;}return before.apply(this,arguments);};}
-window.valleyPaceState1120=()=>({eligible:valleyPaceScope1120(),combatSeconds:{...VALLEY_PACE_1120.combat},retreat:VALLEY_PACE_1120.retreat?{time:VALLEY_PACE_1120.retreat.time,count:VALLEY_PACE_1120.retreat.count}:null,retreated:VALLEY_PACE_1120.retreated,captainAlive:!!(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead),targets:{chapterSeconds:150,heroSeconds:[30,60]},hp:{hero:1200,wyvern:650,captain:1380,soldier:225,archer:185,cannon:370}});
+window.valleyPaceState1120=()=>({eligible:valleyPaceScope1120(),combatSeconds:{...VALLEY_PACE_1120.combat},retreat:VALLEY_PACE_1120.retreat?{time:VALLEY_PACE_1120.retreat.time,count:VALLEY_PACE_1120.retreat.count}:null,retreated:VALLEY_PACE_1120.retreated,captainAlive:!!(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead),targets:{chapterSeconds:150,heroSeconds:[30,60]},hp:{hero:1200,wyvern:650,captain:930,soldier:265,archer:220,cannon:430}});
 /* END_SC1_VALLEY_PACE_1120 */
 
 
@@ -30432,7 +30439,7 @@ function sc1BossImage1120(kind,beat){
  const images=SC1_BOSS_ART_1120.images,key=kind+'-'+beat;
  if(!images.has(key)){
   const pic=new Image();const entry={pic,ready:false,done:false};
-  pic.src=kind==='sandworm'?'assets/sandworm-1120/'+beat+'.webp':'assets/sc1-motion-1120/'+key+'.webp';
+  pic.src=kind==='demon'&&beat==='down'?'story/v2/defeat-1213.webp':kind==='sandworm'?'assets/sandworm-1120/'+beat+'.webp':'assets/sc1-motion-1120/'+key+'.webp';
   pic.decode().then(()=>{entry.ready=true;entry.done=true;},()=>{entry.done=true;});
   images.set(key,entry);
  }
@@ -30497,7 +30504,7 @@ function sc1BossBeginDown1120(kind,enemy,finish){
  };
  s.down={kind,stage,enemy,oldInv:enemy.inv,finish,pose,entry:sc1BossImage1120(kind,'down'),elapsed:0,shown:0,painted:false};
  enemy.inv=true;
- ui.title.textContent=kind==='wyvern'?name+'との模擬戦、決着':name+'を撃破';
+ ui.down.classList.toggle('defeat1213',kind==='demon');ui.title.textContent=kind==='wyvern'?name+'との模擬戦、決着':name+'を撃破';
  if(pose){window.CAMOV=pose.view;sc1BossPose1120(s.down,0);}
  else ui.down.showModal();
  presentationControls();firstplayResetInput();
@@ -31871,7 +31878,7 @@ function maouDarkRelease1212(S,U){
 {const before=msfUltPose;msfUltPose=function(B,U){const r=before.apply(this,arguments);if(U.second){B.LeftArm.rotation.set(B.RightArm.rotation.x,-B.RightArm.rotation.y,-B.RightArm.rotation.z);B.LeftForeArm.rotation.set(B.RightForeArm.rotation.x,-B.RightForeArm.rotation.y,-B.RightForeArm.rotation.z);}return r;};}
 {const before=msfUltTick;msfUltTick=function(S,dt){const u=S.ult,release=u?.b,hit=u?.h,r=before.apply(this,arguments);if(!u||!storyDragon()||dt<=0)return r;
  if(!release&&u.b&&!u.second){maouDarkRelease1212(S,u);rdSpell(S,u,true);}
- if(!hit&&u.h){const at=P.pos.clone().add(new V3(0,2,0));if(u.second){duelImpact(at,0xffac29,16);shock(at,0xffad29,55);}flashV=Math.min(flashV,.18);for(let i=0;i<3;i++){const ring=maouDarkRing1212(1,i===1?0xef76cd:0x9249d9,.8);ring.position.copy(at);ring.quaternion.copy(cam.quaternion);ring.rotateY(i*.7);ring.name='maouDarkImpact1212';fxAdd(ring,.85+i*.12,(o,k)=>{o.scale.setScalar(3+k*(15+i*3));o.material.opacity=.75*(1-k)**1.5;});}}
+ if(!hit&&u.h){groundStrike1213(S,u);const at=P.pos.clone().add(new V3(0,2,0));if(u.second){duelImpact(at,0xffac29,16);shock(at,0xffad29,55);}flashV=Math.min(flashV,.18);for(let i=0;i<3;i++){const ring=maouDarkRing1212(1,i===1?0xef76cd:0x9249d9,.8);ring.position.copy(at);ring.quaternion.copy(cam.quaternion);ring.rotateY(i*.7);ring.name='maouDarkImpact1212';fxAdd(ring,.85+i*.12,(o,k)=>{o.scale.setScalar(3+k*(15+i*3));o.material.opacity=.75*(1-k)**1.5;});}}
  return r;};}
 const MAOU_RECOIL_1212={age:2,strength:0,bones:[],hits:0};
 function maouRecoilReset1212(){for(const [bone,x,z] of MAOU_RECOIL_1212.bones){bone.rotation.x-=x;bone.rotation.z-=z;}MAOU_RECOIL_1212.bones.length=0;}
@@ -31970,7 +31977,7 @@ function rdDunes(s,b,t,sp){
   if(EASY&&e.cave&&e.type==='hero'&&heroWindowGet1120(e).seconds>=55)n*=1.45;
   if(e.royalPatrol&&e.rdLeader){
    const guard=EN.filter(a=>a!==e&&a.royalPatrol&&!a.dead&&a.type==='soldier').length;
-   n*=guard>=10?.56:guard>=5?.76:1;
+   n*=guard>=10?.84:guard>=5?.92:1;
   }
   if(e.wormRig&&e.wormPhase==='rest')n*=1.45;
  }
@@ -31982,7 +31989,7 @@ function rdDunes(s,b,t,sp){
   const rows=valleyRoyalColumns(),boundsMemo=new Map();
   EN.slice(n).filter(e=>e.royalPatrol).forEach((e,i)=>{
    e.rdLeader=rows[i]?.model==='captain';
-   if(!EASY)e.hp=e.maxHp=Math.round(e.maxHp*(e.rdLeader?1.72:1.22));
+   if(!EASY)e.hp=e.maxHp=Math.round(e.maxHp*(e.rdLeader?1.16:1.43));
    if(e.type==='cannon')return;
    const model=e.mesh.userData.mix?.mx?.getRoot()?.parent;
    if(!model||model===e.mesh||model.parent!==e.mesh)return;
@@ -32238,7 +32245,7 @@ body.fp-story.rdWorm #fpMission{margin-bottom:3px}
 #rdWait{font:600 13px system-ui;color:#ffe3ab;border:0;background:transparent;text-decoration:underline;cursor:pointer;min-height:40px}
 #rdResult[hidden]{display:none!important}#rdResult{text-align:center;display:grid;gap:2px}
 `;document.head.appendChild(rdStyle);
-function rdHud(){
+function rdHud(){royalHud1213();
  duelBars();
  const active=storyDragon()&&state==='play';
  document.body.classList.toggle('rdWorm',!!active&&rdWormLive());
@@ -32277,12 +32284,17 @@ function rdCancel(){
  clearInterval(rdTimer);rdTimer=0;$('rdWait').hidden=true;
 }
 $('rdWait').onclick=rdCancel;
-$('again').addEventListener('click',()=>{rdCancel();rdResult.hidden=true;},true);
+$('again').addEventListener('click',ev=>{rdCancel();rdResult.hidden=true;if(maouTest1213()){ev.stopImmediatePropagation();$('over').style.display='none';state='select';$('select').style.display='flex';startGame(3);}},true);
 window.addEventListener('pagehide',rdCancel);
 {const before=showEnd;showEnd=function(win){
  rdCancel();const r=before.apply(this,arguments);
  rdResult.hidden=!(win&&storyDragon());
- if(rdResult.hidden)return r;
+ if(maouTest1213()){
+   rdResult.hidden=true;$('ovT').textContent=win?'魔王撃破':'魔王戦 終了';
+   $('ovS').textContent='デバッグプレイ　通常のセーブは変更されません';
+   $('again').textContent='魔王戦に再挑戦';return r;
+  }
+  if(rdResult.hidden)return r;
  $('ovT').textContent='本編クリア';
  $('ovS').textContent='魔王を倒した。次は、好きな仲間を選んで無双の旅へ。';
  $('again').textContent='本編メニューに戻る';
@@ -32741,6 +32753,14 @@ function duelLens(){
    eye.copy(look).addScaledVector(side,sign*range*(phone?.37:.92)).addScaledVector(dir,range*(phone?1.28:.46)+lead*5);
    eye.y+=range*(.09+lead*.1);
    eye.x=clamp(eye.x,DUN.x0+4,DUN.x1-4);eye.z=clamp(eye.z,DUN.z0+4,DUN.z1-4);
+   if(U.crater1213&&release>.24){
+    const k=rigSm((release-.24)/.48),point=U.crater1213;
+    const target=point.clone().lerp(P.pos,.36);target.y+=2;
+    const high=target.clone().addScaledVector(side,sign*(phone?19:28)).addScaledVector(dir,phone?43:22);
+    high.y+=phone?36:28;
+    high.x=clamp(high.x,DUN.x0+5,DUN.x1-5);high.z=clamp(high.z,DUN.z0+6,DUN.z1-6);
+    eye.lerp(high,k);look.lerp(target,k);
+   }
    if(release>.24)eye.y+=Math.sin(release*69)*Math.exp(-6*(release-.24))*.66;
   }
   cam.position.copy(eye);cam.lookAt(look);cam.updateMatrixWorld();return;
@@ -32858,6 +32878,284 @@ function eclipse1212(S,U){
     ray.quaternion.setFromUnitVectors(axis,dir);ray.scale.set(1,len,1);
     ray.material.opacity=fade*(ray===beam?.51:.97);
    }
+  }
+ });
+}
+
+
+// Final chapter practice shares the regular encounter, AI, cinematics and clear sequence.
+function openMaou1213(){
+ $('story').style.display=$('select').style.display=$('over').style.display='none';
+ $('storyGo').dataset.end='';OPENING_1120.pending=false;PAUSED=false;
+ state='play';wave=0;P.easyRecoveryDelay=0;
+ // A fixed loadout allows repeatable runs without reading the campaign checkpoint.
+ UP={pow:2,hp:3,rate:2,size:1,multi:1,sp:2};LV=12;
+ P.hp=P.maxHp=Math.round(C.hp*1.15**UP.hp);updLvHud();skUI();
+ startWave(1);sfx('roar',null,.5);
+}
+{
+ const test=document.createElement('button');test.type='button';test.id='maouTrial';test.className='btn sm';
+ $('select').querySelector('.gos').append(test);
+ const label=()=>{test.textContent=maouTest1213()?'本編メニューへ':'魔王戦だけ遊ぶ（デバッグ）';};
+ label();
+ const home=()=>{const url=new URL(location.href);url.searchParams.delete('debug');location.assign(url.href);};
+ test.onclick=()=>{
+  if(maouTest1213())return home();
+  if(state!=='select'||mobileArt.start)return;
+  const url=new URL(location.href);url.searchParams.set('debug','maou');history.replaceState(history.state,'',url);
+  label();updGo();startGame(3);
+ };
+ $('title').addEventListener('click',()=>{if(READY&&maouTest1213()&&state==='select')startGame(3);});
+ const back=document.createElement('button');back.type='button';back.className='btn sm';back.id='practiceExit';back.textContent='本編メニューへ';back.onclick=home;
+ $('again').after(back);
+ $('quit').addEventListener('click',ev=>{if(maouTest1213()){ev.stopImmediatePropagation();home();}},true);
+ const before=showEnd;showEnd=function(){const r=before.apply(this,arguments);back.style.display=maouTest1213()?'inline-flex':'none';return r;};
+ const css=document.createElement('style');
+ css.textContent=`
+ body.honpen #select .gos{flex-wrap:wrap;justify-content:center}
+ body.honpen #select #maouTrial{display:block;align-self:center;order:9;border:1px solid #bf8b61;background:linear-gradient(#332338,#191525);color:#ffe3b2;font:700 14px system-ui;min-height:42px;padding:9px 20px;border-radius:10px;margin:4px auto;box-shadow:0 3px 12px #0005}
+ #select #maouTrial:hover{filter:brightness(1.25)}
+ body.signal1213 #presentationNext{display:none!important}
+ #practiceExit{color:#ffe3b2;background:#251c2a;border:1px solid #bf8b61;margin:8px}
+ #sc1BossDown1120.defeat1213{background:linear-gradient(#11081794,#110817d9),url('story/v2/defeat-1213.webp') center/cover;isolation:isolate;overflow:hidden}
+ #sc1BossDown1120.defeat1213:before{content:'';position:absolute;inset:0;backdrop-filter:blur(22px);z-index:-1}
+ #sc1BossDown1120.defeat1213 figure{width:min(100%,124dvh,1200px);min-width:0;height:auto;gap:0;align-self:center}
+ #sc1BossDown1120.defeat1213 .sc1-boss-picture{aspect-ratio:3/2;width:100%;min-width:0;overflow:hidden;box-shadow:0 0 0 1px #ffcd7988,0 15px 40px #090010cc}
+ #sc1BossDown1120.defeat1213 figcaption{padding:1.8dvh 0 .3dvh;letter-spacing:.14em;text-shadow:0 0 18px #ff853d,0 3px 5px #080312;color:#fff2c4;font:900 clamp(23px,min(6.6vw,6dvh),52px)/1.3 "Yu Mincho",serif}
+ #sc1BossDown1120.defeat1213 figcaption:before,#sc1BossDown1120.defeat1213 figcaption:after{content:'◆';font-size:.44em;color:#ffbd6c;vertical-align:middle;margin:0 1.6em}
+ @media(prefers-reduced-motion:no-preference){
+ #sc1BossDown1120.defeat1213 img{animation:finishingBlow1213 1.85s cubic-bezier(.13,.67,.23,1) both}
+ @keyframes finishingBlow1213{0%{filter:brightness(2.7);transform:scale(1.16)}30%{filter:brightness(1.04)}100%{transform:scale(1)}}}
+ #royalLife1213:not([hidden]){background:#120e1bdf;border:1px solid #efc57877;border-radius:6px;padding:4px 7px;margin-top:4px;color:#ffdfa1;max-width:315px;font:700 12px/1.32 system-ui;font-variant-numeric:tabular-nums;pointer-events:none;text-align:left}
+ #royalLife1213 b{float:right;color:#fff3d5}
+ #royalLife1213 span{display:block;height:6px;margin:3px 0;background:#493c46;border-radius:3px;overflow:hidden}
+ #royalLife1213 i{display:block;height:100%;background:linear-gradient(90deg,#ff8541,#ffda74);transform-origin:left}
+ #royalLife1213 small{display:block;font:600 11px/1.3 system-ui;color:#f5eada}
+ @media(max-height:510px){#royalLife1213:not([hidden]){padding:2px 4px;font-size:11px}#royalLife1213 small{display:none}}
+ `;document.head.append(css);
+}
+const royalLife1213=document.createElement('div');
+royalLife1213.id='royalLife1213';royalLife1213.hidden=true;
+royalLife1213.innerHTML='<b></b>王国の隊長<span><i></i></span><small></small>';
+fpPane.insertBefore(royalLife1213,$('fpXP'));
+function royalHud1213(){
+ const el=royalLife1213;
+ if(!storyDragon()||state!=='play'||fpPane.hidden||!curWaves()[wave]?.royalPatrol||PRESENTATION.owner){el.hidden=true;return;}
+ const army=EN.filter(e=>e.royalPatrol&&!e.dead),chief=army.find(e=>e.rdLeader);
+ if(!army.length){el.hidden=true;return;}
+ el.hidden=false;
+ const h=chief?Math.max(0,Math.ceil(chief.hp)):0,top=chief?.maxHp||0;
+ const n=army.length-(chief?1:0),tag=[h,top,n,chief?.called1213].join('/');
+ if(el.dataset.tag===tag)return;
+ el.dataset.tag=tag;el.children[0].textContent=chief?h+' / '+top:'撃破';
+ el.querySelector('i').style.transform='scaleX('+(top?h/top:0)+')';
+ el.lastChild.textContent=(chief?.called1213?'援軍到着　':'')+'兵士 '+army.filter(e=>!e.rdLeader&&e.type==='soldier').length+'　弓兵 '+army.filter(e=>e.type==='archer').length+'　大砲 '+army.filter(e=>e.type==='cannon').length;
+}
+{const before=drawInd;drawInd=function(){
+ before.apply(this,arguments);
+ if(royalLife1213.hidden||!firstplayRunning())return;
+ const c=ictx,v=new V3(),used=[];
+ const units=EN.filter(e=>e.royalPatrol&&!e.dead&&e.mesh.visible);
+ const priority=e=>e.rdLeader?0:e===FP.target?1:e.hp<e.maxHp?2:3;
+ units.sort((a,b)=>priority(a)-priority(b));
+ c.save();
+ for(const e of units){
+  const lead=e.rdLeader;v.copy(e.mesh.position);v.y+=(e.rdHeight||4.1)+.9;v.project(cam);
+  if(v.z>1||v.z< -1||Math.abs(v.x)>.97||Math.abs(v.y)>.93)continue;
+  const x=Math.round((1+v.x)*innerWidth/2),y=Math.round((1-v.y)*innerHeight/2);
+  const w=lead?52:e===FP.target?34:innerWidth<550?18:26,h=lead?6:4,pct=clamp(e.hp/e.maxHp,0,1);
+  if(used.some(a=>Math.abs(x-a.x)<(a.w+w)*.5+2&&Math.abs(y-a.y)<8))continue;
+  used.push({x,y,w});c.fillStyle='#100c14ef';c.fillRect(x-w/2-1,y-1,w+2,h+2);
+  c.fillStyle=lead?'#ffcc57':pct<.28?'#ff503e':e.type==='archer'?'#81daff':e.type==='cannon'?'#edb5ff':'#f5795d';
+  c.fillRect(x-w/2,y,Math.ceil(w*pct),h);
+  if(lead){c.font='bold 12px system-ui';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#150516';c.strokeText('隊長',x,y-5);c.fillText('隊長',x,y-5);}
+ }
+ c.restore();
+};}
+
+// The flag belongs to this encounter's captain. A new patrol starts with a fresh flag.
+function signalReserve1213(){
+ const leader=EN.find(e=>e.rdLeader&&!e.dead);
+ if(!leader||leader.called1213||leader.hp<=0||presentationHold()||LVUP||PAUSED||
+    EN.some(e=>!e.dead&&e.royalPatrol&&e!==leader))return false;
+ const mark=leader.mesh.position.clone(),axis=P.pos.clone().sub(mark).setY(0);
+ if(axis.lengthSq()<.2)axis.z=1;axis.normalize();
+ const side=new V3(axis.z,0,-axis.x),team=[],oldView=window.CAMOV,wasVisible=D.g.visible;
+ const view={p:new V3(),t:new V3()},id='royal-signal-1213';
+ const q={letterbox:true,label:'王国の隊長',text:'援軍を呼べ！　第二隊、前へ！',next:false};
+ let time=0,arrived=false;
+ const at=(lane,depth)=>{
+  const p=mark.clone().addScaledVector(axis,-depth).addScaledVector(side,lane);
+  p.y=floorAt(p.x,p.z);return p;
+ };
+ function enter(){
+  for(const wing of [-1,1])for(let i=0;i<3;i++){
+   const bow=i===2,lane=wing*[3.3,6.6,4.9][i],from=at(lane*1.35,18+i*3),to=at(lane,bow?7:1.6);
+   const e=addEnemy(bow?'archer':'soldier',from.x,from.z,from.y);
+   e.royalPatrol=e.valleyPaceRoyal1120=e.reserve1213=true;e.inv=true;e.thrower=false;
+   e.mesh.rotation.y=Math.atan2(axis.x,axis.z);e.rdHeight=bow?3.05:3.28;e._sz=1;
+   valleyPaceHealth1120(e,EASY?(bow?220:265):Math.round((bow?320:360)*1.43));
+   const model=e.mesh.userData.mix?.mx?.getRoot()?.parent;
+   if(model&&model!==e.mesh&&model.parent===e.mesh){
+    model.updateWorldMatrix(true,true);
+    const box=posedModelBounds(model),h=(box.max.y-box.min.y)*model.getWorldScale(new V3()).y;
+    if(h>.15){model.scale.multiplyScalar(.74*e.rdHeight/h);model.position.y=-box.min.y*model.scale.y;}
+   }
+   team.push({e,from,to,delay:i*.09});
+  }
+  sfx('clang',mark,.75);
+ }
+ q.tick=dt=>{
+  if(document.hidden)return;
+  if(state!=='play'||leader.dead||!EN.includes(leader)){presentationEnd(id);return;}
+  time+=Math.min(.05,dt);
+  const k=rigSm((time-.48)/1.24),portrait=cam.aspect<.85;
+  view.p.copy(at((1-k)*3+k*1.5,-(portrait?10+24*k:7.2+10*k)));view.p.y+=2.1+4.5*k;
+  view.t.copy(mark).addScaledVector(axis,-3*k);view.t.y+=2.1-.45*k;
+  if(time>.58&&!team.length)enter();
+  for(const {e,from,to,delay} of team){
+   const p=e.mesh.position,prev=p.clone(),t=rigSm((time-.58-delay)/1.32);
+   p.lerpVectors(from,to,t);p.y=floorAt(p.x,p.z);royalStride1120(e,p.distanceTo(prev),dt,true);
+  }
+  if(time>1.68&&!arrived){arrived=true;PRESENTATION.owner.text='歩兵は左右へ！　弓隊は後ろから狙え！';sfx('clang',mark,.7);}
+  if(time>=2.82)presentationEnd(id);
+ };
+ q.finish=()=>{
+  document.body.classList.remove('signal1213');if(window.CAMOV===view)window.CAMOV=oldView;
+  D.g.visible=wasVisible;leader.inv=prior;
+  for(const {e} of team){royalStrideFinish1120(e);e.inv=false;e.cd=1.3;}
+ };
+ const prior=leader.inv;
+ if(!presentationBegin(id,q))return false;
+ document.body.classList.add('signal1213');leader.called1213=true;leader.inv=true;window.CAMOV=view;D.g.visible=false;q.tick(0);
+ if(AC&&!muted){
+  for(const [lag,hz,length] of [[0,293.66,.29],[.26,440,.68]]){
+   const t=AC.currentTime+lag;
+   for(const [k,v] of [[1,.19],[2,.055],[3,.028]]){
+    const gain=AC.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(v,t+.055);gain.gain.exponentialRampToValueAtTime(.0001,t+length);
+    gain.connect(AC.destination);mOsc(t,length,'triangle',hz*k*.975,hz*k,gain);
+   }
+  }
+ }
+ const signal=new THREE.Group();signal.name='royalSignal1213';signal.position.copy(mark);signal.position.y+=.15;
+ for(let i=0;i<3;i++){
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.94,1,48),addMat(0xffbc41,null,.75));
+  ring.rotation.x=-Math.PI/2;signal.add(ring);
+ }
+ fxAdd(signal,1.48,(o,t)=>o.children.forEach((m,i)=>{
+  const f=clamp(t*1.45-.21*i,0,1);m.scale.setScalar(.4+f*9);m.material.opacity=.9*(1-f);
+ }));
+ return true;
+}
+{const old=clearWorld;clearWorld=function(){
+ if(PRESENTATION.owner?.id==='royal-signal-1213')presentationEnd('royal-signal-1213');
+ return old.apply(this,arguments);
+};}
+
+// The seal-room owns the fracture geometry. Only the dust and blast are transient.
+// Both stages share the original damage event, independent of the visual debris.
+function groundStrike1213(S,U){
+ if(!S.g||!DUN.on||U.crater1213)return;
+ const second=!!U.second,scale=second?1.48:1;
+ const at=U.crater1213=P.pos.clone();
+ // Rendered tiles sit half a unit above the logical floor. The steps have their own height map.
+ at.y=DUN.y+Math.max(.5,dunSt(at.x,at.z))+.085+(second?.09:0);
+ const root=new THREE.Group();root.name=second?'solarRupture':'voidRupture';
+ root.position.copy(at);S.g.add(root);
+ let seed=second?7781:2767;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const vertices=[],colors=[],seams=[];
+ function triangle(a,b,c,col){
+  vertices.push(...a,...b,...c);const tint=new THREE.Color(col);
+  for(let k=0;k<3;k++)colors.push(tint.r,tint.g,tint.b);
+ }
+ function split(x,z,x1,z1,width){
+  const dx=x1-x,dz=z1-z,r=width/Math.max(.01,Math.hypot(dx,dz)),a=dz*r,b=-dx*r;
+  triangle([x-a,.026,z-b],[x+a,.026,z+b],[x1+a*.78,.026,z1+b*.78],0x0e0711);
+  triangle([x-a,.026,z-b],[x1-a*.78,.026,z1-b*.78],[x1+a*.78,.026,z1+b*.78],0x0e0711);
+  seams.push(x-a*.45,.061,z-b*.45,x+a*.45,.061,z+b*.45,x1,.061,z1);
+ }
+ const slices=second?24:17;
+ const edge=Array.from({length:slices},(_,i)=>{
+  const theta=2*Math.PI*i/slices,d=(7+rand()*3.8)*scale;
+  return [Math.sin(theta)*d,.01,Math.cos(theta)*d];
+ });
+ edge.forEach((v,i)=>{
+  const w=edge[(i+1)%slices],a=[v[0]*.5,0,v[2]*.5],b=[w[0]*.5,0,w[2]*.5];
+  triangle([0,0,0],a,b,0x100b15);triangle(a,b,w,i%3?0x271c26:0x221720);triangle(a,v,w,i%2?0x382738:0x2b2432);
+  let theta=Math.atan2(v[2],v[0]),x=0,z=0;
+  const length=scale*(12+rand()*11);
+  for(let j=1;j<=7;j++){
+   const d=j/7*length,dd=theta+(rand()-.5)*.21;
+   const nx=Math.cos(dd)*d,nz=Math.sin(dd)*d;
+   split(x,z,nx,nz,(.68-.082*j)*scale);
+   if(j===4||j===6){
+    const ang=dd+(rand()>.5?1:-1)*.93;
+    split(nx,nz,nx+4.8*scale*Math.cos(ang),nz+4.8*scale*Math.sin(ang),.24*scale);
+   }
+   x=nx;z=nz;
+  }
+ });
+ const geo=arr=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));return g;};
+ const floor=geo(vertices);floor.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ const stain=new THREE.Mesh(floor,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
+ const fire=new THREE.Mesh(geo(seams),addMat(second?0xffa031:0xde6aff,null,1));
+ root.add(stain,fire);
+ const count=second?54:32,rocks=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),
+  new THREE.MeshStandardMaterial({color:0x584e53,emissive:second?0x2b0f03:0x130920,roughness:.97,flatShading:true}),count);
+ rocks.frustumCulled=false;root.add(rocks);
+ const debris=Array.from({length:count},(_,i)=>{
+  const a=rand()*Math.PI*2,r=(5+rand()*10)*scale,s=(.38+rand()*1.1)*scale;
+  return {x:r*Math.sin(a),z:r*Math.cos(a),s,angle:a,h:(2+rand()*(second?13:9)),delay:rand()*.12,turn:rand()*5-2.5};
+ });
+ const obj=new THREE.Object3D();
+ const pose=t=>{
+  const spread=1-(1-Math.min(t*5,1))**3;
+  stain.scale.set(spread,1,spread);fire.scale.copy(stain.scale);
+  fire.material.opacity=.52+.48*Math.exp(-3*t);
+  debris.forEach(({x,z,s,h,angle,delay,turn},i)=>{
+   const f=clamp((t-delay)/Math.sqrt(h*.155),0,1),hop=4*h*f*(1-f);
+   obj.position.set(x*(.18+.82*f),s*.21+hop,z*(.18+.82*f));
+   obj.scale.set(s*1.24,s*.47,s*.88);
+   obj.rotation.set(turn*(1-f)*2+.21,angle+f*turn,.33*Math.sin(angle)+turn*3*(1-f));
+   obj.updateMatrix();rocks.setMatrixAt(i,obj.matrix);
+  });
+  rocks.instanceMatrix.needsUpdate=true;
+ };
+ const pulse=new THREE.Group();pulse.name='stoneBurst1213';pulse.position.copy(at);
+ const wave=new THREE.Mesh(new THREE.RingGeometry(.87,1,64),addMat(second?0xffc866:0xefacff,null,.85));
+ wave.rotation.x=-Math.PI*.5;wave.position.y=.34;pulse.add(wave);
+ const fog=[];
+ if(!FXTX.siegeDust){
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const ctx=c.getContext('2d');
+  for(let i=0;i<110;i++){
+   const a=i*2.4,r=37*Math.sqrt(rand()),x=64+Math.cos(a)*r,y=64+Math.sin(a)*r;
+   const grad=ctx.createRadialGradient(x,y,0,x,y,9+rand()*18);
+   grad.addColorStop(0,'rgba(255,246,222,.58)');grad.addColorStop(.5,'rgba(229,213,192,.33)');grad.addColorStop(1,'rgba(173,142,114,0)');
+   ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+  }
+  FXTX.siegeDust=new THREE.CanvasTexture(c);
+ }
+ for(let i=0;i<(second?30:20);i++){
+  const a=i*2.39996,d=scale*(9+rand()*7);
+  const m=new THREE.Sprite(new THREE.SpriteMaterial({map:FXTX.siegeDust,transparent:true,opacity:0,depthWrite:false,color:i%3===0?0x9a8072:second?0xedbc85:0xc1a397}));
+  fog.push({m,dx:d*Math.cos(a),dz:d*Math.sin(a),r:scale*(7+rand()*6),bias:rand()*.12,lift:3+rand()*4});
+  pulse.add(m);
+ }
+ const hue=second?0xffbb46:0xdd90ff;
+ burst(at,second?48:28,[hue,0xffe5c5,0xa58565],2.7,second?38:27,1.3);
+ smoke(at,second?14:8,second?9:6,1.25,0xb1997b,5);
+ pose(0);
+ fxAdd(pulse,2.25,(o,k)=>{
+  if(!S.on||S.g!==root.parent||!root.parent){o.visible=false;return;}
+  const t=k*2.25;
+  pose(t);
+  wave.scale.setScalar(.35+scale*(1-(1-Math.min(t*1.35,1))**2)*21);wave.material.opacity=.84*Math.max(0,1-t*1.42);
+  for(const {m,dx,dz,r,bias,lift} of fog){
+   const f=clamp((k-bias)/(1-bias),0,1),push=.14+1-(1-f)**4;
+   m.position.set(dx*push,.65+lift*(1-(1-f)**2),dz*push);
+   m.material.rotation=bias*30+f*(bias-.06)*17;m.scale.setScalar(r*(.7+1.8*f));m.material.opacity=Math.min(1,f*16)*.87*(1-f)**1.45;
   }
  });
 }
