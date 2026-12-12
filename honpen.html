@@ -1501,7 +1501,7 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941f'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
 function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent='クリック／タップではじめる';}
 // 遊んでいる間に自分のキャラのモデルが届いたら、その場で箱から本物に替える
@@ -1817,7 +1817,7 @@ function mobileCharIds(key){
  const forms=key==='maou'?MAOUF.map(f=>f.id):[];
  return [...mobileCoreCharIds(key),...(MOBILE_DEPS.characters?.[key]||[]),...(mobileArt.characterDeps.get(key)||[]),...forms].filter(mobileKnown);
 }
-function mobileStageIds(i){const key=STAGES[i]?.key,ids=MOBILE_DEPS.stages?.[key]||[];return SCN===1&&charKey==='dragon'&&i>=1?[...ids,'wyvern2']:ids;}
+function mobileStageIds(i){const key=STAGES[i]?.key,ids=MOBILE_DEPS.stages?.[key]||[];return SCN===1&&charKey==='dragon'&&i>=1?[...ids,'wyvern2','wyvern3']:ids;}
 /* HONPEN_FIRST_BATTLE_1118 */
 const HONPEN_VALLEY_WAVES=[
  ['hero','captain','merchant','cstalag','chest','choard','cbones','dunarch','hbrazier','crystalc','roardragon'],
@@ -2255,7 +2255,7 @@ function updRig(o,dt){const f=o.rig,me=(typeof D!=='undefined'&&D&&f.g===D.g),pl
   else if(me)spd=5.5;
   f.ph+=dt*spd;f.tp+=dt*(2.2+Math.min(4,f.v*0.1));f.gl+=(glide-f.gl)*Math.min(1,dt*4);
   // 歩き（骨の動き）：地上にいる割合だけ効かせる。足の速さは進む速さに合わせ、止まれば足も止まる
-  {const fs=(me&&play)?0.55+0.45*Math.min(1,Math.hypot(P.vel.x,P.vel.z)/Math.max(C.spd,1)/0.5):1;f.st=(f.st||1)+(fs-(f.st||1))*Math.min(1,dt*3);}const v=(me&&play&&f.wk>0.02)?Math.hypot(P.vel.x,P.vel.z):0;o.act.setEffectiveWeight(f.wk);o.act.timeScale=v<0.6?0:Math.min(3,Math.max(0.7,v/K.stride));f.lp+=dt*(1.5+Math.min(9,v*0.22));
+  {const fs=(me&&play)?0.55+0.45*Math.min(1,Math.hypot(P.vel.x,P.vel.z)/Math.max(C.spd,1)/0.5):1;f.st=(f.st||1)+(fs-(f.st||1))*Math.min(1,dt*3);}const v=(me&&play&&f.wk>0.02)?(storyDragon()&&presentationHold()?f.v:Math.hypot(P.vel.x,P.vel.z)):0;o.act.setEffectiveWeight(f.wk);o.act.timeScale=v<0.6?0:Math.min(3,Math.max(0.7,v/K.stride));f.lp+=dt*(1.5+Math.min(9,v*0.22));
   o.mx.update(dt);
   for(const j of f.all){if(!j.b.quaternion.equals(j.out))j.base.copy(j.b.quaternion);j.b.quaternion.copy(j.base);}
   // ここから、骨をこちらで回して足す（毎コマ、歩きの姿か元の姿にもどってから足すので、たまっていかない）
@@ -2466,8 +2466,8 @@ let VO=null,voCur=null;const VSET={dragon:'d',wyvern:'d',ground:'d',hero:'h',arm
 fetch('voice/index.json?v='+ASSET_V).then(r=>r.ok?r.json():null).then(j=>{VO=j;}).catch(()=>{});
 function voStop(){if(voCur){const a=voCur;voCur=null;try{a.pause();}catch(e){}}if(master&&AC)master.gain.setTargetAtTime(0.45,AC.currentTime,0.2);}
 // 声を1つ流す（前の声は止める）。流している間は、曲と効果音を少ししぼる。声が無い文なら何もしない
-function voice(spk,text,vol=1){if(!VO||muted)return null;if(spk==='ME')spk='ME:'+(VSET[charKey]||'d');const f=VO[spk+'|'+text];if(!f)return null;voStop();
-  try{const a=new Audio('voice/'+f);a.volume=Math.min(1,vol);a.playbackRate=spk==='N'?1.25:1.08;voCur=a;if(master&&AC)master.gain.setTargetAtTime(0.2,AC.currentTime,0.06);
+function voice(spk,text,vol=1){if(muted)return null;if(spk==='ME')spk='ME:'+(VSET[charKey]||'d');const f=(storyDragon()&&RD_VOICE[spk+'|'+text])||VO?.[spk+'|'+text];if(!f)return null;voStop();
+  try{const a=new Audio('voice/'+f);a.volume=Math.min(1,vol);a.playbackRate=f.startsWith('rd12/')?(spk==='N'?1.14:1.05):(spk==='N'?1.25:1.08);voCur=a;if(master&&AC)master.gain.setTargetAtTime(0.2,AC.currentTime,0.06);
     a.addEventListener('ended',()=>{if(voCur===a){voCur=null;if(master&&AC)master.gain.setTargetAtTime(0.45,AC.currentTime,0.25);}});a.play().catch(()=>{if(voCur===a)voStop();});return a;}catch(e){return null;}}
 function sfx(k,pos,vol=1){if(!AC||muted)return;const now=AC.currentTime;const gap={fire:0.09,hit:0.05,zap:0.06,slash:0.08,small:0.06,clang:0.1}[k]||0;if(gap&&sLast[k]&&now-sLast[k]<gap)return;sLast[k]=now;
   let v=vol;if(pos){const d=pos.distanceTo(P.pos);v*=Math.max(0,1-d/450);if(v<0.03)return;}
@@ -2531,6 +2531,7 @@ function initMusic(){
 function musWant(){
  if(state==='dead')return 'none';
  if(state!=='play')return 'calm';
+ if(rdWormLive())return 'dunes';
  if(EN.some(e=>e.boss&&!e.dead))return 'boss';
  if(SCN===11)return 'park';
  if(SCN===7||SCN===10||STAGES[stage]?.ter?.sea)return 'fairy';
@@ -2562,6 +2563,7 @@ function musTick(){
 }
 function musStep(S,s,bar,t,sp){
  MUS.voiceLevel=S.level||1;
+ if(S===SONGS.dunes)return rdDunes(s,bar,t,sp);
  const [bs,cd]=S.ch[bar%S.ch.length],dr=S.dr;
  if(dr){
   if(s===0||s===8||(dr===2&&(s===4||s===12))||(dr===1&&s===10&&bar%2))mKick(t);
@@ -5869,7 +5871,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   p.wormStoryCard1120=false;
   const context=this,args=arguments;
   midKami([{img:'worm-arena-mini-joins',ch:'第1章　竜の谷',t:'小さな道連れ',
-   l:'砂の下から、小さなワームが顔を出した。赤い竜のあとを、ちょこちょことついてくる。'}],
+   l:'砂の中から、さっきの小さな影が顔を出した。どうやら赤い竜のほうが気に入ったらしい。'}],
    ()=>beforeWave.apply(context,args));
  };
  const select=setChar;
@@ -7241,7 +7243,7 @@ function updEnemies(dt){btkTick(dt);wkClipTick(dt);s3Tick(dt);if(dt>0&&!BTK.on)o
       if(!u.balLook)u.brl.position.z*=Math.max(0,1-dt*4);fieldCannonRigSync(u);break;}
     case 'priest':{grav(e,dt);const h=EN.find(x=>x.type==='hero'&&!x.dead);const u=e.mesh.userData;
       if(h){const hp_=h.mesh.position,tx=hp_.x+Math.sin(e.seed)*14,tz=hp_.z+Math.cos(e.seed)*14,dd=Math.hypot(tx-p.x,tz-p.z);walk(e,tx,tz,dd>4?15:0,dt);if(dd>4)animWalk(e,9);
-        if(e.cd<=0&&h.hp<h.maxHp){e.cd=4;h.hp=Math.min(h.maxHp,h.hp+(e.cave?20:45));burst(cpos(h),24,[0x60ff90,0xd0ffd0],3,15,0.9,6);burst(cpos(e),8,[0x60ff90],2,8,0.5);sfx('heal',p);u.armR.rotation.x=-2.8;}}
+        if(e.cd<=0&&h.hp<h.maxHp){e.cd=4;h.hp=Math.min(h.maxHp,h.hp+(e.cave?(EASY&&storyDragon()&&heroWindowGet1120(h).seconds>24?6:20):45));burst(cpos(h),24,[0x60ff90,0xd0ffd0],3,15,0.9,6);burst(cpos(e),8,[0x60ff90],2,8,0.5);sfx('heal',p);u.armR.rotation.x=-2.8;}}
       else{faceP(e);if(e.cd<=0&&hd<140){e.cd=3;const f=cpos(e).clone();f.y+=1.5;shootAtP(f,70,{mat:MAT.light,size:0.9,r:1.3,dmg:6,life:3,trail:[0x80ffb0],col:[0x80ffb0,0xffffff]});u.armR.rotation.x=-2.8;}}
       u.armR.rotation.x*=Math.max(0,1-dt*2);break;}
     case 'skelmage':{grav(e,dt);const u=e.mesh.userData;
@@ -8551,8 +8553,8 @@ function s1Flap(e,a){const h=e.mesh.userData.bh;if(!h)return;const b=h.userData.
 // 勇者の一行：勇者（盾と飛びこみ斬り）・騎士（大きな兵。やりを投げる）・魔法使い（回復と結界）
 function caveParty(){caveBuild();moodT=MOODS[6];updMood(0,true);const cx=CAVE.x,cz=CAVE.z-13;if(C.fly)P.pos.y=CAVE.y+8;P.yaw=Math.PI;P.pitch=0;
   const h=addEnemy('hero',cx,cz);h.cave=1;h.hp=h.maxHp=storyDragon()?(EASY?2800:3600):h.maxHp*0.5;h.dmg*=0.5;h.sum1=1;h.p2=1;h.said=1;h.mt=3.6;h.sc=0.7;h.r=ST.hero.r*0.7;h.hc=ST.hero.hc*0.7;
-  const k=addEnemy('soldier',cx+4.6,cz+2,undefined,{model:'captain'});k.cave=1;k.hp=k.maxHp=EASY?90:150;k.sc=1;k.thrower=true;k.val=120;k.cd=4.5;
-  const m=addEnemy('priest',cx-4.2,cz+0.6,undefined,{model:storyDragon()?'wizard':'merchant'});m.hop=!storyDragon()&&MODEL.merchant?m.mesh.children[m.mesh.children.length-1]:null;m.cave=1;m.hp=m.maxHp=EASY?55:90;m.val=120;m.cd=5.5;m.sc=0.95;
+  const k=addEnemy('soldier',cx+4.6,cz+2,undefined,{model:'captain'});k.cave=1;k.hp=k.maxHp=EASY?(storyDragon()?300:90):150;k.sc=1;k.thrower=true;k.val=120;k.cd=4.5;
+  const m=addEnemy('priest',cx-4.2,cz+0.6,undefined,{model:storyDragon()?'wizard':'merchant'});m.hop=!storyDragon()&&MODEL.merchant?m.mesh.children[m.mesh.children.length-1]:null;m.cave=1;m.hp=m.maxHp=EASY?(storyDragon()?220:55):90;m.val=120;m.cd=5.5;m.sc=0.95;
   [h,k,m].forEach(e=>{e.mesh.rotation.y=0;});$('cutin').style.display='none';cutT=0;
   talk([['勇者','いたぞ、千年竜だ！ 眠っているうちに討つはずが……起きたか！'],['ME','……人のねぐらに、土足で三人。朝めしの前に、まず客から焼くか。'],['勇者','盾を前へ！ 魔法使いは結界を！ 行くぞ！'],['💡 ヒント','うしろの魔法使いが、勇者を回復して結界を張る。先に倒そう']]);}
 // ねぐらを静かに出る（壁は破らない）：画面を暗くして、そのあいだに洞窟を片付け、谷に出たところで明るくする
@@ -8581,7 +8583,7 @@ function updCave(dt,rdt){if(storyBanterHold())return;if(!CAVE.on||state!=='play'
   // 結界：魔法使いが生きている間、7秒ごとに金色の魔法陣で一行を守る（その間は炎が4分の1しか効かない）
   const m=L.find(e=>e.type==='priest'),h=L.find(e=>e.type==='hero');CAVE.bar-=dt;
   if(h&&h.mv==='leap'&&!CAVE.c2&&!CINE.k){CAVE.c2=1;caveSide(h,1.35,13);if(CINE.k===6){TS=0.3;tsT=1.2;}}
-  if(m&&h&&CAVE.bar<=0){CAVE.bar=7;for(const e of L)e.barT=2.6;if(!CAVE.c1&&!CINE.k){CAVE.c1=1;cine(5,1.8,{e:h,k:1,bk:3.2,sd:5.5,mix:0.5,fov:48,cv:1});if(CINE.k===5){TS=0.3;tsT=1.65;}}const c=cpos(h).clone(),d=tmp.subVectors(P.pos,c).normalize().clone();
+  if(m&&h&&CAVE.bar<=0){const late=EASY&&storyDragon()&&heroWindowGet1120(h).seconds>24;CAVE.bar=late?12:7;for(const e of L)e.barT=late?1.35:2.6;if(!CAVE.c1&&!CINE.k){CAVE.c1=1;cine(5,1.8,{e:h,k:1,bk:3.2,sd:5.5,mix:0.5,fov:48,cv:1});if(CINE.k===5){TS=0.3;tsT=1.65;}}const c=cpos(h).clone(),d=tmp.subVectors(P.pos,c).normalize().clone();
     magicCircle(c.clone().addScaledVector(d,3.5),0xffd040,7,2.6,d.clone());magicCircle(cpos(m).clone().addScaledVector(d,2),0xffd040,4,2.6,d.clone());bubble(m,'結界！','',1.4);sfx('heal',m.mesh.position,0.5);}}
 /* ---- 第1章：勇者の次は、緑のワイバーンとの一騎打ち（竜のキャラだけ） ---- */
 {const base=mobileWaveIds;mobileWaveIds=function(i,n){
@@ -9304,7 +9306,7 @@ function showStory(i,ending,fromClear){document.body.classList.remove('escape-pa
   if(!ending&&i===0&&SCN===1)sl=PROLOGUE.concat(sl);
   // 前の章をクリアした直後なら、その章のしめの会話を先に見せる（絵は <章>_c）
   if(fromClear){const PS=STAGES[ending?i:i-1],cl=PS&&((SCN===1&&(TALKS[PS.key]||{}).clear1)||(TALKS[PS.key]||{}).clear);if(cl)sl=kimg(dlg(cl,PS.key+'_c',PS.ch+'　'+PS.place,'クリア！'),(KIMG[PS.key]||{})[cl===(TALKS[PS.key]||{}).clear1?'c1':'c']).concat(sl);}
-  sl=storyArt1120Deck(key,sl);KAMI={sl,i:0,end:!!ending};kamiShow();
+  sl=storyArt1120Deck(key,sl);if(ending&&storyDragon())sl=rdEnding(sl);KAMI={sl,i:0,end:!!ending};kamiShow();
   $('storyGo').dataset.end=ending?'1':'';
   $('story').style.display='flex';$('select').style.display='none';$('over').style.display='none';
   }
@@ -9425,7 +9427,7 @@ function updTalk(dt){const el=$('talk');if(state!=='play'){if(TK.cur||TK.q.lengt
     el.classList.toggle('me',me);el.classList.toggle('ex',/[！!]/.test(tx));el.querySelector('img').onerror=function(){this.style.display='none';};el.querySelector('img').src=pt==='captain'&&SCN===1?'assets/sc1-encounters-1120/royal-captain.webp':pt?`chara/${pt}.webp`:'';el.querySelector('img').style.display=pt?'':'none';el.querySelector('.tn').textContent=nm;el.querySelector('.tt').textContent='';
     el.style.display='none';void el.offsetWidth;el.style.display='flex';
     // 声があれば声を流し、声の長さだけ文を出しておく。無ければ短い音（相手は高く、自分は低く）
-    TK.vd=0;{const a=voice(w,tx);if(a)a.addEventListener('loadedmetadata',()=>{if(TK.cur&&TK.cur[1]===tx)TK.vd=Math.min(9,a.duration/(a.playbackRate||1)+0.3);});else sfx(me?'blipB':'blipA',null,0.5);}
+    TK.vd=0;{const a=voice(w,tx);if(a)a.addEventListener('loadedmetadata',()=>{if(TK.cur&&TK.cur[1]===tx)TK.vd=Math.min(storyDragon()?22:9,a.duration/(a.playbackRate||1)+0.3);});else sfx(me?'blipB':'blipA',null,0.5);}
     const ty=TBOSS[w];const e=ty&&EN.find(x=>x.type===ty&&!x.dead&&(ty!=='wizard'||x.giant));if(e)bubble(e,tx.length>16?tx.slice(0,15)+'…':tx,'boss',3);}
   TK.t+=dt;const n=Math.min(TK.cur[1].length,Math.floor(TK.t*32));if(n!==TK.n){TK.n=n;el.querySelector('.tt').textContent=TK.cur[1].slice(0,n);}}
 // 主人公の話し方（2026-11-14 ふみさん「ブラックジョーク特盛」「主人公の性格と口ぐせ」）：
@@ -10621,7 +10623,7 @@ function frame(now){
   requestAnimationFrame(frame);
   if(!$('title').dataset.off){last=now;return;}
   if(presentationControls()){const eventDt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;presentationFrame(eventDt);return;}presentationUI(Math.min(.05,Math.max(0,(now-last)/1000)));
-  if(state==='play'&&!LVUP&&!PAUSED)autoQ(now-last);else{qAcc=0;qN=0;qSkip=180;}
+  if(state==='play'&&!LVUP&&!PAUSED&&rdShot.quality===null)autoQ(now-last);else{qAcc=0;qN=0;qSkip=180;}
   const rdt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;updateSpecialClock(rdt);
   if(tsT>0){tsT-=rdt;if(tsT<=0)TS=1;}
   if(!PAUSED&&!storyBanterHold()&&!solEncounterActive())updUlt(rdt);
@@ -10712,7 +10714,8 @@ function frame(now){
     if(!SEA_KING_MOVE.ride&&!wormArenaBuried1120())collide(dt);
     if(charKey==='slime')slimeJumpLanding();
     if(banking&&P.bankT===0)endBank();
-    if(P.pos.y>240&&!SEA_KING_MOVE.ride)P.pos.y=240;const pr=Math.hypot(P.pos.x,P.pos.z);if(pr>470){P.pos.x*=470/pr;P.pos.z*=470/pr;}if(DUN.on){P.pos.x=clamp(P.pos.x,DUN.x0+DUN.xm,DUN.x1-DUN.xm);let zl=dunExitLimit(previousExitZ);for(const q of DUN.gates)if(q.open<1&&(P.pos.z>q.z||(TER.gimmickCastle&&previousExitZ>q.z)))zl=Math.max(zl,q.z+7);P.pos.z=clamp(P.pos.z,zl,DUN.z1-8);{const tp=dunFlightCeiling(),lo=Math.min(tp-0.5,DUN.y+(charKey==='wyvern'?12.5:C.model?12:9));if(P.pos.y>tp){P.pos.y=tp;if((charKey==='redcap'||charKey==='slime')&&P.vy>0)P.vel.y=P.vy=0;}if(false&&C.fly&&P.pos.y<lo){P.pos.y+=Math.max((lo-P.pos.y)*0.35,Math.min(lo-P.pos.y,0.9));if(P.vel.y<0)P.vel.y=0;P.onGround=false;}}}if(CAVE.on){const dx=P.pos.x-CAVE.x,dz=P.pos.z-CAVE.z,d=Math.hypot(dx,dz),m=CAVE.R-14;if(d>m){P.pos.x=CAVE.x+dx*m/d;P.pos.z=CAVE.z+dz*m/d;}const top=Math.min(caveTop(Math.min(d,m))-5,CAVE.y+15);if(P.pos.y>top){P.pos.y=top;if((charKey==='redcap'||charKey==='slime')&&P.vy>0)P.vel.y=P.vy=0;}}if(TER.sky&&P.pos.y<WATER+5)P.pos.y=WATER+5;
+    if(P.pos.y>240&&!SEA_KING_MOVE.ride)P.pos.y=240;const pr=Math.hypot(P.pos.x,P.pos.z);if(pr>470){P.pos.x*=470/pr;P.pos.z*=470/pr;}if(DUN.on){P.pos.x=clamp(P.pos.x,DUN.x0+DUN.xm,DUN.x1-DUN.xm);let zl=dunExitLimit(previousExitZ);for(const q of DUN.gates)if(q.open<1&&(P.pos.z>q.z||(TER.gimmickCastle&&previousExitZ>q.z)))zl=Math.max(zl,q.z+7);P.pos.z=clamp(P.pos.z,zl,DUN.z1-8);{const tp=dunFlightCeiling(),lo=Math.min(tp-0.5,DUN.y+(charKey==='wyvern'?12.5:C.model?12:9));if(P.pos.y>tp){P.pos.y=tp;if((charKey==='redcap'||charKey==='slime')&&P.vy>0)P.vel.y=P.vy=0;}if(false&&C.fly&&P.pos.y<lo){P.pos.y+=Math.max((lo-P.pos.y)*0.35,Math.min(lo-P.pos.y,0.9));if(P.vel.y<0)P.vel.y=0;P.onGround=false;}}}if(CAVE.on){const dx=P.pos.x-CAVE.x,dz=P.pos.z-CAVE.z,d=Math.hypot(dx,dz),m=CAVE.R-(rdWormLive()?34:14);if(d>m){P.pos.x=CAVE.x+dx*m/d;P.pos.z=CAVE.z+dz*m/d;}const top=Math.min(caveTop(Math.min(d,m))-5,CAVE.y+15);if(P.pos.y>top){P.pos.y=top;if((charKey==='redcap'||charKey==='slime')&&P.vy>0)P.vel.y=P.vy=0;}}if(TER.sky&&P.pos.y<WATER+5)P.pos.y=WATER+5;
+    if(rdWormLive())rdWormContain(P.pos,5,P.vel);
     cubeRushPostMove(dt);
     ufoTouchGround(dt);
     P.fireCd-=dt;P.inv-=dt;
@@ -27245,7 +27248,7 @@ function storyWyvernAdd(enemy,celebrate=false){
  for(const p of [...PETS])if(!p.storyWyvern&&!p.storyMiniWorm1120)storyWyvernRemove(p);
  UP.pet=0;
  let p=PETS.find(p=>p.storyWyvern);if(p)return p;
- const c=CH.wyvern,d=makeDragon(c.col[0],c.col[1],1.7,{eye:0x60f0ff});attachModel(d.g,'wyvern2');
+ const c=CH.wyvern,d=makeDragon(c.col[0],c.col[1],1.7,{eye:0x60f0ff});if(attachWy3(d.g)){d.g.scale.setScalar(.72);d.g.userData.mv={vx:0,vz:0,vy:0,gnd:false};}else attachModel(d.g,'wyvern2');
  p={g:d.g,id:'wyvern',mid:'wyvern2',fly:true,storyWyvern:true,hp:180,max:180,hitT:0,cd:1.3,rest:0,wind:0,target:null};
  p.g.position.copy(enemy?cpos(enemy):P.pos).add(new V3(-9,3,0));p.g.rotation.y=P.yaw;scene.add(p.g);PETS.push(p);
  if(celebrate){STORY_WYVERN.join={p,t:0,from:p.g.position.clone(),announced:false};p.g.visible=false;P.vel.set(0,0,0);firstplayResetInput();}
@@ -28458,13 +28461,13 @@ function presentationFrame(rdt){
    storyWyvernBeat(rdt);solEncounterTick(rdt);presentationDecorTick(rdt);btkTick(rdt);
    for(const e of EN)if(!e.dead&&e.type==='walker'&&e.intro===1)wkIntroTick(e,rdt);
    // These are existing scripted presentations, not enemy AI or projectiles.
-   formIntroTick(rdt);updFall(rdt);updMix(rdt);
+   formIntroTick(rdt);updFall(rdt);rdFooting(rdt);updMix(rdt);
    if(MSF.on){const visualDt=presentationMsfPhase()?rdt:0;DUN.t+=visualDt;msfPost(visualDt,visualDt);if(storyDragon())updParts(rdt);}
    updPose();cineCam(rdt);updFX(rdt);
   }
  }
  if(window.CAMOV){cam.position.copy(CAMOV.p);cam.lookAt(CAMOV.t);}
- scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);presentationUI(rdt);presentationLetterbox();R.render(scene,cam);
+ rdStageCamera(rdt);scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);presentationUI(rdt);presentationLetterbox();R.render(scene,cam);
 }
 // Explicit talk is an event. say()/bubble() remain short, non-blocking calls.
 {const before=talk;talk=function(lines,options={}){for(const line of lines)line.presentationEvent=options.event!==false;const result=before.apply(this,arguments);presentationControls();return result;};}
@@ -28958,7 +28961,7 @@ function paintDragonWord(el,word){
  img.onload=()=>{if(el.textContent.trim()!==word.trim())return;if(el.matches('#tdash,#tsp,#tsp2'))el.dataset.nm=word.trim();el.replaceChildren(img);el.classList.add('painted-control');};
 }
 for(const el of document.querySelectorAll('#pause,#fs,#paused h1,#resume,#tdash,#tsp,#tsp2,#ult .nm,#cutin .nm')){
- const update=()=>{if(!el.querySelector('img'))paintDragonWord(el,el.textContent);};
+ const update=()=>{if(!el.classList.contains('rdSkill')&&!el.querySelector('img'))paintDragonWord(el,el.textContent);};
  update();new MutationObserver(update).observe(el,{childList:true});
 }
 
@@ -29034,7 +29037,7 @@ function drakStrike1120(e,dt,hd,d3){
 
 
 /* SC1_PARTY_POLISH_1120 */
-const PARTY1120_HEIGHT={hero:3.8,soldier:4.75,priest:3.55};
+const PARTY1120_HEIGHT={hero:3.65,soldier:3.85,priest:3.48};
 const PARTY1120_RETREAT='sc1-party-retreat-1120';
 function party1120Fit(e){
  const actor=e.mesh;
@@ -29043,9 +29046,9 @@ function party1120Fit(e){
  if(!model||e.party1120?.model===model)return e.party1120;
  const box=posedModelBounds(model),height=box.max.y-box.min.y;
  if(!Number.isFinite(height)||height<.01)return null;
- const warrior=e.type==='soldier',scale=PARTY1120_HEIGHT[e.type]/Math.max(.15,e.sc||1)/height/(warrior?Math.abs(model.scale.y):1);
+ const warrior=e.type==='soldier',scale=PARTY1120_HEIGHT[e.type]/Math.max(.15,e.sc||1)/height/Math.abs(model.scale.y);
  model.scale.multiplyScalar(scale);
- if(warrior){model.scale.x*=1.08;model.scale.z*=1.08;model.position.y=-box.min.y*model.scale.y;}else model.position.y-=box.min.y*scale;
+ if(warrior){model.scale.x*=1.08;model.scale.z*=1.08;model.position.y=-box.min.y*model.scale.y;}else model.position.y=-box.min.y*model.scale.y;
  const bones={};
  model.traverse(node=>{if(node.isBone)bones[node.name.split(':').at(-1).replace(/^mixamorig/i,'')]=node;});
  e.party1120={model,y:model.position.y,bones,
@@ -29975,7 +29978,7 @@ function valleyPaceHealth1120(e,hp){e.hp=e.maxHp=hp;}
 {const before=valleyRoyalColumns;valleyRoyalColumns=function(){const rows=before.apply(this,arguments);return valleyPaceScope1120()?rows.map(row=>row.model==='captain'?{...row,depth:30}:row):rows;};}
 {const before=valleyRoyalPatrol;valleyRoyalPatrol=function(){const n=EN.length,r=before.apply(this,arguments);if(valleyPaceScope1120()){
  const actors=EN.slice(n).filter(e=>e.royalPatrol),rows=valleyRoyalColumns();
- actors.forEach((e,i)=>{const row=rows[i];e.valleyPaceRoyal1120=true;if(row?.model==='captain'){e.valleyPaceCaptain1120=true;VALLEY_PACE_1120.captain=e;valleyPaceHealth1120(e,480);}else valleyPaceHealth1120(e,e.type==='cannon'?180:e.type==='archer'?85:110);});
+ actors.forEach((e,i)=>{const row=rows[i];e.valleyPaceRoyal1120=true;if(row?.model==='captain'){e.valleyPaceCaptain1120=true;VALLEY_PACE_1120.captain=e;valleyPaceHealth1120(e,1380);}else valleyPaceHealth1120(e,e.type==='cannon'?370:e.type==='archer'?185:225);});
  }return r;};}
 function valleyPaceRetreatBegin1120(){const s=VALLEY_PACE_1120;if(!s.pending||s.retreat||!valleyPaceScope1120()||state!=='play'||PRESENTATION.owner)return false;
  const actors=EN.filter(e=>!e.dead&&e.valleyPaceRoyal1120).map(e=>({e,start:e.mesh.position.clone(),inv:e.inv}));
@@ -30005,7 +30008,7 @@ function valleyPaceRetreatAbort1120(){const s=VALLEY_PACE_1120,q=s.retreat;s.pen
 {const before=firstplayMission;firstplayMission=function(){if(valleyPaceScope1120()&&curWaves()[wave]?.royalPatrol){if(VALLEY_PACE_1120.retreat)return `隊長を撃破！ 残る${VALLEY_PACE_1120.retreat.count}体が谷の外へ撤退中`;if(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead)return '目的：王国の隊長を倒す。隊長が倒れると残兵は撤退する';}return before.apply(this,arguments);};}
 {const before=clearWorld;clearWorld=function(){valleyPaceRetreatAbort1120();VALLEY_PACE_1120.captain=null;return before.apply(this,arguments);};}
 {const before=setupStage;setupStage=function(i){if(i===0&&SCN===1&&charKey==='dragon'&&EASY){VALLEY_PACE_1120.combat={hero:0,wyvern:0,army:0};VALLEY_PACE_1120.retreated=0;}return before.apply(this,arguments);};}
-window.valleyPaceState1120=()=>({eligible:valleyPaceScope1120(),combatSeconds:{...VALLEY_PACE_1120.combat},retreat:VALLEY_PACE_1120.retreat?{time:VALLEY_PACE_1120.retreat.time,count:VALLEY_PACE_1120.retreat.count}:null,retreated:VALLEY_PACE_1120.retreated,captainAlive:!!(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead),targets:{chapterSeconds:150,heroSeconds:[30,60]},hp:{hero:1200,wyvern:650,captain:480,soldier:110,archer:85,cannon:180}});
+window.valleyPaceState1120=()=>({eligible:valleyPaceScope1120(),combatSeconds:{...VALLEY_PACE_1120.combat},retreat:VALLEY_PACE_1120.retreat?{time:VALLEY_PACE_1120.retreat.time,count:VALLEY_PACE_1120.retreat.count}:null,retreated:VALLEY_PACE_1120.retreated,captainAlive:!!(VALLEY_PACE_1120.captain&&!VALLEY_PACE_1120.captain.dead),targets:{chapterSeconds:150,heroSeconds:[30,60]},hp:{hero:1200,wyvern:650,captain:1380,soldier:225,archer:185,cannon:370}});
 /* END_SC1_VALLEY_PACE_1120 */
 
 
@@ -30312,7 +30315,7 @@ async function paperMotionLoad1120(key){
    s.shown=job;
    $('kz').style.visibility='';
    presentationUI(0);
-   if(!job.sameArt)paperMotionSlide1120();
+   rdPaper(job);
   }finally{s.active=null;story.removeAttribute('aria-busy');}
  });
 };}
@@ -31370,16 +31373,16 @@ function sandwormPrelude1120(){
  sc1BossImage1120('sandworm','hit');sc1BossImage1120('sandworm','down');
  midKami([
   {img:'party-retreat',l:'魔法使いが杖を拾うと、三人は洞窟の出口へ駆けていった。'},
-  {img:'caveworm-emerge',l:'勇者の足音が消えた。今度は宝の山の下で、何かが砂を押し上げている。'},
-  {img:'caveworm-burrow',l:'砂の筋が、弧を描いて近づいてくる。'},
-  {img:'caveworm-lunge',who:'ME',l:'でかい口だな。俺の寝床で朝飯にする気か？'}
+  {img:'caveworm-emerge',l:'勇者たちの足音で、宝の下の砂が震えた。そこは、サンドワームの巣だった。'},
+  {img:'caveworm-burrow',l:'小さな影をかばうように、砂の筋が弧を描いた。'},
+  {img:'caveworm-lunge',who:'ME',l:'なるほど、子守の邪魔をしたか。こっちも寝起きでね。'}
  ].map(slide=>({...slide,ch:'第1章　竜の谷',t:'砂に潜むもの'})),sandwormSpawn1120);
 }
 function sandwormFloor1120(p){return Math.max(CAVE.y,floorAt(p.x,p.z));}
 function sandwormSpawn1120(){
  if(!CAVE.on||!storyDragon()||wave!==0||EN.some(e=>e.type==='sandworm'&&!e.dead))return;
  const x=CAVE.x-24,z=CAVE.z-12;
- P.pos.set(x,0,z+12);P.pos.y=sandwormFloor1120(P.pos)+9;P.yaw=P.lastYaw=Math.PI;P.pitch=0;P.roll=0;P.bankT=P.bankSide=0;P.dodgeT=0;P.vel.set(0,0,0);P.vy=0;D.g.position.copy(P.pos);D.g.rotation.set(0,P.yaw,0,'YXZ');
+ P.pos.set(x,0,z+12);P.pos.y=sandwormFloor1120(P.pos)+9;P.yaw=P.lastYaw=Math.PI;P.pitch=0;P.roll=0;P.bankT=P.bankSide=0;P.dodgeT=P.dashT=0;P.onGround=false;P.rockPrev1119=null;ORB.on=0;P.vel.set(0,0,0);P.vy=0;D.g.position.copy(P.pos);D.g.rotation.set(0,P.yaw,0,'YXZ');
  const rig=makeSandworm1120({scale:1.85,detail:true});
  const holder=new THREE.Group();holder.add(rig.root);
  const e=addEnemy('sandworm',x,z-22,CAVE.y,{mesh:holder});
@@ -31399,7 +31402,7 @@ function sandwormSpawn1120(){
 };}
 {const original=firstplayMission;firstplayMission=function(){
  const e=EN.find(q=>q.type==='sandworm'&&!q.dead);
- if(e)return e.wormPhase==='burrow'?'砂が盛り上がったら横へかわす':'目的：洞窟のサンドワームを倒す';
+ if(e)return rdWormHint(e);
  return original.apply(this,arguments);
 };}
 function sandwormPhase1120(e,phase){
@@ -31464,6 +31467,7 @@ function sandwormFight1120(e,dt){
  const bx=pos.x-CAVE.x,bz=pos.z-CAVE.z;
  const bound=Math.min(1,(CAVE.R-24)/(Math.hypot(bx,bz)||1));
  pos.x=CAVE.x+bx*bound;pos.z=CAVE.z+bz*bound;
+ rdWormContain(pos,10);
  pos.y=sandwormFloor1120(pos)-burrow*4.2;
  poseSandworm1120(e.wormRig,{time:e.t,turn:clamp(turn,-1,1),move,emerge,burrow,bite,covered:1,length:1.72});
 }
@@ -31471,11 +31475,7 @@ function sandwormFight1120(e,dt){
  if(world===scene&&lens===cam&&CAVE.on&&state==='play'&&!CINE.k&&!window.CAMOV&&!presentationHold()){
   const e=EN.find(q=>q.wormRig&&!q.dead);
   if(e){
-   const head=cpos(e),v=e.wormView,dx=head.x-P.pos.x,dz=head.z-P.pos.z,d=Math.hypot(dx,dz)||1;
-   v.t.copy(P.pos).lerp(head,.56);
-   const back=cam.aspect<.85?25:19;
-   v.p.set(P.pos.x-dx/d*back+dz/d*6,P.pos.y+11,P.pos.z-dz/d*back-dx/d*6);
-   cam.position.copy(v.p);cam.lookAt(v.t);cam.updateMatrixWorld();
+   rdWormCamera(e);
   }
  }
  return before.apply(this,arguments);
@@ -31886,10 +31886,10 @@ function maouDarkRelease1212(S,U){
   p.needsUpdate=true;bolts.material.opacity=.95*fade;
  });
 }
-{const before=msfUlt;msfUlt=function(S,second){const r=before.apply(this,arguments);if(storyDragon()&&S.ult)maouDarkCharge1212(S,S.ult);return r;};}
+{const before=msfUlt;msfUlt=function(S,second){const r=before.apply(this,arguments);if(storyDragon()&&S.ult){maouDarkCharge1212(S,S.ult);rdSpell(S,S.ult,false);}return r;};}
 {const before=msfUltPose;msfUltPose=function(B,U){const r=before.apply(this,arguments);if(U.second){B.LeftArm.rotation.set(B.RightArm.rotation.x,-B.RightArm.rotation.y,-B.RightArm.rotation.z);B.LeftForeArm.rotation.set(B.RightForeArm.rotation.x,-B.RightForeArm.rotation.y,-B.RightForeArm.rotation.z);}return r;};}
 {const before=msfUltTick;msfUltTick=function(S,dt){const u=S.ult,release=u?.b,hit=u?.h,r=before.apply(this,arguments);if(!u||!storyDragon()||dt<=0)return r;
- if(!release&&u.b)maouDarkRelease1212(S,u);
+ if(!release&&u.b){maouDarkRelease1212(S,u);rdSpell(S,u,true);}
  if(!hit&&u.h){const at=P.pos.clone().add(new V3(0,2,0));flashV=Math.min(flashV,.18);for(let i=0;i<3;i++){const ring=maouDarkRing1212(1,i===1?0xef76cd:0x9249d9,.8);ring.position.copy(at);ring.quaternion.copy(cam.quaternion);ring.rotateY(i*.7);ring.name='maouDarkImpact1212';fxAdd(ring,.85+i*.12,(o,k)=>{o.scale.setScalar(3+k*(15+i*3));o.material.opacity=.75*(1-k)**1.5;});}}
  return r;};}
 const MAOU_RECOIL_1212={age:2,strength:0,bones:[],hits:0};
@@ -31909,6 +31909,462 @@ function maouRecoilReset1212(){for(const [bone,x,z] of MAOU_RECOIL_1212.bones){b
 {const before=presentationStoryPanel;presentationStoryPanel=function(){const r=before.apply(this,arguments);$('story').classList.toggle('maou-intro-1212',state==='story'&&paperMotionLine1120()?.img==='maou-sealed-1212');return r;};
  const style=document.createElement('style');style.textContent='body.presentation-event #story.maou-intro-1212 .box{width:min(900px,100%,calc(var(--story-art-height)*1.5))!important}body.presentation-event #story.maou-intro-1212 .kami{aspect-ratio:3/2!important}body.presentation-event #story.maou-intro-1212 #stPic{object-fit:contain!important;object-position:center!important;transform:none!important}';document.head.appendChild(style);}
 window.maouEffects1212=()=>({charge:FXL.filter(f=>f.m.name==='maouDarkCharge1212').length,beam:FXL.filter(f=>f.m.name==='maouDarkBeam1212').length,recoil:MAOU_RECOIL_1212.age<1,hits:MAOU_RECOIL_1212.hits,phase:MSF.ph,spell:MSF.ult?{t:MSF.ult.t,cast:MSF.ult.cast,second:MSF.ult.second}:null});
+
+
+const RD_VOICE={"N|前世の俺の仕事は、法では裁けない悪人の「後しまつ」。残業代は出なかったが、やりがいはあった。": "rd12/fc76454bc4eaad9.mp3", "N|最期の日。気がつくと、雲の上を歩いていた。足もとに、地面がない。": "rd12/f28b0aa34111a65.mp3", "N|銀の髪の女神が、手をさしのべて笑った。「ようこそ。あなたの行き先が、決まりました」": "rd12/ffcda6e33cff76f.mp3", "N|「行き先？ 天国か、地獄か」「いいえ。剣と魔法の世界です。もう一度、生まれていただきます」": "rd12/fe70b9707922fff.mp3", "N|「ことわる。もう十分、働いた」女神は、ほほえんだまま、首をかしげた。": "rd12/f89f6ad9362c63a.mp3", "N|「あなたは、裁きすぎました。ですから、これは、ごほうびではありません。罰です」": "rd12/f7a103b27451a9c.mp3", "N|「次は、人に狩られる側。竜になりなさい」足もとに、光の輪がひらいた。": "rd12/f6442308c0460ed.mp3", "N|魂は空を落ちて、山奥で千年眠る一匹の竜の中へ。――退職金のかわりが、これらしい。": "rd12/fd4353f6db0bba5.mp3", "N|目を開けると、翼と牙と炎があった。……悪くない。前より道具がいい。この世界でも、悪いやつだけ、丸焼きにする。": "rd12/f95630f6bd28798.mp3", "N|千年の眠りから、竜は目を覚ました。寝起きは、きわめて悪い。": "rd12/f09e057f006f0b4.mp3", "N|起こしたのは、ねぐらに乗りこんできた勇者の一行。寝ているうちに討つつもりだったらしい。": "rd12/ff94793e3dbe2c4.mp3", "N|まずは、土足の客を追い返す。朝めし前の、軽い火あそびだ。": "rd12/f588efaa61ed1cb.mp3", "勇者|いたぞ、千年竜だ！ 眠っているうちに討つはずが……起きたか！": "rd12/f7d1c466b521fb5.mp3", "ME:d|……人のねぐらに、土足で三人。朝めしの前に、まず客から焼くか。": "rd12/f567439afccf47e.mp3", "勇者|盾を前へ！ 魔法使いは結界を！ 行くぞ！": "rd12/f29cfb3a7db5af9.mp3", "勇者|くっ……寝起きでこの強さか！ 引くぞ、王都で立て直す！": "rd12/fce001ee31f0e1c.mp3", "ME:d|逃げ足だけは一流だな。……やれやれ、二度寝するか。": "rd12/ff29f7462b4571c.mp3", "N|魔法使いが杖を拾うと、三人は洞窟の出口へ駆けていった。": "rd12/fef248162997cf2.mp3", "N|勇者たちの足音で、宝の下の砂が震えた。そこは、サンドワームの巣だった。": "rd12/f6cfa903bc7c8cd.mp3", "N|小さな影をかばうように、砂の筋が弧を描いた。": "rd12/fbd36fc7605aa44.mp3", "ME:d|なるほど、子守の邪魔をしたか。こっちも寝起きでね。": "rd12/f3170d801dbd65f.mp3", "N|砂の中から、さっきの小さな影が顔を出した。どうやら赤い竜のほうが気に入ったらしい。": "rd12/f282a9f4b56e69b.mp3", "N|砂ぼこりが静まると、ねぐらの入り口に翼の影が差した。": "rd12/f8f95b88280e478.mp3", "緑のワイバーン|見つけましたよ、若。千年の寝ぼうとは、あきれた竜です": "rd12/f4d73ee819cf6e5.mp3", "ME:d|……だれだ。目覚ましを頼んだ覚えは、ない": "rd12/f7cf22380fc4829.mp3", "緑のワイバーン|若の目付け役です。千年、ここで目覚めを待っておりました": "rd12/f65ce040377dd2d.mp3", "ME:d|（この体には、世話係がいたのか。……福利厚生は、前世よりいいな）": "rd12/f284a5771b80513.mp3", "緑のワイバーン|さあ、寝起きの稽古です。模擬戦を一本！ 手加減はいたしません": "rd12/f67443f6ffb9da8.mp3", "ME:d|起きてすぐ体を動かすやつは、信用しないことにしている。……一本だけだ": "rd12/f31843cefdb0e21.mp3", "緑のワイバーン|お見事です、若。ここからは私がお供いたします": "rd12/f564073f698f3fc.mp3", "王国の隊長|前衛、展開！\n弓隊と砲隊は後へ！": "rd12/f7ef2fab0c1a1e3.mp3", "ME:d|ここまで追ってきたか。\nなら、まとめて相手をしてやる。": "rd12/f2485c3e41d26e7.mp3", "緑のワイバーン|王国軍は谷から退きました。勇者の背後に、あれほどの兵がいたとは": "rd12/f0074e072b50727.mp3", "緑のワイバーン|若、お見事です。ここはもう安全ですが、洞窟の奥には古い石段が残っております": "rd12/fe38f32e6282b40.mp3", "ME:d|朝から騒がしいと思ったら、家の下にも何かいるのか": "rd12/f2a2584cf13a90d.mp3", "緑のワイバーン|ですが、調子に乗ってはいけません。言うことを聞かない竜は、地下の「封印の魔王」に食べられますよ": "rd12/f02f92faf757f90.mp3", "ME:d|……封印。魔王。くわしく聞こう。場所は、どこだ": "rd12/fe9375e3a7c3080.mp3", "緑のワイバーン|こ、こわがるところです、若！ ……ねぐらの奥の、古い階段の下ですが": "rd12/fbac1bb7b02ed30.mp3", "ME:d|人の寝床の下に、危険物か。……大家として、見回りに行く。お前も来い": "rd12/f2d9b2cca38d92e.mp3", "N|― 第2章　地下の迷宮 ―": "rd12/f91b7c95da7047d.mp3", "N|赤い竜とワイバーンは、洞窟の奥で古い石段を見つけた。": "rd12/fa96b506e87f541.mp3", "N|階段の下に広がる石の迷宮には、小鬼やスライムが住みついていた。": "rd12/febaa3224eaa4ec.mp3", "N|小鬼たちを追い払い、石の広間を抜けて奥の扉へ進む。": "rd12/fd362d388817afb.mp3", "ME:d|石の広間に、たいまつ。……だれが油代を払っている": "rd12/f6818dee79c3e2b.mp3", "ME:d|小鬼たちは片づいた。この先に、まだ別の広間があるな。": "rd12/fdffcd94cbf2f40.mp3", "N|― 第3章　封印の番人 ―": "rd12/f7b660d92abbe80.mp3", "N|石の広間を抜けると、鎖で閉ざされた封印の扉が見えた。": "rd12/f9322912b2d8520.mp3", "N|扉を背に、古いよろいを着た竜人が立っている。封印を守る番人だ。": "rd12/f631333bed45193.mp3", "N|竜人は斧を頭上に構え、ひざを曲げた。跳び上がって斧をたたきつける気だ。赤い竜は、着地する場所を見定めた。": "rd12/faae9c33e735a44.mp3", "よろいの竜人|あの扉の向こうには、封じられた魔王がいる。仲間は戻らなかった。お前まで失わせはせん。": "rd12/fa43e8e271ef15f.mp3", "ME:d|守っているのは、扉ではなく、ここへ来る者の命か。ならば、おれが戻れるだけの竜か、確かめろ。": "rd12/ff7d9b4597c7279.mp3", "よろいの竜人|見事だ。封印を開くなら赤い石を壊せ。……必ず、戻ってこい。": "rd12/f1564a8e816b42a.mp3", "N|― 最終章　封印の扉 ―": "rd12/f09e6c0f35cea9c.mp3", "N|竜人が斧を下ろした。奥の鉄扉には、まだ鎖がかかっている。": "rd12/f282988a0e73ce9.mp3", "N|赤い石は四つ。どの石からも、扉のかんぬきへ鎖が伸びている。": "rd12/f190e22042027a5.mp3", "N|一つずつ石を砕けば、鎖が外れる。竜は手前の石へ向き直った。": "rd12/f56955c7a3a4d4c.mp3", "N|扉のむこうは、広い封印の間だった。祭だんの上、赤い光の輪の中から、だれかが、こちらを見ている。": "rd12/fcc7d41074ccd34.mp3", "魔王|よくぞ、扉の封印を破ってくれたな、竜。千年ぶりの客だ。わしは、ここに封じられた魔王よ": "rd12/f6694e85ee4dcfa.mp3", "魔王|ついでだ。わしをしばる、この最後の封印も、解いてくれぬか。どうせ古びて、いずれは解ける。礼に、金は好きなだけやろう": "rd12/f27d74efa728cb0.mp3", "ME:d|ことわる。封印は、おれが張り直しておく。寝床の下に、危険物は置けない": "rd12/f3c00fe89ec6039.mp3", "魔王|ま、待て！ わしを封じたのは、千年前の連中だ。今の世に、恨みは無い！": "rd12/f90b6d1bc194460.mp3", "ME:d|信用できないな。そう言うやつを、前世で山ほど見た": "rd12/f0b19349a69f1ed.mp3", "魔王|な、ならば、千年前にほろんだ古い魔法を教えてやる！ ……いや、竜が魔法など、興味ないわな……": "rd12/f9effe74cc12158.mp3", "ME:d|……古い魔法。見せろ。いま、解く": "rd12/fba231968450ab0.mp3", "魔王|え": "rd12/f3956ca6227412a.mp3", "魔王|あつっ！ ま、待て、わしごと焼くな！ 鎖だけじゃ、鎖だけ！": "rd12/f83873199ebc1bf.mp3", "ME:d|むずかしい注文だ。……動くな": "rd12/f528abbae0de9bf.mp3", "魔王|ほ、本当に解きおった……！ 解いてくれて、ありがとよ、竜": "rd12/f185b63b4f24a13.mp3", "魔王|古い魔法だったな。礼は――これだ。千年前、国をひとつ消した術よ！": "rd12/feed2b3a9b0d461.mp3", "魔王|どうだ。骨も残るまい……": "rd12/f7bfbda6b6f2147.mp3", "ME:d|……いい術だ。組み立ても、形も、出し方も、見たことがない。もう少し、見せてくれるか": "rd12/fffcfdb0378c9de.mp3", "魔王|な……効いておらんのか!?": "rd12/ff0fd56c3ec4cda.mp3", "N|封印を解かれた魔王は、大きな翼を広げて飛び上がった。赤い竜も、翼をひらいて迎え撃つ。": "rd12/fbc2f1d8f585a8f.mp3", "ME:d|さっきの古い魔法を、もう一度。今度は、組み立てから見せてくれ": "rd12/f3c32be7e9a3fff.mp3", "魔王|見世物ではない！ ならば、両手に練った魔力で焼き尽くしてくれる！": "rd12/fcb0a7ade32bca4.mp3", "ME:d|見ている。狙いを定めてから、撃て": "rd12/f9f9dec73434677.mp3", "魔王|今度こそ、跡形も……なぜ立っておる!?": "rd12/f9f3abf728457a1.mp3", "ME:d|見えた。両手で魔力を練って、前へ押し出す。……いい術だ": "rd12/f53f0b676f88d80.mp3", "魔王|くっ、ならば次は、見切れぬ速さで仕留める！": "rd12/f285405f05efe50.mp3", "魔王|ま、待て……おぬし、よけるとか守るとか、せんのか？ ふつう、するじゃろ！": "rd12/f36f369156db915.mp3", "ME:d|よける？ ……その発想は無かった。焼けば止まる": "rd12/fb13360aa1f29ca.mp3", "魔王|千年みがいた奥義を、顔で受けおって……この、石頭の大トカゲめ……": "rd12/f1dec40fceda905.mp3", "ME:d|竜だ。……さて。次は、守りの術を見せてくれ": "rd12/f6cb8f8d52c3522.mp3", "N|竜の必殺技が、魔王の守りを打ち砕いた。炎は、翼も魔法も、たちまち包み込む。": "rd12/f40b944417acb22.mp3", "N|炎が消えると、そこには灰だけが残っていた。竜は首をかしげた。": "rd12/f6b760bc60445d9.mp3", "ME:d|……守りの術は、苦手だったのか。": "rd12/f681f8c1594d0b9.mp3"};
+// 本編の砂洞。方向は常に自分の正面を基準にする。
+function rdWormLive(){return CAVE.on&&SCN===1&&EN.some(e=>e.wormRig&&!e.dead);}
+function rdWormContain(p,pad,velocity){
+ const cx=CAVE.x,cz=CAVE.z;
+ function edge(x,z,limit,inner){
+  let dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);
+  if(inner?d>=limit:d<=limit)return;
+  if(d<.0001){dx=0;dz=1;d=1;}
+  const nx=dx/d,nz=dz/d;
+  p.x=x+nx*limit;p.z=z+nz*limit;
+  if(velocity){
+   const normal=velocity.x*nx+velocity.z*nz;
+   if(inner?normal<0:normal>0){velocity.x-=nx*normal;velocity.z-=nz*normal;}
+  }
+ }
+ for(let k=0;k<3;k++){
+  for(const [x,z,r,h] of CAVE.ob||[])if(p.y<CAVE.y+h+pad*.6)edge(x,z,r+pad,true);
+  if(p.y<CAVE.y+13)edge(cx,cz+18,13+pad,true);
+  edge(cx,cz,CAVE.R-(velocity?34:36),false);
+ }
+}
+function rdWormCamera(e){
+ const v=e.wormView,s=Math.sin(P.yaw),c=Math.cos(P.yaw),mobile=cam.aspect<.84;
+ const back=mobile?26:20,up=mobile?12:10;
+ v.t.copy(P.pos);v.t.x+=s*15;v.t.z+=c*15;v.t.y+=clamp(P.pitch*6,-3,3)+1.2;
+ const place=(d,h)=>{v.p.set(P.pos.x-s*d,P.pos.y+h,P.pos.z-c*d);
+  v.p.y=Math.min(v.p.y,caveTop(Math.hypot(v.p.x-CAVE.x,v.p.z-CAVE.z))-2);
+ };
+ place(back,up);
+ if(hlBlock(P.pos,v.p)){
+  for(let d=back;d>=7;d-=2){
+   place(d,up+5);if(!hlBlock(P.pos,v.p))break;
+  }
+ }
+ cam.position.copy(v.p);cam.lookAt(v.t);cam.updateMatrixWorld();
+}
+function rdWormHint(e){
+ return ({burrow:'砂の筋が追ってくる。横へ旋回！',warn:'砂が盛り上がった！ 突進で離れよう',spring:'飛び出した口をかわそう',rest:'今が反撃のチャンス！ 頭を狙おう'})[e.wormPhase]||'砂の巣を守るサンドワームを倒そう';
+}
+// 低い弦の刻みと太鼓。潜ると旋律が止み、地上に戻る直前に連打。
+SONGS.dunes={bpm:116,level:1.08};
+function rdDunes(s,b,t,sp){
+ const worm=EN.find(e=>e.wormRig&&!e.dead);
+ if(!worm)return;
+ const root=[38,38,39,36,38,41,39,33][b%8],under=worm.wormPhase==='burrow',warn=worm.wormPhase==='warn';
+ if([0,3,6,10,12].includes(s)){
+  mBass(t,mf(root+(s===6?7:0)),sp*(s===12?3:1.7),.23);
+  mTom(t,s===0?93:142);
+ }
+ if(s===0||s===10)mKick(t);
+ if(s%2===0)mHat(t,under?.036:.065);
+ if(warn&&s%2===0)mTom(t,180+s*6);
+ if(under||warn)return;
+ const phrase=[[62,63,0,69,67,0,63,62],[0,57,60,62,0,0,0,0],[63,67,70,0,69,67,63,0],[60,0,62,63,0,60,57,0],
+ [74,0,75,72,69,0,70,69],[65,69,72,0,70,69,65,0],[63,0,62,60,63,0,67,0],[61,0,64,67,0,61,0,0]][b%8];
+ if(!(s%2)&&phrase[s/2])mColor('reed',t,mf(phrase[s/2]),sp*(phrase[s/2+1]?1.6:3.3),.095);
+ if(s===0)mPad(t,[mf(root+12),mf(root+19)],sp*14,.034);
+}
+{const base=addEnemy;addEnemy=function(type){
+ const e=base.apply(this,arguments);
+ if(!e||!storyDragon()||e.boss)return e;
+ const chapter=STAGES[stage]?.key;
+ if((chapter==='dungeon'||chapter==='maou')&&['slime','skel','bat','imp','ogre','goblin','soldier','archer'].includes(type)){
+  e.maxHp=e.hp=Math.round(Math.max(e.maxHp*(EASY?1.68:1.38),type==='imp'?230:175));
+ }
+ return e;
+};}
+// 隊列が崩れるまで盾役が隊長を援護する。HPの下限は設けない。
+{const base=hitEnemy;hitEnemy=function(e,n,...args){
+ if(storyDragon()&&n>0&&e){
+  if(EASY&&e.cave&&(e.type==='soldier'||e.type==='priest')){
+   n*=.86;
+   if(e.t<6)n*=.58;
+  }
+  if(EASY&&e.cave&&e.type==='hero'&&heroWindowGet1120(e).seconds>=55)n*=1.45;
+  if(e.royalPatrol&&e.rdLeader){
+   const guard=EN.filter(a=>a!==e&&a.royalPatrol&&!a.dead&&a.type==='soldier').length;
+   n*=guard>=10?.56:guard>=5?.76:1;
+  }
+  if(e.wormRig&&e.wormPhase==='rest')n*=1.45;
+ }
+ return base.call(this,e,n,...args);
+};}
+{const before=valleyRoyalPatrol;valleyRoyalPatrol=function(){
+ const n=EN.length,result=before.apply(this,arguments);
+ if(storyDragon()){
+  const rows=valleyRoyalColumns();
+  EN.slice(n).filter(e=>e.royalPatrol).forEach((e,i)=>{
+   e.rdLeader=rows[i]?.model==='captain';
+   if(!EASY)e.hp=e.maxHp=Math.round(e.maxHp*(e.rdLeader?1.72:1.22));
+   if(e.type==='cannon')return;
+   const model=e.mesh.userData.mix?.mx?.getRoot()?.parent;
+   if(!model||model===e.mesh||model.parent!==e.mesh)return;
+   model.updateWorldMatrix(true,true);
+   const bounds=posedModelBounds(model),height=(bounds.max.y-bounds.min.y)*model.getWorldScale(new V3()).y;
+   if(height>.15){
+    const mounted=/mounted|rider/.test(String(e.mesh.userData.okuAppearance||e.model||''));
+    const wanted=e.rdLeader?3.86:mounted?5.3:e.type==='archer'?3.27:3.46;
+    model.scale.multiplyScalar(wanted/height);
+    model.position.y=-bounds.min.y*model.scale.y;
+    e.rdHeight=wanted;
+   }
+  });
+ }
+ return result;
+};}
+{const before=petHurt;petHurt=function(p,n,cont){
+ if(EASY&&storyDragon()&&(p.storyWyvern||p.storyMiniWorm1120))n*=.55;
+ return before.call(this,p,n,cont);
+};}
+// 竜人の間の外側に生成された谷の岩山や地表を描画しない。
+{const before=setupStage;setupStage=function(i){
+ const r=before.apply(this,arguments);
+ if(sc1GuardianStory1120()&&DUN.on)for(const item of TERRAIN)if(item!==DUN.g)item.visible=false;
+ return r;
+};}
+
+// 掛け合いでは戦闘時の負荷調整を引き継がず、元の倍率は終わった時点で復元する。
+const rdShot={quality:null,line:null,age:0,anims:[],glow:null};
+function rdResolution(){
+ const cinematic=state==='play'&&(storyDragon()&&(presentationHold()||solEncounterActive()||CINE.k>=2)||SCN===5&&(CINE.k>=2||TK.cur||BTK.on)||!!TK.cur&&charKey==='ground');
+ if(cinematic&&rdShot.quality===null){
+  rdShot.quality=R.getPixelRatio();
+  const ratio=Math.max(rdShot.quality,Math.min(devicePixelRatio||1,1.4,Math.sqrt(2100000/(innerWidth*innerHeight))));
+  if(ratio!==rdShot.quality)R.setPixelRatio(ratio);
+ }else if(!cinematic&&rdShot.quality!==null){
+  R.setPixelRatio(rdShot.quality);rdShot.quality=null;qSkip=90;
+ }
+}
+{const before=presentationUI;presentationUI=function(){
+ const r=before.apply(this,arguments);rdResolution();
+ if(storyDragon()&&state==='play'&&TK.cur&&rdShot.line!==TK.cur){
+  rdShot.line=TK.cur;rdShot.age=0;
+  rdText(TK.cur[0]==='ME'?-1:1);
+ }
+ return r;
+};}
+function rdFooting(dt){
+ if(!storyDragon()||!D?.g)return;
+ if(CAVE.on)for(const item of TERRAIN)item.visible=false;
+ const a=P.pos,ground=DUN.on?dunBodyY():Math.max(CAVE.on?CAVE.y:-Infinity,floorAt(a.x,a.z));
+ P.onGround=a.y<=ground+C.gOff+.38;
+ if(solEncounterActive()&&solEncounter.kind==='wyvern'){
+  const g=solEncounter.e.mesh,at=g.position;
+  if(g.userData.mv)g.userData.mv.gnd=at.y<=floorAt(at.x,at.z)+.6;
+ }
+}
+function rdStageCamera(dt){
+ if(!storyDragon()||state!=='play'||!TK.cur||PAUSED||LVUP)return;
+ const q=solEncounter,me=TK.cur[0]==='ME',t=rdShot.age+=dt;
+ const slide=1-Math.exp(-t*.72),wide=cam.aspect>.86;
+ const shot=(target,from)=>{cam.position.copy(from);cam.lookAt(target);cam.updateMatrixWorld(true);};
+ if(q?.kind==='cave'&&q.waiting&&q.phase===1){
+  const center=q.e.mesh.position.clone(),y=CAVE.y;
+  if(me){
+   const head=mouthPos().clone(),look=P.pos.clone().lerp(head,.64);
+   const eye=look.clone().addScaledVector(q.axis,(wide?14:20)-slide*2).addScaledVector(q.side,wide?7:5);
+   eye.y-=2;look.y-=.7;shot(look,eye);
+  }else{
+   const group=/盾/.test(TK.cur[1]);
+   const mark=group?q.k.mesh.position.clone().lerp(q.m.mesh.position,.35):center;
+   mark.y=y+1.87;
+   const dist=(group?(wide?9.5:19.5):(wide?6.9:10.7))-slide*1.15;
+   const eye=mark.clone().addScaledVector(q.axis,-dist).addScaledVector(q.side,group?2.0:-1.45+slide*.9);
+   eye.y=y+2.35+slide*.3;shot(mark,eye);
+  }
+ }else if(CAVE.on&&CAVE.flee&&TK.cur[0]==='勇者'){
+  const hero=EN.find(e=>e.cave&&e.type==='hero'&&!e.dead);if(!hero)return;
+  const mark=hero.mesh.position.clone();mark.y+=1.92;
+  const dir=P.pos.clone().sub(mark).setY(0).normalize();
+  const eye=mark.clone().addScaledVector(dir,wide?7:10);eye.y+=.65;shot(mark,eye);
+ }else if(STORY_WYVERN.join?.p.g.visible&&TK.cur[0]==='緑のワイバーン'){
+  const g=STORY_WYVERN.join.p.g,look=g.position.clone();look.y+=1.4;
+  const dir=new V3(Math.sin(g.rotation.y+.6),.2,Math.cos(g.rotation.y+.6));
+  shot(look,look.clone().addScaledVector(dir,(wide?15:22)-slide*2));
+ }
+}
+function rdText(dir){
+ const u=presentationNodes();
+ for(const a of rdShot.anims)a.cancel();rdShot.anims=[];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ease='cubic-bezier(.18,.86,.18,1)';
+ for(const [el,x,delay] of [[u.face,38,0],[u.speaker,24,40],[u.text,22,70]]){
+  if(!el.hidden)rdShot.anims.push(el.animate([{opacity:0,translate:dir*x+'px 6px'},{opacity:1,translate:'0 0'}],{duration:440,delay,fill:'backwards',easing:ease}));
+ }
+}
+// 紙芝居の背景、見出し、ページ送り、前景は別々に動く。台詞だけが変わるページでは絵を維持。
+const rdPaperUI=(()=>{
+ const create=(tag,id,host)=>{const e=document.createElement(tag);e.id=id;e.setAttribute('aria-hidden','true');host.append(e);return e;};
+ const deck=$('story'),back=create('div','rdBackdrop',deck),head=create('div','rdChapter',deck),bar=create('i','rdProgress',deck),particles=create('div','rdCinders',$('kami'));
+ head.innerHTML='<small></small><b></b><span></span>';
+ const style=create('style','rdStyles',document.head);
+ style.textContent=`
+ #rdBackdrop,#rdChapter,#rdProgress,#rdCinders{display:none;pointer-events:none}
+ body.presentation-event #story.rdDeck{background:#090d14!important;overflow:hidden!important;isolation:isolate;--gold:#ffdb96;--rd-max:min(94vw,calc(61dvh * var(--rd-ar)),980px)}
+ #story.rdDeck #rdBackdrop{display:block;position:absolute;inset:-36px;z-index:-1;background-size:cover;background-position:center;filter:blur(26px) saturate(1.15);opacity:.44}
+ #story.rdDeck:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#090c14cb,transparent 46%,#060a10e8)}
+ body.presentation-event #story#story#story.rdDeck .box{position:absolute!important;left:50%!important;top:48%!important;transform:translate(-50%,-50%)!important;width:var(--rd-max)!important;max-width:none!important}
+ #story.rdDeck .kstage{background:none!important;box-shadow:none!important;border:none!important}
+ #story.rdDeck .kstage:before,#story.rdDeck .kstage:after,#story.rdDeck .kami:before,#story.rdDeck .kami:after{display:none!important}
+ body.presentation-event #story#story#story.rdDeck .kami{aspect-ratio:var(--rd-ar)!important;height:auto!important;position:relative;isolation:isolate;overflow:hidden;border:1px solid #fad18b88!important;border-radius:3px!important;box-shadow:0 20px 68px #0009,0 0 0 4px #090b1044}
+ body.presentation-event #story#story#story.rdDeck #stPic{width:100%!important;height:100%!important;inset:0!important;object-fit:contain!important;object-position:center!important}
+ #story.rdDeck #rdChapter{display:flex;position:absolute;align-items:baseline;gap:12px;left:50%;transform:translateX(-50%);top:calc(48% - var(--rd-max) / var(--rd-ar) / 2 - 37px);color:#ffebc5;width:var(--rd-max);padding-inline:6px;box-sizing:border-box;font:600 clamp(15px,2.1vw,23px) "Yu Mincho",serif;letter-spacing:.065em}
+ #rdChapter small{font:700 11px system-ui;color:var(--gold);letter-spacing:.08em}
+ #rdChapter b,#rdChapter small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #rdChapter span{margin-left:auto;white-space:nowrap;font:600 12px Georgia;color:#fff0ce;letter-spacing:.13em}
+ #story.rdDeck #rdProgress{display:block;position:absolute;bottom:0;left:0;width:100%;height:3px;transform-origin:0 0;background:linear-gradient(90deg,#bd5b36,#ffe5a1);z-index:10}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel{position:absolute;left:50%;transform:translateX(-50%);width:min(94vw,740px);top:auto;bottom:max(16px,env(safe-area-inset-bottom));max-height:26dvh;min-height:0;padding:16px 14px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 11px}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel.no-face{grid-template-columns:minmax(0,1fr) auto}
+ body.presentation-event #story#story#story.rdDeck #presentationNext{position:static;align-self:center;grid-column:-2;width:66px;padding:9px 4px;grid-row:1/span 2}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel p{max-height:calc(26dvh - 40px);line-height:1.65;font-size:clamp(15px,3.9vw,19px);overflow:auto;text-align:left}
+ body.presentation-event #story.rdDeck #presentationPanel:not(.no-face) strong{max-width:72px;font-size:13px}
+ body.presentation-event #presentationPanel{border-radius:5px;border:1px solid #f2c28275;border-top-color:#ffd995ce;background:linear-gradient(120deg,#131924fa,#11141cf5);box-shadow:0 8px 30px #0007;color:#fff7e6}
+ #story.rdDeck #rdCinders{display:block;position:absolute;inset:0;overflow:hidden;z-index:3}
+ #rdCinders i{position:absolute;width:3px;height:5px;border-radius:50%;background:#ffe4a0;box-shadow:0 0 6px 2px #ff6518}
+ #story.rdAsh #rdCinders i{background:#fff7dcaa;box-shadow:0 0 2px #ffdda577}
+ @media(orientation:portrait){
+  body.presentation-event #story#story#story.rdDeck .box{top:44%!important}
+  #story.rdDeck #rdChapter{top:calc(44% - var(--rd-max) / var(--rd-ar) / 2 - 35px);gap:6px}
+  body.presentation-event #story#story#story.rdDeck #presentationPanel{bottom:max(4.5dvh,env(safe-area-inset-bottom))}
+ }
+ @media(max-height:540px) and (orientation:landscape){
+  body.presentation-event #story.rdDeck{--rd-max:min(54vw,calc(71dvh * var(--rd-ar)))}
+  body.presentation-event #story#story#story.rdDeck .box{left:29%!important;top:53%!important}
+  #story.rdDeck #rdChapter{left:29%;top:4%;width:53vw;font-size:14px}
+  body.presentation-event #story#story#story.rdDeck #presentationPanel{width:39vw;left:auto;right:3vw;bottom:8%;transform:none;max-height:70dvh;padding:11px;grid-template-columns:auto 1fr}
+  body.presentation-event #story#story#story.rdDeck #presentationPanel p{max-height:38dvh;grid-column:1/-1;grid-row:3;font-size:14px}
+  body.presentation-event #story#story#story.rdDeck #presentationNext{grid-row:1;grid-column:2;justify-self:end}
+ }
+ `;
+ return {deck,back,head,bar,particles};
+})();
+function rdPaper(job){
+ const {deck,back,head,bar,particles}=rdPaperUI,art=$('stPic'),stage=$('kz');
+ const {line,index,sameArt}=job,n=job.deck.sl.length,ash=line.img==='maou_ash_1119',burn=line.img==='maou_burn_1119';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ deck.classList.add('rdDeck');deck.classList.toggle('rdAsh',ash);
+ deck.style.setProperty('--rd-ar',job.image?.naturalWidth?job.image.naturalWidth/job.image.naturalHeight:1.5);
+ const dir=line.who==='ME'?-1:line.who?1:index%2?-1:1;
+ head.children[0].textContent=line.ch||'';head.children[1].textContent=line.t||'';
+ head.children[2].textContent=String(index+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+ bar.style.transform='scaleX('+((index+1)/n)+')';
+ bar.style.transition=reduce?'none':'transform .6s ease';
+ rdText(dir);
+ if(sameArt)return;
+ particles.getAnimations().forEach(a=>a.cancel());
+ back.style.backgroundImage='url("'+art.src+'")';
+ for(const el of [stage,back,head])for(const anim of el.getAnimations())anim.cancel();
+ particles.replaceChildren();
+ if(reduce)return;
+ const ease='cubic-bezier(.19,1,.22,1)';
+ stage.animate([{translate:dir*45+'% 0',clipPath:dir>0?'inset(0 0 0 52%)':'inset(0 52% 0 0)',scale:'1.085',opacity:.14},{translate:'0 0',clipPath:'inset(0)',scale:'1',opacity:1}],{duration:ash?1150:790,easing:ease});
+ head.animate([{translate:'-18px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:640,easing:ease});
+ back.animate([{scale:'1.22',opacity:.19},{scale:'1',opacity:.44}],{duration:2900,easing:ease});
+ if(ash||burn){
+  if(burn)particles.animate([{background:'#fff0'},{background:'#ffe1a66b',offset:.13},{background:'#fff0'}],{delay:360,duration:720});
+  for(let i=0;i<44;i++){
+   const a=document.createElement('i');particles.append(a);
+   a.style.left=(ash?53+(i*37%45):20+(i*31%80))+'%';a.style.top=(ash?83+i%15:34+i*13%65)+'%';
+   a.animate([{opacity:0,transform:'translate(0,0)'},{opacity:.9,offset:.24},{opacity:0,transform:'translate('+(ash?-55:60)+'px,-'+(55+i%13*10)+'px) rotate(245deg)'}],{duration:(ash?3500:1550)+i%9*117,delay:i*43,iterations:Infinity,fill:'backwards'});
+  }
+ }
+}
+function rdEnding(sl){
+ const last=sl.at(-1);
+ if(last?.img!=='maou_ash_1119')return sl;
+ return [...sl.slice(0,-1),{...last,l:'炎が消えると、そこには灰だけが残っていた。竜は首をかしげた。'},{...last,who:'ME',l:'……守りの術は、苦手だったのか。'}];
+}
+
+
+// 魔力の集束 → 二重陣の開放 → 竜の位置で砕ける破片
+function rdSpell(S,U,release){
+ const root=new THREE.Group(),second=!!U.second;
+ root.name=release?'rdSpellFracture':'rdSpellGate';
+ const count=second?18:12,mats=[],segments=[];
+ const col=second?0xff9754:0x97dfff;
+ for(let i=0;i<count;i++){
+  const mat=new THREE.MeshBasicMaterial({color:i%3===0?col:0xce72ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+  const shard=new THREE.Mesh(new THREE.OctahedronGeometry(1),mat);
+  root.add(shard);mats.push(mat);segments.push(shard);
+ }
+ const hoops=[];
+ for(let i=0;i<2;i++){
+  const ring=new THREE.Mesh(new THREE.PlaneGeometry(1,1),addMat(i?col:0xcd57ff,fxTex('circle'),0));
+  hoops.push(ring);root.add(ring);
+ }
+ const glow=new THREE.PointLight(second?0xff574a:0x9e54ff,0,46,1.8);root.add(glow);
+ fxAdd(root,release?1.26:U.cast+.32,(g,k)=>{
+  if(!S.on||S.e?.dead||!release&&S.ult!==U){g.visible=false;return;}
+  const aim=P.pos.clone().add(new V3(0,2,0)),hand=msfHand(S);
+  if(second&&S.e.poseB?.LeftHand)hand.lerp(S.e.poseB.LeftHand.getWorldPosition(new V3()),.5);
+  const u=release?clamp((k-.19)/.81,0,1):clamp(U.t/U.cast,0,1);
+  g.position.copy(release?aim:hand);g.lookAt(release?hand:aim);
+  const strength=release?Math.sin(Math.PI*Math.sqrt(u)):Math.sin(Math.PI*.7*u)*(1-clamp((U.t-U.cast)/.25,0,1));
+  glow.intensity=strength*(second?3.4:2.1);
+  hoops.forEach((ring,i)=>{
+   const size=(second?1.25:1)*(release?6+30*u:7+u*14)*(i?.74:1);
+   ring.scale.set(size,size,1);ring.position.z=i?1.6:-1;ring.rotation.z=u*(i?-2.75:2)+i*.5;
+   ring.material.opacity=strength*(i?.55:.78);
+  });
+  segments.forEach((shard,i)=>{
+   const a=i*Math.PI*2/count+u*(release?.54:1.65);
+   const r=release?1+(11+i%5*2.3)*u:3+(1-u)*10+Math.sin(i*3+u*6)*1.4;
+   shard.position.set(Math.cos(a)*r,Math.sin(a)*r,release?u*(i%7-3)*2:Math.sin(a*3)*2);
+   shard.rotation.set(u*3+i,0,a);shard.scale.set(1.6+i%4*.35,.24,.27);
+   mats[i].opacity=.94*strength;
+  });
+ });
+}
+// レッドドラゴン用の紋章。ゲージと技名を残しタッチ範囲は変更しない。
+const rdSymbols={
+ bigfire:['#ff4624','<path d="M38 7C40 19 22 22 27 34L18 26C7 44 24 58 36 55S56 39 48 26L43 33Q49 19 38 7Z"/><path d="M34 27Q37 34 29 40L25 38Q22 51 33 51T39 34Z" fill="#fff2a7"/>'],
+ flamering:['#ff8c32','<path d="M9 30Q16 10 41 12L36 6Q58 14 55 34L49 28Q46 18 32 19T9 30M56 36Q49 55 26 53L30 59Q7 51 9 31L15 37Q21 49 34 46T56 36"/><path d="M33 21 44 34 32 44 21 32Z" fill="#ffe49a"/>'],
+ dash:['#40bbff','<path d="M5 20 31 23 25 12 59 32 25 52 31 41 5 44 24 32Z"/><path d="m27 25 19 7-19 7 9-7Z" fill="white"/>'],
+ thunder:['#ffce43','<path d="M42 5 12 37H28L22 59 53 24H36Z"/>'],
+ discharge:['#ba8aff','<path d="m28 5 7 18 19-11-9 17 14 8-21 2 1 19-11-14-18 9 10-17L4 28l22-2Z"/>'],
+ gbeam:['#58ebef','<path d="M7 19 58 28V36L7 47 22 33Z"/><circle cx="19" cy="32" r="9" fill="#fff"/>']
+};
+function rdIcon(id){
+ const [color,shape]=rdSymbols[id]||rdSymbols.dash;
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="h" x2="0" y2="1"><stop stop-color="#fff9c8"/><stop offset=".6" stop-color="'+color+'"/><stop offset="1" stop-color="'+color+'"/></linearGradient></defs><g fill="url(#h)" stroke="#ffe9ba" stroke-linejoin="round" stroke-width="1.2">'+shape+'</g></svg>';
+ return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+}
+const rdIconCache=Object.fromEntries(Object.keys(rdSymbols).map(k=>[k,rdIcon(k)]));
+const rdParty=document.createElement('div');rdParty.id='rdParty';rdParty.hidden=true;
+fpPane.insertBefore(rdParty,$('fpXP'));
+const rdStyle=document.createElement('style');rdStyle.textContent=`
+body.fp-story #allyhud{display:none!important}
+#rdParty:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin:3px 0;max-width:305px}
+#rdParty div{flex:1;min-width:96px;padding:4px 6px;background:#09121ce8;border-radius:4px;font:700 11px/1.35 system-ui;color:#f4f7ff}
+#rdParty b{font-size:10px;float:right;margin-left:3px;color:#ffdf9f}
+#rdParty i{display:block;height:4px;border-radius:2px;background:#454756;margin-top:4px;overflow:hidden}
+#rdParty em{display:block;height:100%;background:var(--hp);transition:width .16s}
+body.fp-story #touch .b.rdSkill{background-color:#0c1221!important;background-image:var(--rd-icon)!important;background-position:50% 10%!important;background-size:54% 54%!important;background-repeat:no-repeat!important;color:#fff!important;padding:0!important;font-size:0!important}
+body.fp-story #touch .b.rdSkill img{display:none!important}
+#touch .rdSkill .rdName{position:absolute;top:56%;left:0;width:100%;text-align:center;white-space:nowrap;font:700 10px/1 system-ui;color:#fff2cb;pointer-events:none}
+body.fp-story #touch .b.rdSkill:after{bottom:4px;font-size:9px}
+body.fp-story #skb .sk.rdSkill{background-image:var(--rd-icon)!important;background-repeat:no-repeat!important;background-size:69% 69%!important;background-position:50% 23%!important}
+body.fp-story.rdWorm #fpTarget{display:block!important;min-height:34px;font-size:12px;width:fit-content}
+body.fp-story.rdWorm #fpMission{margin-bottom:3px}
+@media(max-height:510px){body.fp-story #fpPane{max-width:220px}#rdParty div{font-size:10px;padding:3px;min-width:88px}#rdParty b{font-size:9px}body.fp-story.rdWorm #fpTarget{min-height:32px}body.fp-story #touch .b.rdSkill:after{font-size:8px}}
+#rdMusou{font-weight:800;font-size:18px;letter-spacing:.04em;background:linear-gradient(120deg,#ffedb5,#eab054);color:#21140b;display:inline-block;padding:13px 27px;text-decoration:none;border-radius:6px;margin:6px auto}
+#rdWait{font:600 13px system-ui;color:#ffe3ab;border:0;background:transparent;text-decoration:underline;cursor:pointer;min-height:40px}
+#rdResult[hidden]{display:none!important}#rdResult{text-align:center;display:grid;gap:2px}
+`;document.head.appendChild(rdStyle);
+function rdHud(){
+ const active=storyDragon()&&state==='play';
+ document.body.classList.toggle('rdWorm',!!active&&rdWormLive());
+ if(!active||fpPane.hidden)return;
+ const party=PETS.filter(p=>p.storyMiniWorm1120||p.storyWyvern);
+ rdParty.hidden=!party.length;
+ const sig=party.map(p=>[p.id,Math.ceil(p.hp),p.max,Math.ceil(p.rest)]).join('|');
+ if(rdParty.dataset.snapshot!==sig){
+  rdParty.dataset.snapshot=sig;
+  rdParty.innerHTML=party.map(p=>{
+   const rest=p.rest>0,h=rest?0:clamp(p.hp/p.max,0,1),name=p.storyWyvern?'ワイバーン':'ミニワーム';
+   const label=rest?'復帰 '+Math.ceil(p.rest)+'秒':Math.ceil(p.hp)+'/'+p.max;
+   return '<div><b>'+label+'</b>'+name+'<i><em style="width:'+(100*h)+'%;--hp:'+(h<.25?'#ff6945':p.storyWyvern?'#65e5a3':'#efb556')+'"></em></i></div>';
+  }).join('');
+ }
+ for(const [i,k] of ['dash',P.sp,P.sp2].entries()){
+  if(!rdIconCache[k])continue;
+  const name=i?skName(k):'突進';
+  const el=$(['tdash','tsp','tsp2'][i]);
+  for(const b of [el,$('sk'+i)]){
+   if(!b||b.dataset.rd===k)continue;
+   b.setAttribute('aria-label',name);b.style.setProperty('--rd-icon',rdIconCache[k]);b.classList.add('rdSkill');b.dataset.rd=k;
+  }
+  if(!el.querySelector('.rdName')){
+   const tag=document.createElement('span');tag.className='rdName';tag.textContent=name;el.replaceChildren(tag);
+  }else if(el.firstElementChild.textContent!==name)el.firstElementChild.textContent=name;
+ }
+}
+{const before=firstplayUpdate;firstplayUpdate=function(){const r=before.apply(this,arguments);rdHud();return r;};}
+// 結果表示はいつでも止められる。敗北・別シナリオ・再挑戦では遷移させない。
+const rdResult=document.createElement('div');rdResult.id='rdResult';rdResult.hidden=true;
+rdResult.innerHTML='<a id="rdMusou" href="./musou.html">無双モードへ　→</a><button id="rdWait" type="button"></button>';
+$('again').before(rdResult);
+let rdTimer=0;
+function rdCancel(){
+ clearInterval(rdTimer);rdTimer=0;$('rdWait').hidden=true;
+}
+$('rdWait').onclick=rdCancel;
+$('again').addEventListener('click',()=>{rdCancel();rdResult.hidden=true;},true);
+window.addEventListener('pagehide',rdCancel);
+{const before=showEnd;showEnd=function(win){
+ rdCancel();const r=before.apply(this,arguments);
+ rdResult.hidden=!(win&&storyDragon());
+ if(rdResult.hidden)return r;
+ $('ovT').textContent='本編クリア';
+ $('ovS').textContent='魔王を倒した。次は、好きな仲間を選んで無双の旅へ。';
+ $('again').textContent='本編メニューに戻る';
+ const hold=$('rdWait');hold.hidden=false;let left=7;
+ const tick=()=>{hold.textContent='自動移動を止める（'+left+'秒）';};tick();
+ rdTimer=setInterval(()=>{
+  if(state!=='clear'||!storyDragon()||$('over').style.display==='none'){rdCancel();return;}
+  if(document.hidden)return;
+  if(--left>0){tick();return;}
+  rdCancel();location.assign($('rdMusou').href);
+ },1000);
+ return r;
+};}
+
+
+// 画面比ごとに絵と字幕の領域を分ける。
+rdStyle.textContent+=`
+/* Keep the brief boss portrait clear of the map, settings and boss HP. */
+body.fp-story #sc1BossHit1120{right:186px;top:72px;width:clamp(104px,16vw,200px)}
+@media(max-width:760px),(pointer:coarse) and (orientation:portrait){
+ body.fp-story #sc1BossHit1120{right:12px;top:254px;width:clamp(78px,23vw,112px)}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ body.fp-story #sc1BossHit1120{right:12px;top:114px;width:clamp(78px,12vw,128px)}
+}
+body.presentation-event #story#story#story.rdDeck .kami{border:0!important}
+body.presentation-event #story.rdDeck #rdChapter b{font-size:clamp(17px,2vw,24px)}
+body.presentation-event #story#story#story.rdDeck #presentationPanel:not(.no-face) strong{width:84px;max-width:84px;font-size:12px;text-wrap:balance}
+body.presentation-event #story#story#story.rdDeck #presentationPanel p{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;letter-spacing:.025em}
+@media(orientation:portrait){
+ body.presentation-event #story#story#story.rdDeck{--rd-max:min(97vw,calc(54dvh * var(--rd-ar)),740px)}
+ body.presentation-event #story#story#story.rdDeck .box{top:45%!important}
+ body.presentation-event #story#story#story.rdDeck #rdChapter{top:calc(45% - var(--rd-max) / var(--rd-ar) / 2 - 39px)}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel{top:min(73dvh,calc(45% + var(--rd-max) / var(--rd-ar) / 2 + 14px));bottom:auto;max-height:25dvh}
+}
+@media(orientation:landscape) and (min-height:541px){
+ body.presentation-event #story#story#story.rdDeck{--rd-max:min(58vw,calc(75dvh * var(--rd-ar)),1050px)}
+ body.presentation-event #story#story#story.rdDeck .box{left:31%!important;top:52%!important}
+ body.presentation-event #story#story#story.rdDeck #rdChapter{left:31%;top:calc(52% - var(--rd-max) / var(--rd-ar) / 2 - 45px)}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel{left:61%;width:min(36vw,490px);top:52%;transform:translateY(-50%);max-height:75dvh;bottom:auto;grid-template-columns:1fr auto;padding:22px 18px;gap:12px 8px}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel .presentation-face{justify-self:start}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel:not(.no-face) strong{text-align:left;width:auto;max-width:none;font-size:16px}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel p{grid-row:3;grid-column:1/-1;max-height:39dvh;font-size:clamp(16px,1.75vw,22px);line-height:1.9}
+ body.presentation-event #story#story#story.rdDeck #presentationNext{grid-row:4;grid-column:1/-1;justify-self:end;width:94px}
+}
+@media(max-width:375px){
+ body.presentation-event #story#story#story.rdDeck #presentationPanel{padding:10px 9px;gap:6px}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel:not(.no-face) strong{width:61px;font-size:11px}
+ body.presentation-event #story#story#story.rdDeck #presentationPanel p{font-size:14px}
+}
+#over:has(#rdResult:not([hidden])){background:radial-gradient(ellipse at 50% 20%,#4a1d12ce,#07090ff7 70%);z-index:55}
+#over:has(#rdResult:not([hidden])) #again{border:1px solid #ffdba05c;font-size:14px;padding:10px 17px;background:transparent;color:#fff0c9;box-shadow:none}
+#rdMusou{min-width:184px;box-shadow:0 4px 21px #ffa22f42}
+@media (max-height:510px){
+ #over:has(#rdResult:not([hidden])){padding:8px}
+ #over:has(#rdResult:not([hidden])) .box{max-width:96vw;max-height:100%;overflow-y:auto}
+ #over:has(#rdResult:not([hidden])) h1{font-size:31px}
+ #over:has(#rdResult:not([hidden])) .sub{font-size:13px;margin:4px 0}
+ #over:has(#rdResult:not([hidden])) .res{font-size:13px;margin-bottom:7px;line-height:1.4}
+ #rdResult{display:flex;align-items:center;justify-content:center;gap:12px}
+ #rdMusou{margin:7px 0;font-size:16px;padding:11px 14px}
+}
+`;
+
 
 {
  const previous=storyEnd;
