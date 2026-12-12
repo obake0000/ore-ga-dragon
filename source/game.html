@@ -1493,7 +1493,7 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438d'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
 function maouTest1213(){return new URLSearchParams(location.search).get('debug')==='maou';}
 function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent=maouTest1213()?'タップで魔王戦へ　｜　デバッグプレイ':'クリック／タップではじめる';}
@@ -7032,7 +7032,7 @@ function addEnemy(type,x,z,y,o={}){
     thrower:type==='soldier'&&Math.random()<0.35,dashSeen:0,dead:false,perch:!!o.perch,bld:o.bld||null,inv:false,guard:false};
   enemyActionHealth(e,o);if(storyDragon()&&type==='drak'&&!o.model&&!o.mesh){e.hp=e.maxHp=sc1EasyDrak1120()?(sc1GuardianStory1120()?1560:690):EASY?1800:2400;e.storyArmor1119=true;}EN.push(e);if(type==='bigslime')e.sc=8.8;{const z=o.model?0:{ship:1.5,battleship:1.4,airship:1.3,bigairship:2.3,hero:0.65,priest:0.7,goblin:0.72,drak:2.0,orccart:0.8,orctank:0.52,kraken:1.05}[type];if(z){e.sc=z;e.r*=z;e.hc*=z;}}if(s.boss&&state==='play'){cutin(PTE[type]||s.ic,s.boss.replace(/^\S+\s/,''),'があらわれた！');TS=0.3;tsT=0.9;shake(0.5);document.body.classList.add('lbx');bossZoom(e);}return e;
 }
-function hitEnemy(e,n){if(e.dead||e.slimeDigestHeld||e.type==='sandworm'&&e.wormPhase==='burrow'&&e.wormTime>.48)return;
+function hitEnemy(e,n){if(e.dead||e.blinkHidden1213||e.slimeDigestHeld||e.type==='sandworm'&&e.wormPhase==='burrow'&&e.wormTime>.48)return;
   if(e.type==='sandworm'&&n>0)n=Math.min(n,e.maxHp*.19);
   if(e.storyArmor1119&&n>0)n=sc1EasyDrak1120()&&e.type==='drak'?Math.min(n*(sc1DrakOpen1120(e)?1.85:1),e.maxHp*.36):Math.min(n*.65,e.maxHp*.26);if(sc1EasyGolem1120()&&e.type==='biggolem'&&e.boss&&e.paceSlamUntil1120>e.t&&n>0)n*=1.4;
   if(e.inv||BTK.on){burst(cpos(e),3,GOLD,2,8,0.2);sfx('clang',e.mesh.position,0.5);return;}
@@ -7209,23 +7209,18 @@ function updEnemies(dt){if(EASY&&storyDragon()&&dt>0&&!BTK.on)for(const e of EN)
       break;}
     case 'hero':case 'bknight':heroAI(e,dt,dx,dz,hd,d3);break;
     case 'orctank':case 'orccart':tankAI(e,dt,dx,dz,hd,d3);break;
-    case 'demon':{e.ang+=dt*0.45;tmp2.set(P.pos.x+Math.cos(e.ang)*65,P.pos.y+16+Math.sin(e.t)*5,P.pos.z+Math.sin(e.ang)*65);fly(e,tmp2,32,dt,1.5);faceP(e);
+    case 'demon':{if(e.blinkHidden1213)break;e.ang+=dt*0.45;tmp2.set(P.pos.x+Math.cos(e.ang)*65,P.pos.y+16+Math.sin(e.t)*5,P.pos.z+Math.sin(e.ang)*65);fly(e,tmp2,32,dt,1.5);faceP(e);
       const w=e.mesh.userData.w,a=Math.sin(e.t*5)*0.6+0.3;if(w&&w.R&&w.L){w.R.rotation.z=a;w.L.rotation.z=-a;}
       if(half&&!e.p2&&!(storyDragon()&&e===MSF.e)){e.p2=1;say('魔王','小癪な…！ 星よ、降りそそげ！');sfx('roar',p);}
       if(e.cd<=0){e.cd=half?1.5:2.3;const f=p.clone();f.y+=3;e.alt=!e.alt;
         if(e.alt){const base=tmp.subVectors(P.pos,f).normalize();for(const a2 of [-0.18,0,0.18])shoot(f,base.clone().applyAxisAngle(new V3(0,1,0),a2).multiplyScalar(72),{mat:MAT.dfire,size:1.5,r:2,dmg:12*gimmickDemonPower(e),life:4,trail:PURP,col:PURP});}
         else{for(const s of [-1,1]){const v=tmp.subVectors(P.pos,f).normalize().multiplyScalar(38);v.x+=s*20;shoot(f,v,{mat:MAT.dfire,size:2,r:2.4,dmg:14*gimmickDemonPower(e),life:7,homing:true,trail:PURP,col:PURP});}}
         sfx('zap',p,0.5);}
-      e.sum-=dt;if(e.sum<=0){
-   const duel=sc1MaouPace()&&sc1MaouFighting(e);
-   e.sum=duel?Infinity:12;
-   const count=duel?(e.hp>e.maxHp*.32?2:0):3;
-   for(let k=0;k<count;k++){
-    const imp=addEnemy('imp',p.x+rnd(-10,10),p.z+rnd(-10,10),p.y);
-    if(duel)imp.hp=imp.maxHp=95;
-   }
-   if(count)burst(p,30,PURP,5,25,0.8);
-  }
+      if(!(storyDragon()&&MSF.on&&e===MSF.e)&&(e.sum-=dt)<=0){
+        e.sum=12;
+        for(let k=0;k<3;k++)addEnemy('imp',p.x+rnd(-10,10),p.z+rnd(-10,10),p.y);
+        burst(p,30,PURP,5,25,0.8);
+      }
       if(half&&!(storyDragon()&&e===MSF.e)){e.met-=dt;if(e.met<=0){e.met=6;for(let k=0;k<7;k++){const f=new V3(P.pos.x+rnd(-35,35),P.pos.y+90,P.pos.z+rnd(-35,35));shoot(f,new V3(rnd(-4,4),-65,rnd(-4,4)),{mat:MAT.dfire,size:2.2,r:2.6,splash:9,dmg:14*gimmickDemonPower(e),life:5,trail:PURP,col:PURP});}banner('隕石の雨！ 動いてよけろ',1.4);}}
       if(d3<e.r+4)hurt(e.dmg*dt,true);break;}
     case 'bigslime':{const on=grav(e,dt),b=e.mesh.userData.b;
@@ -9123,6 +9118,14 @@ function updPose(){if(MODEL_JAW&&charKey==='dragon'&&D&&D.g){const j=D.g.userDat
     if(j.jawB){const want=(window.JAWT||(state==='play'&&(P.firing||ultT>0||(P.melT||0)>0)))?1:0;j.jawK=(j.jawK||0)+(want-(j.jawK||0))*0.25;j.jawB.quaternion.setFromAxisAngle(MODEL_JAW.ax,JAWCF.ang*j.jawK*(0.85+0.15*Math.sin(performance.now()/60)));}}
   for(const e of EN){if(!e.pose||e.dead)continue;const B=e.poseB,mx=e.mesh.userData.mix,t=e.t||0,sw=Math.sin(t*1.6)*0.08;
     const demonLegs=refHallDemonLegs(e,B);if(storyDragon()&&e===MSF.e&&MSF.ult){duelArms(MSF,B,MSF.ult);continue;}
+    if(sc1MaouFighting(e)&&MSF.orders1213?.call&&B){
+      const a=Math.sin(Math.PI*MSF.orders1213.call.t/.86);
+      for(const [arm,sign] of [['Left',1],['Right',-1]]){
+        B[arm+'Arm'].rotation.set(.25-.58*a,0,sign*.54*a);
+        B[arm+'ForeArm'].rotation.set(.75-.54*a,0,sign*(.75-.38*a));
+      }
+      continue;
+    }
     if(storyDragon()&&DUN.on&&e.type==='biggolem'&&e._gl?.burn>.12&&!(mx&&mx.once)){
       const recoil=clamp(e._gl.burn,0,1);
       B.LeftArm.rotation.set(-.3-.55*recoil,.1,.20);B.RightArm.rotation.set(-.3-.55*recoil,-.1,-.20);
@@ -10756,7 +10759,7 @@ function frame(now){
   const hud=state==='play'||state==='dead';$('hud').style.display=hud?'block':'none';$('touch').style.visibility=state==='play'?'visible':'hidden';
   if(state==='play'){const alive=EN.filter(e=>!e.dead);$('wave').textContent=wave>=0?`${STAGES[stage].ch} ${STAGES[stage].place}　${curWaves()[wave].name}（${combatWaveNumber(wave)}/${combatWaveNumber(curWaves().length-1)}）`:`${STAGES[stage].ch} ${STAGES[stage].place}`;$('score').textContent=`スコア ${score}`;
     const cnt={};alive.forEach(e=>{const k=enIc(e);cnt[k]=(cnt[k]||0)+1;});{const rt='のこり　'+Object.keys(cnt).map(k=>k+cnt[k]).join('　')+(SW.on&&SW.alive?'　'+SW.T.ic+SW.alive:''),el=$('remain');if(el._t!==rt){el._t=rt;el.textContent=rt;}}}
-  const boss=EN.find(e=>e.boss&&!e.dead);if(boss){$('boss').style.display='block';{const bt=enBossT(boss)+(boss.guard?'（盾で防御中）':boss.inv?(boss.cave?'（退却中）':'（覚醒中・無敵）'):''),el=$('bossName');if(el._t!==bt){el._t=bt;el.textContent=bt;}}$('bossb').style.width=(boss.hp/boss.maxHp*100)+'%';}else $('boss').style.display='none';
+  const boss=EN.find(e=>e.boss&&!e.dead);if(boss){$('boss').style.display='block';{const bt=enBossT(boss)+(boss.guard?'（盾で防御中）':boss.blinkHidden1213?'（転移中）':boss.inv?(boss.cave?'（退却中）':'（覚醒中・無敵）'):''),el=$('bossName');if(el._t!==bt){el._t=bt;el.textContent=bt;}}$('bossb').style.width=(boss.hp/boss.maxHp*100)+'%';}else $('boss').style.display='none';
   if(bannerT>0){bannerT-=rdt;if(bannerT<=0)$('banner').style.opacity=0;}
   if(speechT>0){speechT-=rdt;if(speechT<=0)$('speech').style.opacity=0;}upd2d(rdt);
   firstplayUpdate(rdt);if(hud){drawMap();drawInd();}
@@ -12350,7 +12353,7 @@ function msfUltTick(S,dt){const U=S.ult,e=S.e;if(dt<=0)return;U.t+=dt;const a=ms
       const w=(k<0.28?1:Math.max(0,1-(k-0.28)/0.72))*(1+0.15*Math.sin(k*90));const strength=U.second?1.55:1;o.children[0].scale.set(3.2*w*strength,L,3.2*w*strength);o.children[1].scale.set(1.3*w*strength,L,1.3*w*strength);});}
   if(!U.h&&U.t>=U.cast+0.24){U.h=1;const b=P.pos.clone();b.y+=2;flashV=0.4;shake(1.2);sfx('boom',null,1);shock(b,0xb040ff,44);shock(b,0xff40c0,28);burst(b,56,PURP,7,40,1.1);glowFlash(b,0xc060ff,30,0.6);
     ono(b.clone().add(new V3(0,6,0)),'ズドォォン!!','#d080ff',64);hurt(Math.max(2,P.maxHp*0.03));S.orbK=1;}
-  if(U.t>=U.cast+1.8){S.ult=null;e.pose=2;if(U.second&&storyDragon()&&!U.storyReply1212){U.storyReply1212=true;talk([['魔王','今度こそ、跡形も……なぜ立っておる!?'],['ME','見えた。両手で魔力を練って、前へ押し出す。……いい術だ'],['魔王','くっ、ならば次は、見切れぬ速さで仕留める！']]);}}}
+  if(U.t>=U.cast+1.8){S.ult=null;e.pose=2;if(U.second&&storyDragon()&&!U.storyReply1212){U.storyReply1212=true;S.blinkPending1213=true;talk([['魔王','今度こそ、跡形も……なぜ立っておる!?'],['ME','見えた。両手で魔力を練って、前へ押し出す。……いい術だ'],['魔王','くっ、ならば次は、見切れぬ速さで仕留める！']]);}}}
 // 炎と魔法のぶつかり合い（竜・ワイバーン・地の竜で、魔王へ火をはいている間）
 function msfClash(S,dt){const e=S.e;let on=false,X=MSV.c;
   if(dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
@@ -12401,7 +12404,9 @@ function msfTick(dt){if(presentationHold()&&!presentationMsfPhase())return;const
     else if(S.c&&!S.u&&S.t>1.6&&idle){S.u=1;msfUlt(S);}
     else if(S.u&&!S.d){S.d=1;S.t=0;talk([['魔王','どうだ。骨も残るまい……'],['ME','……いい術だ。組み立ても、形も、出し方も、見たことがない。もう少し、見せてくれるか'],['魔王','な……効いておらんのか!?']]);}
     else if(S.d&&(S.ff>3||S.t>1.2&&idle)){if(storyArt1120Flight(S))return;S.ph=4;S.t=0;BTK.on=false;e.cd=1.6;e.sum=EASY?16:9;e.met=6;banner('⚔ 魔王が、全身で向かってくる！',2.2);sfx('roar',null,0.6);}}
-  else if(S.ph===4){S.ang+=dt*0.4;const paced=sc1MaouPace(),tx=S.cx+Math.sin(S.ang*1.2)*(paced?17:26),tz=clamp(Math.min(DUN.z0+(paced?69:48)+Math.cos(S.ang)*9,P.pos.z-(paced?24:30)),DUN.z0+14,DUN.z1-20),tg=MSV.a.set(tx,DUN.y+dunSt(q.x,q.z)+S.H*0.5+(storyDragon()?7.5:2.5)+Math.sin(S.t*1.3)*1.5,tz),v=MSV.b.subVectors(tg,q),d=v.length();
+  else if(S.ph===4){
+    if(storyDragon()&&maouOrders1213(S,dt,idle))return;
+    S.ang+=dt*0.4;const paced=sc1MaouPace(),tx=S.cx+Math.sin(S.ang*1.2)*(paced?17:26),tz=clamp(Math.min(DUN.z0+(paced?69:48)+Math.cos(S.ang)*9,P.pos.z-(paced?24:30)),DUN.z0+14,DUN.z1-20),tg=MSV.a.set(tx,DUN.y+dunSt(q.x,q.z)+S.H*0.5+(storyDragon()?7.5:2.5)+Math.sin(S.t*1.3)*1.5,tz),v=MSV.b.subVectors(tg,q),d=v.length();
     if(d>0.01)v.multiplyScalar(Math.min(22,d*2)/d);S.vel.lerp(v,Math.min(1,dt*1.5));if(!S.hold)q.addScaledVector(S.vel,dt);
     if(e.mt1&&!S.u2t)S.u2t=S.t;
     if(S.ult)msfUltTick(S,dt);else if(S.u2t&&!S.u2&&idle&&!CINE.k){S.u2=1;msfUlt(S,storyDragon());}
@@ -27161,6 +27166,7 @@ function firstplayInput(dt){
 }
 function firstplayThrottle(){return firstplayTouch()&&firstplayRunning()?(FP.pointer===null?0:clamp(Math.hypot(FP.x,FP.y),.45,1)):1;}
 function firstplayPick(){
+ if(sc1MaouFighting(MSF.e)&&MSF.orders1213?.focusUntil>MSF.t&&!MSF.e.inv)return MSF.e;
  let best=null,dist=Infinity;for(const e of EN){if(e.dead||!e.mesh||e.mesh.visible===false)continue;const d=e.mesh.position.distanceToSquared(P.pos)+(e.inv?1e8:0);if(d<dist){dist=d;best=e;}}
  if(FP.target&&!FP.target.dead&&FP.target.mesh?.visible!==false&&!FP.target.inv&&FP.target.mesh.position.distanceToSquared(P.pos)<dist*1.5)return FP.target;
  return best;
@@ -27168,6 +27174,7 @@ function firstplayPick(){
 function firstplayName(e){const names={hero:'勇者',priest:'魔法使い',goblin:'ゴブリン',slime:'スライム',bat:'コウモリ',skel:'スケルトン',drak:'よろいの竜人',golem:'岩人形',biggolem:'岩の巨人',seal:'封印石',imp:'小悪魔',ogre:'オーガ',demon:'魔王'};return String(e.boss||names[e.type]||PETJA[enMdl(e)]||'敵').replace(/^[^\p{L}\p{N}]+/u,'');}
 function firstplayCamera(back,up){if(firstplayTouch()&&firstplayRunning()&&(CAVE.on||DUN.on)){const portrait=cam.aspect<1;back=Math.max(back,portrait?38:32);up=Math.max(up,portrait?20:16);}return {back,up};}
 function firstplayMission(){
+ if(sc1MaouFighting(MSF.e)&&MSF.orders1213?.hintUntil>MSF.t&&!MSF.ult)return MSF.orders1213.hint;
  if(MSF.on){if(MSF.ph<3)return '目的：魔王を攻撃して封印を壊す';return '目的：解放された魔王を倒す';}
  const alive=EN.filter(e=>!e.dead).length;
  if(STAGES[stage].key==='maou'&&DUN.on&&DUN.door?.arm){const seals=EN.filter(e=>!e.dead&&e.type==='seal').length;return seals?`目的：封印石を壊す（残り${seals}個）`:`目的：扉の護衛を倒す（残り${alive}体）`;}
@@ -28153,7 +28160,7 @@ function refHallBattleView(target,dt){
  if(!MSF.on||MSF.ph!==4)return null;
  const S=MSF;if(!S.e||S.e.dead)return null;
  const v=S.duelView||(S.duelView={axis:new V3(),side:new V3(),head:new V3(),foot:new V3(),aim:new V3(),eye:new V3(),weight:0});
- const a=P.pos,b=S.e.mesh.position,vx=v.axis.subVectors(b,a);vx.y=0;const gap=vx.length()||.01;vx.multiplyScalar(1/gap);
+ if(maouFrame1213(S,v,target,dt))return v;const a=P.pos,b=S.e.mesh.position,vx=v.axis.subVectors(b,a);vx.y=0;const gap=vx.length()||.01;vx.multiplyScalar(1/gap);
  const facing=vx.x*Math.sin(P.yaw)+vx.z*Math.cos(P.yaw),on=gap<80&&facing>.52&&(P.firing||S.kw>.12);
  v.weight+=((on?1:0)-v.weight)*(1-Math.exp(-dt*(on?9:5)));if(v.weight<.004)return null;
  const B=S.e.poseB;
@@ -33158,6 +33165,169 @@ function groundStrike1213(S,U){
    m.material.rotation=bias*30+f*(bias-.06)*17;m.scale.setScalar(r*(.7+1.8*f));m.material.opacity=Math.min(1,f*16)*.87*(1-f)**1.45;
   }
  });
+}
+
+
+
+// The seal owns the encounter state. All temporary meshes use the scene's FX lifetime.
+function maouGate1213(at,radius,kind,life){
+ const summon=kind==='call',exit=kind==='exit',ink=summon?0xff3c1f:0x892dff,edge=summon?0xffa346:exit?0x68edff:0xdb77ff;
+ const gate=new THREE.Group();
+ gate.name='maouGate-'+kind;
+ gate.position.copy(at);
+ gate.lookAt(cam.position);
+ const mesh=(geometry,material,z)=>{
+  const m=new THREE.Mesh(geometry,material);
+  m.position.z=z;gate.add(m);return m;
+ };
+ const voidDisk=mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:summon?0x3b0712:0x100224,transparent:true,depthWrite:false,side:THREE.DoubleSide}),0);
+ const halo=mesh(new THREE.PlaneGeometry(4.4,4.4),addMat(ink,fxTex('glow')),-.15);
+ const seal=mesh(new THREE.PlaneGeometry(2.25,2.25),addMat(edge,fxTex('circle')),.07);
+ const outer=mesh(new THREE.RingGeometry(.97,1.02,64),addMat(ink),.02);
+ const inner=mesh(new THREE.RingGeometry(.72,.74,64),addMat(edge),.04);
+ const shards=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1),addMat(edge),summon?10:18);
+ shards.frustumCulled=false;gate.add(shards);
+ const m=new THREE.Object3D();
+ const animate=(g,k)=>{
+  const f=Math.min(1,k*4.5,(1-k)*3),w=rigSm(f);
+  g.lookAt(cam.position);
+  g.scale.set(radius*w*(summon?1:.72),radius*rigSm(Math.min(1,f*2)),radius);
+  const t=k*(exit?-1:1);
+  seal.rotation.z=t*2.8;seal.material.opacity=.97*w;
+  voidDisk.material.opacity=w*.91;halo.material.opacity=.82*w;
+  inner.material.opacity=outer.material.opacity=shards.material.opacity=w;
+  inner.scale.setScalar(.96+.07*Math.sin(18*k));
+  for(let i=0;i<shards.count;i++){
+   const a=6.283*i/shards.count+t*1.8,phase=(k*2.3+(i*.618)%1)%1;
+   const r=1.04+.44*(exit?phase:1-phase);
+   m.position.set(Math.cos(a)*r,Math.sin(a)*r,.13+phase*.44);
+   m.rotation.set(0,0,a);m.scale.set(.075+.10*phase,.028,.028);m.updateMatrix();
+   shards.setMatrixAt(i,m.matrix);
+  }
+  shards.instanceMatrix.needsUpdate=true;
+ };
+ animate(gate,0);fxAdd(gate,life,animate);
+}
+function maouLanding1213(S){
+ // Pick relative to the dragon. The previous camera can still be inside the dialogue shot.
+ const origin=P.pos,old=S.pos;
+ const preferred=(old.x-origin.x)*Math.cos(P.yaw)-(old.z-origin.z)*Math.sin(P.yaw)>0?-1:1;
+ let best=-Infinity,landing;
+ for(const angle of [.56,-.56,.85,-.85,.34,-.34,1.25,-1.25,1.8,-1.8,2.4,-2.4,Math.PI]){
+  for(const range of [43,55,34]){
+   const a=P.yaw+angle;
+   const x=clamp(origin.x+Math.sin(a)*range,DUN.x0+21,DUN.x1-21);
+   const z=clamp(origin.z+Math.cos(a)*range,DUN.z0+21,DUN.z1-21);
+   const dist=Math.hypot(x-origin.x,z-origin.z);
+   const step=Math.hypot(x-old.x,z-old.z);
+   const score=(dist>=26?120:0)+(step>=19?80:0)
+    -Math.abs(angle-preferred*.56)*19-Math.abs(dist-43)*.5;
+   if(score>best){
+    const y=DUN.y+dunSt(x,z)+S.H*.5+5;
+    best=score;landing=new V3(x,clamp(origin.y+2,y,DUN.y+DUN.h-19),z);
+   }
+  }
+ }
+ return landing;
+}
+// Follow the trail with the existing duel camera, without changing the flight controls.
+function maouFrame1213(S,v,target,dt){
+ const o=S.orders1213,b=o?.blink;
+ if(!o||!(b||o.call||o.frameUntil>S.t))return null;
+ const portrait=cam.aspect<1;
+ const aim=b?b.from.clone().lerp(b.to,rigSm((b.t-.1)/.42)):S.pos.clone();
+ const dir=aim.clone().sub(P.pos);dir.y=0;const gap=dir.length();dir.normalize();
+ if(gap<1)dir.set(Math.sin(P.yaw),0,Math.cos(P.yaw));
+ const side=new V3(dir.z,0,-dir.x);
+ const pull=portrait?Math.max(42,88-gap):Math.max(25,59-gap);
+ v.eye.copy(P.pos).addScaledVector(dir,-pull).addScaledVector(side,portrait?-12:-17);
+ v.eye.x=clamp(v.eye.x,DUN.x0+6,DUN.x1-6);v.eye.z=clamp(v.eye.z,DUN.z0+6,DUN.z1-6);
+ v.eye.y=clamp(P.pos.y+9,DUN.y+14,DUN.y+DUN.h-6);
+ v.aim.copy(aim).lerp(P.pos,portrait?.22:.31);v.aim.y+=1;
+ v.weight+=(1-v.weight)*(1-Math.exp(-dt*14));
+ target.lerp(v.eye,v.weight);return v;
+}
+function maouVanish1213(S,o){
+ const e=S.e,from=S.pos.clone(),to=maouLanding1213(S);
+ o.blink={t:0,from,to,inv:e.inv};
+ S.blinkPending1213=false;sc1MaouClearFire(S);
+ e.cd=1.48;S.vel.set(0,0,0);
+ o.hint='瞬間移動！　青い魔法陣を追え';o.hintUntil=S.t+1.65;
+ maouGate1213(from,S.H*.59,'entry',.73);
+ sfx('zap',from,.74);
+}
+function maouShift1213(S,o,dt){
+ const b=o.blink,e=S.e;
+ b.t+=dt;
+ if(!b.gone&&b.t>=.23){
+  b.gone=true;e.blinkHidden1213=true;e.inv=true;
+  for(const m of [e.mesh,S.bg,...S.rg])m.visible=false;
+  sc1MaouClearFire(S);
+  burst(b.from,22,[0x8b52ff,0x5adfff,0xffbbff],3,24,.41);
+  maouGate1213(b.to,S.H*.6,'exit',1.06);
+  // A curved wake points from the collapsing rift to the new one.
+  const mid=b.from.clone().lerp(b.to,.5);mid.y+=10;
+  const path=new THREE.QuadraticBezierCurve3(b.from,mid,b.to);
+  const wake=new THREE.Mesh(new THREE.TubeGeometry(path,22,.32,5,false),addMat(0x93deff));
+  wake.name='maouWake';fxAdd(wake,.46,(m,k)=>{m.material.opacity=1-k*k;});
+ }
+ if(!b.landed&&b.t>=.58){
+  b.landed=true;S.pos.copy(b.to);e.mesh.position.copy(b.to);
+  e.mesh.rotation.y=Math.atan2(P.pos.x-b.to.x,P.pos.z-b.to.z);
+  e.blinkHidden1213=false;e.inv=b.inv;
+  for(const m of [e.mesh,S.bg,...S.rg])m.visible=true;
+  o.frameUntil=S.t+1.36;o.lastHP=e.hp/e.maxHp;o.blinks++;o.focusUntil=S.t+1.55;
+  e.cd=EASY?.93:.72;e.alt=false;
+  burst(b.to,20,[0x75ecff,0xc186ff],3.6,31,.56);sfx('zap',b.to,.86);
+ }
+ if(b.t>=1.68){
+  o.blink=null;o.blinkAt=S.t+(EASY?6.8:5.2);
+  if(o.blinks===1)o.callAt=S.t+.72;
+ }
+}
+function maouSlots1213(){
+ return Math.max(0,(EASY?4:6)-EN.filter(e=>e.type==='imp'&&!e.dead).length);
+}
+function maouCall1213(S,o,count){
+ const spots=[],p=S.pos,a=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);
+ for(const offset of [-1,1,0].slice(0,count)){
+  const d=offset*(cam.aspect<1?13:19);
+  const x=clamp(p.x+d*Math.cos(a)+Math.sin(a)*5,DUN.x0+6,DUN.x1-6);
+  const z=clamp(p.z-d*Math.sin(a)+Math.cos(a)*5,DUN.z0+6,DUN.z1-6);
+  const at=new V3(x,p.y+(offset?1:14),z);
+  spots.push(at);maouGate1213(at,7.6,'call',1.42);
+ }
+ o.frameUntil=S.t+1.55;o.call={t:0,spots};o.hint='魔王が小悪魔を召喚！';o.hintUntil=S.t+2.2;
+ S.e.cd=Math.max(1.48,S.e.cd);S.vel.set(0,0,0);sfx('roar',p,.54);
+}
+function maouOrders1213(S,dt,idle){
+ const e=S.e,o=S.orders1213||(S.orders1213={waves:0,blinks:0,callAt:1.05,blinkAt:Infinity});
+ if(dt<=0||S.ult)return false;
+ if(o.blink){maouShift1213(S,o,dt);return true;}
+ if(o.call){
+  const c=o.call;c.t+=dt;
+  if(c.t>=.86){
+   for(const spot of c.spots.slice(0,maouSlots1213())){
+    const imp=addEnemy('imp',spot.x,spot.z,spot.y);
+    szFit(imp);imp.sc=(imp.sc||1)*2.35;imp.mesh.scale.setScalar(imp.sc);imp.r*=1.65;
+    imp.maouGuard1213=true;imp.hp=imp.maxHp=EASY?95:115;imp.cd=rnd(1.7,2.4);
+    burst(spot,12,[0xff8b2c,0xff4358],2.6,16,.54);
+   }
+   sfx('zap',S.pos,.64);o.waves++;o.call=null;
+   o.callAt=S.t+(EASY?13:10);o.blinkAt=Math.max(o.blinkAt,S.t+1.9);
+  }
+  return true;
+ }
+ if(!idle||CINE.k||S.hold||e.mt1&&!S.u2)return false;
+ const hp=e.hp/e.maxHp;
+ if(S.blinkPending1213||S.t>=o.blinkAt&&hp>.065&&(hp<=o.lastHP-.08||S.t>=o.blinkAt+6)){
+  maouVanish1213(S,o);return true;
+ }
+ const slots=maouSlots1213();
+ if(slots&&o.waves<3&&hp>.12&&(S.t>=o.callAt||(!o.blinks&&!o.waves&&hp<.82))){
+  maouCall1213(S,o,Math.min(EASY?2:3,slots));return true;
+ }
+ return false;
 }
 
 </script>
