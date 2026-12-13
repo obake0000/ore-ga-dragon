@@ -14846,7 +14846,7 @@ function checkpointSkillTier(t){return Number.isFinite(t)?clamp(Math.round(t),1,
 function saveGame(){if(maouTest1213())return;try{localStorage.setItem('dragon_musou_save_v1',JSON.stringify({reached,ck:CKPT,ch:charKey,royal4:true}));}catch(e){}}
 function loadGame(){try{const s=JSON.parse(localStorage.getItem('dragon_musou_save_v1')||'null');if(s&&SCN===2&&!s.royal4&&s.reached>0&&s.reached<3){s.reached++;if(s.ck)s.ck.stage=s.reached;}
 if(s?.ch==='golem'){s.ch='king';if(s.ck){s.ck.ch='king';s.ck.sp='grandFleet';s.ck.sp2='skyFleet';}}
-if(s&&s.reached>0&&s.reached<STAGES.length){reached=s.reached;CKPT=s.ck||null;return CH[s.ch]?s.ch:null;}}catch(e){}return null;}
+if(s&&Number.isInteger(s.reached)&&s.reached>0&&s.reached<STAGES.length){reached=s.reached;CKPT=s.ck||null;return Object.prototype.hasOwnProperty.call(CH,s.ch)?s.ch:null;}}catch(e){}return null;}
 function showCombo(){const el=$('combo');if(combo<3)return;el.innerHTML='<b>'+combo+'</b>コンボ';el.style.opacity=1;el.classList.toggle('big',combo>=30);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
   if(combo===10||combo===30||combo===50||combo===100)banner('🔥 '+combo+' コンボ！',1.4);}
 function startGame(from){initAudio();
@@ -15089,8 +15089,7 @@ function frame(now){if(typeof crownRender!=="function"){requestAnimationFrame(fr
   drawSpeed(rdt,vv);
   if(window.CAMOV){cam.position.copy(CAMOV.p);if(DUN.castle&&CAMOV.msf)castleCameraFit(cam.position,false);cam.lookAt(CAMOV.t);}fadeClouds();colSightUpdate(rdt);colGuideUpdate();treeFade();ufoBarrierArtTick(rdt);gwizardFeetPlace();squadFloor();arcFrame();reignView();crownRender();R.render(scene,cam);bomberBombCameraAfterRender(bombView);
 }
-TER=Object.assign(TER,STAGES[0].ter);setChar('dragon');setupStage(0);{const sc=maouTest1213()?null:loadGame();if(reached)setupStage(reached);if(sc||reached)setChar(sc||'dragon');}sizeAll();updMood(0,true);loadModels();
-requestAnimationFrame(frame);
+TER=Object.assign(TER,STAGES[0].ter);setChar('dragon');setupStage(0);sizeAll();updMood(0,true);
 /* ---- 敵のアイコンを、その敵の3Dモデルから撮った絵にする（chara/en/<モデル>.webp）。読めた絵だけ使う ---- */
 const ENI=['hero','soldier','archer','demon','airship','walker','elder','golem','bigcannon','wooddragon','wizard','bigairship','ship','battleship','kraken','seaserpent','wyvern','ground','dragon','ogre','griffin','dknight','captain','wyvern2','catapult','bgolem','goblin','skel','drak','orc','orcking','skeleton','skelmage','bigskeleton','devilsoldier','blackknight','cerberus','dragonking','dogrider','hawkrider','ballista','orcfort','orctank','troll','angel','archangel','angelgeneral','angelarcher','angelsword','fishman','fishbow','redcap','orcknight','skyfort','pegasus','seaking','shark','crab','leviathan','orccart','kingtank','gianttank','shieldman','gwizard','slime','bat','imp','cannon','priest','seal','bigslime','rival','icedrake','thundrake','bonedrake','merchant','p8admin','p8battleship','p8bomber','p8car','p8carbot','p8cube','p8drone','p8face','p8fighter','p8flak','p8futank','p8goddess','p8mech','p8mothership','p8octa','p8ptera','p8raptor','p8rex','p8rifle','p8robot','p8supertank','p8tank','p8tetra','p8titan','p8train','p8traincar','p8trike','p8ufo','anc_mammoth','anc_sunking','p8cubebeast'],ENIX={},ENTM={skel:'skeleton',devilsol:'devilsoldier',bigskel:'bigskeleton',bknight:'blackknight',orctank:'kingtank',biggolem:'bgolem',orccart:'orctank'};
 function enemyIconURL(id){return 'chara/en/'+id+(/^(p8|anc_)/.test(id)?'.png':'.webp');}
@@ -30477,11 +30476,7 @@ karakuriWaves();
  return before.apply(this,arguments);
 };}
 
-// SCN 9 is registered after the first save read. Restore it after its stage build is defined.
-{
- let saved=0;try{saved=+localStorage.getItem('dragon_musou_scn_v1');}catch(_){}
- if(saved===9&&SCN!==9){setScn(9);reached=0;CKPT=null;const key=loadGame();if(key)setChar(key);setupStage(reached);}
-}
+// Saved scenarios are restored together at the end of registration.
 
 /* 装飾のGLBは発電器の判定や競技場の衝突と切り離す。 */
 function parkStaticPlacement(parent,id,x,z,h,yaw){
@@ -39572,6 +39567,22 @@ const mirrorPlot=[
 
 </script>
 <script>/* MUSOU_ENTRY_1118 */
+// Late scripts register stages, models and skills required by saved characters.
+if(!maouTest1213()){
+ let saved=0;
+ try{saved=Number(localStorage.getItem('dragon_musou_scn_v1'));}catch(_){}
+ const changed=saved!==SCN&&scnHas(saved);
+ if(changed)setScn(saved);
+ const selected=loadGame();
+ if(changed||reached)setupStage(reached);
+ if(selected||reached){
+  try{setChar(selected||'dragon');}
+  catch(err){console.warn('キャラの復元に失敗',err);setChar('dragon');}
+ }
+ if(changed||reached){sizeAll();updMood(0,true);}
+}
+loadModels();
+requestAnimationFrame(frame);
 const musouEntryLink=document.createElement('a');musouEntryLink.id='musouEntryLink';musouEntryLink.href='index.html';musouEntryLink.className='btn sm';musouEntryLink.textContent='本編・無双編の入口へ';document.querySelector('.select-menu')?.appendChild(musouEntryLink);
 </script></body>
 </html>
