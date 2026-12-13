@@ -2822,7 +2822,7 @@ function makeStall(x,z,rot){const g=new THREE.Group();const cc=pick([0xd04040,0x
 /* KINGDOM_ART_1117 */
 const KINGDOM_ART_KEYS={castle_gate:'kingdom_gatehouse_1117',watchtower:'kingdom_watchtower_1117'};
 function kingdomChapter(i=stage){
- return SCN===2&&['town','castle','sea'].includes(STAGES[i]?.key);
+ return SCN===2&&['valley','town','castle','sea'].includes(STAGES[i]?.key);
 }
 {
  const base=mobileStageIds;
@@ -3689,7 +3689,7 @@ function clawFx(ad,n,col){const g=new THREE.Group(),k=(C.mel?C.mel.r:12)/12,side
   g.scale.setScalar(k);fxAdd(g,0.26,(o,q)=>{o.rotation.z=(-0.7+q*1.6)*side;o.scale.setScalar(k*(0.7+q*0.7));o.children.forEach(c=>{c.material.opacity=0.95*(1-q);});});
   if(n){const q=P.pos.clone().addScaledVector(ad,7*k);burst(q,10,[col,0xffffff],3,22,0.35);glowFlash(q,col,10*k,0.25);shake(0.2);}}
 // ボスが現れた時：ボスの近くへ寄って、アップで映す
-function bossZoom(e){if(state!=='play'||window.NOCINE||!e||!e.mesh)return;setTimeout(()=>{if(state!=='play'||e.dead||e.cave||CINE.k===7||CINE.tg?.referenceScene&&CINE.k===8)return;const c=cpos(e),d=new V3(P.pos.x-c.x,0,P.pos.z-c.z);if(d.lengthSq()<1)d.set(0,0,1);d.normalize();
+function bossZoom(e){if(kingdomChapter())return;if(state!=='play'||window.NOCINE||!e||!e.mesh)return;setTimeout(()=>{if(state!=='play'||e.dead||e.cave||CINE.k===7||CINE.tg?.referenceScene&&CINE.k===8)return;const c=cpos(e),d=new V3(P.pos.x-c.x,0,P.pos.z-c.z);if(d.lengthSq()<1)d.set(0,0,1);d.normalize();
     const R=Math.max(3,e.r*(e.sc&&e.sc>1?1:1)),q=c.clone().addScaledVector(d,R*2.4+7).add(new V3(d.z*R*0.7,R*0.35,-d.x*R*0.7));const fl=Math.max(floorAt(q.x,q.z),WATER)+1.5;if(q.y<fl)q.y=fl;
     cine(7,3,{px:q.x,py:q.y,pz:q.z,lx:c.x,ly:c.y+R*0.15,lz:c.z,t0:performance.now(),ms:2700});if(CINE.k===7){TS=0.2;tsT=2.9;}},60);}
 // ---- 本物の兵士の隊：隊の中心がプレイヤーへ進み、兵は自分の持ち場（列・段）を守って歩く
@@ -5665,10 +5665,10 @@ function waveClearDelay(last,major){if(sc1MaouPace())return last?1.8:1.4;
 function wvWarn(W){const ni=nextCombatWave(wave),nx=W[ni];if(!nx||WV.warn)return;WV.warn=1;wvFx('warn','⚠ 次が来る！','第'+combatWaveNumber(ni)+'波'+(nx.name?'　'+nx.name:''));sfx('charge',null,0.7);sfx('roar',null,0.3);}
 function melee(){if(charKey==='drak')reignHold(.36);if(ufoMech()){ufoBladeStart();return;}if(charKey==='orctank'){orcMelee();return;}if(D&&D.dk){P.melCd=C.mel.cd;return;}if(charKey==='archangel'){archangelMelee();return;}if(charKey==='dragon'&&D&&D.g.userData.flap&&D.g.userData.flap.rig){P.dmN=((P.dmN||0)+1)%3;P.dmK=P.dmN===0?1:0;P.dmFx=0;}else P.dmK=-1;P.melT=0.3;P.melA=0.45;P.melS=-(P.melS||1);P.melCd=C.mel.cd;if(D&&D.human==='hero')mixOnce(D.units[0].m.userData.mix,2);if(D&&D.model)mixOnce(D.body.userData.mix,1.8);const ad=aimDir();ad.y=0;ad.normalize();treeDamageMelee(P.pos,ad,C.mel.r,C.mel.dmg);let n=0,golemImpact=null,golemDist=Infinity;
   for(const e of EN){if(e.dead)continue;const c=cpos(e),v=tmp.subVectors(c,P.pos);if(Math.abs(v.y)>12+e.r)continue;v.y=0;const d=v.length();if(d>C.mel.r+e.r)continue;if(d>3&&v.normalize().dot(ad)<-0.2)continue;
-    if(charKey==='golem'&&d<golemDist){golemDist=d;golemImpact=c.clone();}
+    if(['king','golem'].includes(charKey)&&d<golemDist){golemDist=d;golemImpact=c.clone();}
     hitEnemy(e,C.mel.dmg);n++;burst(c,6,SPARK,3,14,0.3);}
   const bt=bldAt(P.pos.x+ad.x*4,P.pos.z+ad.z*4,C.mel.r*0.6);if(bt.hit&&!C.human&&P.pos.y-C.gOff<bt.top)hitBld(bt.hit,C.mel.dmg*0.6);if(!C.human)meleeRock(ad);
-  if(charKey==='army'){armyThrustFx(ad);sfx('whoosh',null,0.5);}else if(charKey==='golem')robotPunch(ad,n,golemImpact);else if(!C.human&&!C.model){clawFx(ad,n,charKey==='wyvern'?0x9fe6ff:charKey==='ground'?0xffc070:0xff7a30);sfx('slash',null,0.8);}else{slashFx(charKey==='wyvern'?0xc8f0ff:charKey==='hero'?0xfff2a0:0xffffff);sfx('slash',null,0.7);}
+  if(charKey==='army'){armyThrustFx(ad);sfx('whoosh',null,0.5);}else if(['king','golem'].includes(charKey))robotPunch(ad,n,golemImpact);else if(!C.human&&!C.model){clawFx(ad,n,charKey==='wyvern'?0x9fe6ff:charKey==='ground'?0xffc070:0xff7a30);sfx('slash',null,0.8);}else{slashFx(charKey==='wyvern'?0xc8f0ff:charKey==='hero'?0xfff2a0:0xffffff);sfx('slash',null,0.7);}
   if(n){ono(tmp2.copy(P.pos).addScaledVector(ad,6).setY(P.pos.y+3),C.mel.ono,'#fff',40);shake(0.12);}}
 let charKey='dragon',C=CH.dragon,D=null;
 let EASY=false;try{EASY=localStorage.getItem('dragon_musou_easy_v1')==='1';}catch(e){}
@@ -6067,7 +6067,7 @@ function animatePlayerSandworm1120(dt, yawRate) {
   burst(at,P.dashT>0?5:2,[0xb39464,0x9c7853,0xc0a079],.65,4.5,.31);
  }
 }
-function setChar(k){P.dvE=P.dvS=0;charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm){D.worm.body.geometry.dispose();D.worm.armor?.dispose();}}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
+function setChar(k){if(k==='golem')k='king';P.dvE=P.dvS=0;charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm){D.worm.body.geometry.dispose();D.worm.armor?.dispose();}}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
   {const [sx,sz]=TER.start;P.pos.set(sx,floorAt(sx,sz)+(C.fly?40:C.gOff),sz);}
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   skUI();$('tdash').textContent=C.dashN;$('enl').textContent=`⚡ 必殺ゲージ（${SPC()}で必殺技）`;}
@@ -6972,7 +6972,7 @@ function dash(){if(state!=='play'||LVUP||PAUSED||(P.dodgeCd||0)>0||P.en<12)retur
   const rx=-Math.cos(P.yaw),rz=Math.sin(P.yaw),pw=C.fly?78:C.human?48:58;P.vel.x+=rx*sd*pw;P.vel.z+=rz*sd*pw;if(C.fly)P.vel.y+=6;else if(P.onGround){P.vy=10;P.onGround=false;}
   sfx('whoosh',null,0.9);burst(P.pos,14,[0xffffff,0xcfeaff],2.2,16,0.35);ono(P.pos.clone().add(new V3(0,5,0)),'ヒュッ','#e8f6ff',26);}
 // スペースキーの動き。キャラの重さで変える：突進（前へ体当たり）／横回避／防御
-function act(){if(charKey==='ground'&&D?.worm)return wormArenaToggle1120();if(storyBanterHold()||solEncounterActive())return;if(charKey==='golem')return golemSupply();if((charKey==='hero'||charKey==='redcap')&&state==='play'&&!LVUP&&!PAUSED&&P.onGround&&!C.fly){P.vy=charKey==='redcap'?32:26;P.onGround=false;sfx('whoosh',null,0.6);smoke(tmp.set(P.pos.x,P.pos.y-C.gOff,P.pos.z),3,3,0.8,0x9a8a68,2);return;}const k=C.dash||'dodge';if(k==='slimeJump')slimeJump();else if(k==='charge')dashOld();else if(k==='guard')guard();else if(k==='bank')bankAir();else if(k==='seaField')seaFieldCast();else if(k==='krpull')krPull();else dash();}
+function act(){if(charKey==='king')return callRoyal('walker',POW());if(charKey==='ground'&&D?.worm)return wormArenaToggle1120();if(storyBanterHold()||solEncounterActive())return;if(charKey==='golem')return golemSupply();if((charKey==='hero'||charKey==='redcap')&&state==='play'&&!LVUP&&!PAUSED&&P.onGround&&!C.fly){P.vy=charKey==='redcap'?32:26;P.onGround=false;sfx('whoosh',null,0.6);smoke(tmp.set(P.pos.x,P.pos.y-C.gOff,P.pos.z),3,3,0.8,0x9a8a68,2);return;}const k=C.dash||'dodge';if(k==='slimeJump')slimeJump();else if(k==='charge')dashOld();else if(k==='guard')guard();else if(k==='bank')bankAir();else if(k==='seaField')seaFieldCast();else if(k==='krpull')krPull();else dash();}
 // 防御（重いキャラ用）：1.3秒、受けるダメージを8割へらす。その間は足がおそくなる。次に使えるまで2秒
 const GSH=new THREE.Mesh(new THREE.SphereGeometry(1,22,14),new THREE.MeshBasicMaterial({color:0x7fc8ff,transparent:true,opacity:0.25,depthWrite:false,side:THREE.DoubleSide,fog:false}));GSH.visible=false;scene.add(GSH);
 const NECRO_WARD_RIM=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.018,1)),new THREE.LineBasicMaterial({color:0x755f86,opacity:.27,transparent:true,depthWrite:false,fog:false}));
@@ -7340,7 +7340,7 @@ function updEnemies(dt){if(EASY&&storyDragon()&&dt>0&&!BTK.on)for(const e of EN)
         if(!e.done&&d3<e.r+6){e.done=true;hurt(e.dmg);shake(0.6);}if(e.st<=0){e.state='chase';e.cd=half?1.4:2.4;}}
       else{faceP(e);if(e.st<=0){e.state='chase';e.cd=2;}}
       if(d3<e.r+5)hurt(e.dmg*0.3*dt,true);break;}
-    case 'walker':{grav(e,dt);if(!e.said){e.said=1;e.big=1;e.sc=1.48;e.r=26.5;e.hc=29.6;e.hp=e.maxHp=e.hp*1.5;if(e.intro===1)wkIntro(e);else{say('王','城よ、立て！ あの者を踏みつぶせ！');sfx('roar',p);}}
+    case 'walker':{grav(e,dt);if(!e.said){e.said=1;e.big=1;e.sc=1.48;e.r=26.5;e.hc=29.6;e.hp=e.maxHp=e.hp*1.5;if(e.royal){sfx('roar',p);}else if(e.intro===1)wkIntro(e);else{say('王','城よ、立て！ あの者を踏みつぶせ！');sfx('roar',p);}}
       if(e.intro===1&&wkIntroTick(e,dt))break;
       if(e.big){const fr=e.hp/e.maxHp,tg=fr<0.25?3:fr<0.5?2:fr<0.75?1:0;if(e.stgT>0)e.stgT-=dt;else if((e.stg|0)<tg){e.stg=(e.stg|0)+1;e.stgT=1.3;wkBreak(e,e.stg);if(e.stg===1)e.sub=Math.max(e.sub,1.8);if(e.stg===2){e.sub=Math.max(e.sub,2.5);e.met=Math.max(e.met,2.5);}}}
       const sg=e.big?(e.stg|0):0;walk(e,P.pos.x,P.pos.z,hd>(e.big?(sg===3?30:80):40)?(half?7:5)*(e.big?1.4*[1,1.3,0.75,1.9][sg]:1):0,dt);e.mesh.rotation.z=Math.sin(e.t*2.2)*(e.big?0.025:0.04)+(sg===2?0.1+Math.sin(e.t*1.3)*0.04:sg===3?0.05:0);
@@ -7377,7 +7377,7 @@ function updEnemies(dt){if(EASY&&storyDragon()&&dt>0&&!BTK.on)for(const e of EN)
           shoot(m,lob(m,tg,90,20),{geo:'fire',mat:MAT.ball,size:1.3,r:1.8,splash:10,dmg:13,grav:20,life:6,smk:true,ball:true,col:[0xff9a30,0xffe080,0x888888]});burst(m,8,FIRE,3,12,0.3);smoke(m,3,3,1.4,0x888888,1);}
         sfx('cannon',p,0.6);if(Math.random()<0.4)bubble(e,['撃てー！','右舷、砲撃！','侵入者を沈めろ！'][(Math.random()*3)|0],'shout',1.4);}
       break;}
-    case 'battleship':{if(!e.said){e.said=1;say('艦長','全砲塔、あの者へ向け！ 王の海を守れ！');}
+    case 'battleship':{if(!e.said){e.said=1;if(!kingdomChapter())say('艦長','全砲塔、あの者へ向け！ 王の海を守れ！');}
       const radius=kingdomSeaPacing()?85:130;floatOn(e,dt,P.pos.x+Math.cos(e.ang)*radius,P.pos.z+Math.sin(e.ang)*radius,8);e.ang+=dt*0.06;
       e.sub-=dt;if(e.sub<=0&&hd<320){e.sub=half?1.8:2.6;for(let k=-1;k<=1;k++){const m=p.clone();m.y+=9;m.x+=dx/hd*k*10;m.z+=dz/hd*k*10;const t=m.distanceTo(P.pos)/120;
           const tg=tmp2.copy(P.pos).addScaledVector(P.vel,t*0.6);tg.x+=rnd(-8,8);tg.z+=rnd(-8,8);
@@ -7387,7 +7387,7 @@ function updEnemies(dt){if(EASY&&storyDragon()&&dt>0&&!BTK.on)for(const e of EN)
       if(Math.random()<0.15)smoke(tmp.copy(p).setY(p.y+16),1,5,2,0x444444,6);
       if(half&&!e.p2){e.p2=1;say('艦長','まだ沈まん！ 援軍の船を呼べ！');for(let k=0;k<2;k++){const [x,z]=kingdomSeaPacing()?kingdomDeepWater(Math.random()*Math.PI*2,[60,75,85,105,125,155,185,215]):ringPos(80,140);addEnemy('ship',x,z);}}
       break;}
-    case 'bigairship':{if(!e.said){e.said=1;say('空中戦艦の将軍','空も海も王のもの。よそ者よ、落ちろ！');}
+    case 'bigairship':{if(!e.said){e.said=1;if(!kingdomChapter())say('空中戦艦の将軍','空も海も王のもの。よそ者よ、落ちろ！');}
       e.ang+=dt*0.18;tmp2.set(P.pos.x+Math.cos(e.ang)*95,Math.max(P.pos.y+45,floorAt(p.x,p.z)+60),P.pos.z+Math.sin(e.ang)*95);fly(e,tmp2,18,dt,0.6);
       e.mesh.rotation.y=Math.atan2(e.vel.x,e.vel.z);e.mesh.rotation.z=Math.sin(e.t*0.7)*0.04;if(e.vol>0){e.volT-=dt;while(e.vol>0&&e.volT<=0){e.volT+=0.06;e.vol--;const k=e.vol-8,f=p.clone();f.y-=7;f.x+=rnd(-8,8);f.z+=rnd(-8,8);const tg=new V3(P.pos.x+Math.cos(e.volA)*k*4.5,P.pos.y,P.pos.z+Math.sin(e.volA)*k*4.5);shoot(f,tg.sub(f).normalize().multiplyScalar(125),{geo:'arrow',mat:MAT.arrow,size:0.9,r:1.1,dmg:5,life:3,col:[0x999080]});}}
       if(e.cd<=0&&hd<260){e.cd=half?2.4:3.4;const r=Math.random();
@@ -8020,12 +8020,12 @@ const ALLST=STAGES.slice(),SCK={1:['valley','dungeon','golem','maou'],2:['valley
 // 終わりの文と、エピローグの題（シナリオごと。無ければ今までの文）
 const ENDS={1:ENDING1,2:['王の艦隊は、嵐の海に沈んだ。王国の旗は、もうどこにも立っていない。','兵も、城も、船も、もう竜をおびやかさない。おびやかす口が、残っていない。','空は、きみのものだ。','遠くの空で、女神が小さくため息をついた。「罰のつもりだったのに……次は、ミジンコにします」']},ENDT={};
 /* ---- シナリオ2：王国編（魔物なし。人間の軍との戦いだけ。町→王都→海の3章） ---- */
-SCK[2]=['town','castle','sea'];
+SCK[2]=['valley','town','castle','sea'];
 ST.siegecart={hp:3000,r:7,hc:5,val:2000,dmg:26,boss:'💣 超大型大砲車「竜ごろし」',ic:'💣'};
 DIE.siegecart='……ド、ドン……ガラ……（火薬が、全部…）';
 // 章の見出し：いま並んでいる順で「第1章…最終章」とふり直す（章の ch は、並びを見て答える形にする）
 function chRenum(){ALLST.forEach(q=>{const d=Object.getOwnPropertyDescriptor(q,'ch');if(d&&d.get&&d.get.s2)return;const c0=d&&('value' in d)?d.value:q.ch;
-  const g=function(){const i=STAGES.indexOf(q);return i<0?c0:(i===STAGES.length-1?'最終章':'第'+(i+1)+'章');};g.s2=1;Object.defineProperty(q,'ch',{get:g,configurable:true});});}
+  const g=function(){const i=STAGES.indexOf(q);return i<0?c0:(SCN!==2&&i===STAGES.length-1?'最終章':'第'+(i+1)+'章');};g.s2=1;Object.defineProperty(q,'ch',{get:g,configurable:true});});}
 // 王国編の初心者モードだけ、編成人数と敵の体力を抑える
 function kingdomPacing(){return EASY&&kingdomChapter();}
 const KINGDOM_ROLE_HP={soldier:95,archer:95,cannon:105,priest:85,wizard:105,dknight:95};
@@ -8280,7 +8280,7 @@ const scnApply=n=>{if(state!=='select')return;setScn(n);try{localStorage.setItem
 /* ---- シナリオの概要の窓（scn_panel.py） ---- */
 const SCI={
  1:{d:'勇者一行を追い返し、洞窟のサンドワームを倒してから、ワイバーンと模擬戦。谷まで追ってきた王国軍を退けて、洞窟の奥の石段から地下迷宮へ下り、魔王を目指す。',b:[['人間の勇者','hero'],['迷宮の番人'],['岩の巨人ゴーレム','golem'],['魔王','demon']]},
- 2:{d:'人間の王国との戦い。国境の町から王都へ攻めこみ、嵐の海へ逃げる王の艦隊を追う。兵と兵器の軍勢が相手だ。',b:[['王国の技師の新兵器','engineer'],['伝説の勇者','hero'],['うごく城','king'],['巨大戦艦と空中戦艦']]},
+ 2:{d:'谷で騎士団を突破し、国境の町で国王と対決。王都で城ロボに変身した国王を追い、海で艦隊との総力戦へ。',b:[['国王グランゴーレム','golem'],['伝説の勇者','hero'],['うごく城','king'],['巨大戦艦と空中戦艦']]},
  3:{d:'森にあふれた、オークとゴブリンの大軍。犬や鷹に乗るゴブリン、木の巨大な砦、攻城兵器をこえて、オークキングを討つ。',b:[['オーク将軍'],['木造の竜'],['木の巨大戦車'],['オークキング','orcking']]},
  4:{d:'魔界の門をやぶり、骨の荒野をこえて、魔王の城へ乗りこむ。悪魔と骸骨の軍団、骨の巨人、番犬ケルベロスが待つ。',b:[['悪魔の将軍'],['骨の巨人王'],['ケルベロス'],['黒い騎士','blackknight'],['魔王','demon']]},
  5:{d:'空の強者をめぐる戦い。嵐の頂のブラックドラゴンと古の竜、竜の墓場の竜たち、そして山より大きい竜王。',b:[['ブラックドラゴン','rival'],['古の竜','elder'],['竜王','dragonking']]},
@@ -9300,10 +9300,10 @@ const KIMG={maou:{w:['maou_t1','maou_t2'],c:['maou_c1','maou_c2','maou_c3','maou
 function kimg(D,A){if(A)D.forEach((q,j)=>{if(A[j])q.img=A[j];});return D;}
 function showStory(i,ending,fromClear){if(storyDragon()&&!ending&&STAGES[i]?.key==='dungeon')i=2;document.body.classList.remove('escape-paper-cut');state='story';TK.q.length=0;TK.cur=null;const S=STAGES[i];
   const ch=ending?'エピローグ':S.ch+'　'+S.place,t=ending?(ENDT[SCN]||'空の王'):S.title,key=ending?'end':S.key,L=ending?(ENDS[SCN]||ENDING):(S.storyN&&!caveOK()?S.storyN:S.story);
-  let sl=L.map((l,j)=>({img:(SCN>=11?S.key+'_1':null)||(!ending&&L===S.story&&S.simg&&S.simg[j])||(ending&&ENDIMG[SCN]&&ENDIMG[SCN][j])||key+'_'+Math.min(j+1,3),ch,t,l}));
+  const plot=!ending&&kingdomChapter()&&charKey==='king'?mirrorPlot[i]:L;let sl=plot.map((l,j)=>({img:(SCN>=11?S.key+'_1':null)||(!ending&&L===S.story&&S.simg&&S.simg[j])||(ending&&ENDIMG[SCN]&&ENDIMG[SCN][j])||key+'_'+Math.min(j+1,3),ch,t,l}));
   const dlg=(L2,img,ch2,t2)=>(storyDragon()?L2.filter(([who])=>who!=='長老'):L2).map(([who,l])=>({img,ch:ch2,t:t2,l,who}));
   // 章のはじめの掛け合い（前は戦いながら出していた1つ目の会話）
-  if(!ending){const w0=((TALKS[S.key]||{}).w||[])[0];if(w0&&!(S.storyN&&caveOK()))sl=sl.concat(kimg(dlg(w0,key+'_'+(TALKPIC[key]||3),ch,t),(KIMG[key]||{}).w));}
+  if(!ending&&!kingdomChapter(i)){const w0=((TALKS[S.key]||{}).w||[])[0];if(w0&&!(S.storyN&&caveOK()))sl=sl.concat(kimg(dlg(w0,key+'_'+(TALKPIC[key]||3),ch,t),(KIMG[key]||{}).w));}
   if(!ending&&i===0&&SCN===1)sl=PROLOGUE.concat(sl);
   // 前の章をクリアした直後なら、その章のしめの会話を先に見せる（絵は <章>_c）
   if(fromClear){const PS=STAGES[ending?i:i-1],cl=PS&&((SCN===1&&(TALKS[PS.key]||{}).clear1)||(TALKS[PS.key]||{}).clear);if(cl)sl=kimg(dlg(cl,PS.key+'_c',PS.ch+'　'+PS.place,'クリア！'),(KIMG[PS.key]||{})[cl===(TALKS[PS.key]||{}).clear1?'c1':'c']).concat(sl);}
@@ -9340,7 +9340,7 @@ function clearGap(fn){if(PAC.bc)return;PAC.bc=1;waveWait=1e3;const k=pacK();
 // 技の一覧表：7人ぶんの「左クリック・右クリック・スペース」の技を、絵と一言でまとめて見せる
 function showWaza(v){const w=$('waza');if(!v){w.style.display='none';return;}const touch=matchMedia('(pointer:coarse)').matches,K=touch?['右下の丸ボタン①','右下の丸ボタン②','右下の丸ボタン③']:['左クリック','右クリック','スペース'];
   $('wazaSub').textContent=touch?'画面の右下の丸いボタンで出す。炎や弾は、前の敵へ自動で出る。技を押すと、発動から効果まで動画で見られる。':'炎や弾は、前の敵へ自動で出る。必殺技はゲージが40たまると出せる。技を押すと、発動から効果まで動画で見られる。';
-  $('wazaG').innerHTML=['dragon','wyvern','ground','hero','army','golem','orctank','airship','redcap','kraken','archangel','dragonknight','seaking','bomber','maou','ufo','gwizard','cube','slime','dragonking','necromancer','nurarihyon'].map(k=>{const c=CH[k],R=[['sp',c.spN,c.spD],['sp2',c.sp2N,c.sp2D],['sp3',k==='ufo'?'バリア':c.dashN,k==='ufo'?'円盤の周囲にバリアを展開する。':c.dashD]];
+  $('wazaG').innerHTML=['dragon','wyvern','ground','hero','army','orctank','airship','redcap','kraken','archangel','dragonknight','seaking','bomber','maou','ufo','gwizard','cube','slime','dragonking','necromancer','nurarihyon'].map(k=>{const c=CH[k],R=[['sp',c.spN,c.spD],['sp2',c.sp2N,c.sp2D],['sp3',k==='ufo'?'バリア':c.dashN,k==='ufo'?'円盤の周囲にバリアを展開する。':c.dashD]];
     return `<div class="wc${k===charKey?' on':''}"><div class="wn"><img src="${c.portrait||`chara/${k}.webp`}?v=${ASSET_V}" alt=""><div><b>${c.name}</b><span>${c.tag}</span></div></div>`+R.map((r,i)=>`<div class="wr skv"${skvExampleAttrs(k,r[0])}><span class="vth">${skvPreview(k,r[0])}</span><div><span class="k">${K[i]}</span><b>${r[1]||''}</b><p>${r[2]||''}</p></div></div>`).join('')+`</div>`;}).join('');
   const chooser=$('wazaWho'),cards=Array.from($('wazaG').children);
   chooser.replaceChildren(...cards.map(card=>{const key=card.querySelector('[data-skv]').dataset.skv.split('|')[0];return new Option(CH[key].name,key);}));
@@ -10567,12 +10567,26 @@ for(const id of ['captain','drak']){
   ADVN[k]=[c[slot+'N']+'・改',c[slot+'N']+'・極'];
  }
 }
-function crownIcon(id,s){
+function crownIcon(id,s){if(id==='king')return throneIcons[s];
  if(id==='captain'||id==='drak')return 'chara/sk/'+(s==='sp3'?'army_sp3':id==='captain'&&s==='sp'?'army_sp':s==='sp'?'hero_sp2':id==='drak'?'wyvern_sp':'hero_sp2')+'.webp';
  if(id==='ground'&&s==='sp2')return 'chara/sk/ground_sp.webp';
  if(id==='maou')return s==='sp'?'chara/demon.webp':'chara/sk/maou_'+s+'.webp';
 }
-{const box_=$('cards');for(const k of ['dragon','wyvern','ground','hero','captain','drak','army','golem','orctank','airship','maou','archangel','dragonknight','seaking','bomber','ufo','gwizard','cube','slime','dragonking','necromancer','nurarihyon']){const c=CH[k];const d=document.createElement('div');d.className='card';d.dataset.k=k;
+const throneIcons={sp:'chara/sk/seaking_sp.webp',sp2:'chara/boss/airship.webp',sp3:'chara/boss/walker.webp'};
+CH.king={...CH.golem,name:'国王グランゴーレム',em:'👑',portrait:'chara/golem.webp',tag:'王城変身・陸海空の援軍',
+ ds:'黄金の拳と王国砲で進軍。巨大戦艦と飛空艇を呼び、城ロボに変身して全周砲撃！',
+ hp:560,spd:21,turn:2.5,range:185,gOff:5,camB:33,camU:14,model:{id:'golem',w:7,h:10,d:5.5,mouth:[0,1,3]},
+ br:{mat:MAT.big,geo:'fire',size:1.8,spd:131,cd:.92,dmg:73,life:1.9,splash:9,col:[0xffd257]},
+ dash:'castleCall',dashN:'王城変身',dashD:'気力20で12秒間、城ロボに変身。移動しながら震脚と全周砲撃。再使用は20秒後。',
+ sp:'grandFleet',spN:'巨大戦艦',spD:'左翼に巨大戦艦を召喚。車輪を展開し、陸でも20秒間三連砲撃。',
+ sp2:'skyFleet',sp2N:'巨大飛空艇',sp2D:'右翼の上空に巨大飛空艇を召喚。20秒間、敵を爆撃する。'};
+MOBILE_DEPS.characters.king=['golem','soldier','walker','battleship','bigairship'];
+SKPOOL.king=['grandFleet','skyFleet'];
+for(const slot of ['sp','sp2']){
+ const c=CH.king,k=c[slot];SKINFO[k]={n:c[slot+'N'],d:c[slot+'D'],img:throneIcons[slot]};
+ ULTL[k]=slot==='sp'?'海をここに！':'空は余のものじゃ！';ADVN[k]=[c[slot+'N']+'・改',c[slot+'N']+'・極'];
+}
+{const box_=$('cards');for(const k of ['dragon','wyvern','ground','hero','king','captain','drak','army','orctank','airship','maou','archangel','dragonknight','seaking','bomber','ufo','gwizard','cube','slime','dragonking','necromancer','nurarihyon']){const c=CH[k];const d=document.createElement('div');d.className='card';d.dataset.k=k;
   const bar=(l,v)=>`<div class="st"><span>${l}</span><div class="bar"><i style="width:${v*20}%"></i></div></div>`;
   d.innerHTML=`<img class="pti" src="chara/${k}.webp?v=${ASSET_V}" alt=""><div class="nm">${c.name}<span class="tag">${c.tag}</span></div><div class="ds">${c.ds}</div>${bar('体力',c.stat[0])}${bar('速さ',c.stat[1])}${bar('攻撃',c.stat[2])}`;
   if(c.portrait)d.querySelector('.pti').src=c.portrait+'?v='+ASSET_V;d.addEventListener('click',()=>{initAudio();setChar(k);sfx('roar',null,0.3);});box_.appendChild(d);}}
@@ -10585,8 +10599,10 @@ function clearWorld(){if(typeof crownReset==='function')crownReset();document.bo
 // 章のはじめの強さ（レベルと強化）を覚えておく。やられても、ページを開き直しても、その章のはじめの強さで続けられる
 let CKPT=null,combo=0,comboT=0,maxCombo=0,best=0;try{best=+localStorage.getItem('dragon_musou_best_v1')||0;}catch(e){}
 function checkpointSkillTier(t){return Number.isFinite(t)?clamp(Math.round(t),1,3):1;}
-function saveGame(){if(maouTest1213())return;try{localStorage.setItem('dragon_musou_save_v1',JSON.stringify({reached,ck:CKPT,ch:charKey}));}catch(e){}}
-function loadGame(){try{const s=JSON.parse(localStorage.getItem('dragon_musou_save_v1')||'null');if(s&&s.reached>0&&s.reached<STAGES.length){reached=s.reached;CKPT=s.ck||null;return CH[s.ch]?s.ch:null;}}catch(e){}return null;}
+function saveGame(){if(maouTest1213())return;try{localStorage.setItem('dragon_musou_save_v1',JSON.stringify({reached,ck:CKPT,ch:charKey,royal4:true}));}catch(e){}}
+function loadGame(){try{const s=JSON.parse(localStorage.getItem('dragon_musou_save_v1')||'null');if(s&&SCN===2&&!s.royal4&&s.reached>0&&s.reached<3){s.reached++;if(s.ck)s.ck.stage=s.reached;}
+if(s?.ch==='golem'){s.ch='king';if(s.ck){s.ck.ch='king';s.ck.sp='grandFleet';s.ck.sp2='skyFleet';}}
+if(s&&s.reached>0&&s.reached<STAGES.length){reached=s.reached;CKPT=s.ck||null;return CH[s.ch]?s.ch:null;}}catch(e){}return null;}
 function showCombo(){const el=$('combo');if(combo<3)return;el.innerHTML='<b>'+combo+'</b>コンボ';el.style.opacity=1;el.classList.toggle('big',combo>=30);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
   if(combo===10||combo===30||combo===50||combo===100)banner('🔥 '+combo+' コンボ！',1.4);}
 function startGame(from){initAudio();
@@ -10801,7 +10817,7 @@ function frame(now){if(typeof crownRender!=="function"){requestAnimationFrame(fr
   if(state==='story'){const f=TER.flats[0]||[0,-100],a=t*0.1,fy=floorAt(f[0],f[1]);cam.position.set(f[0]+Math.sin(a)*190,fy+75,f[1]+Math.cos(a)*190);camLook.set(f[0],fy+8,f[1]);cam.lookAt(camLook);}
   else if(state==='select'){{const k=charKey==='redcap'?0.5:charKey==='hero'?0.72:charKey==='army'?1.8:charKey==='dragonknight'?2.5:C.model?1.7:1;cam.position.set(P.pos.x+16*k,P.pos.y+4*k,P.pos.z-18*k);}camLook.copy(P.pos);camLook.y+=1;camLook.x+=4;cam.lookAt(camLook);}
   else{if(cineOn)cam.position.copy(GCAM);const pc=C.fly?P.pitch*0.8:P.pitch*0.5;const cd=new V3(Math.sin(P.yaw)*Math.cos(pc),Math.sin(pc),Math.cos(P.yaw)*Math.cos(pc));
-    let back=(C.camB||(charKey==='army'?34:C.fly?24:20))*(ccam()?0.58:1),up=(C.camU||(charKey==='army'?15:C.fly?7:8))*(ccam()?0.36:1);const cE=window.camE?camE():null;if(cE){back=cE.b;up=cE.u;}if(MOBK.on&&!DUN.on&&!CAVE.on){const k=(cam.aspect<1?(MOBK.kp||2.0):(MOBK.kl||1.4))/(!cE&&ccam()?0.58:1);back*=k;up*=k*(ccam()?2.2:1.1);}else if(MOBK.on){back*=1.15;}/* スマホは引きぎみ */if(charKey==='bomber'&&MOBK.on&&cam.aspect<1&&PETS.some(p=>p.escortSlot!==undefined)){back*=1.25;up*=1.15;}{const gz=EN.find(e=>e.giant&&!e.dead&&Math.hypot(e.mesh.position.x-P.pos.x,e.mesh.position.z-P.pos.z)<160);GZK.w+=((gz?1:0)-GZK.w)*Math.min(1,rdt*2);if(GZK.w>0.01){back*=1+1.3*GZK.w;up=up+(up*1.6+10)*GZK.w;}}  // 巨大な敵が近い時は大きく引く
+    let back=(C.camB||(charKey==='army'?34:C.fly?24:20))*(ccam()?0.58:1),up=(C.camU||(charKey==='army'?15:C.fly?7:8))*(ccam()?0.36:1);const cE=window.camE?camE():null;if(cE){back=cE.b;up=cE.u;}if(charKey==='king'&&throne.form){back=Math.max(back,68);up=Math.max(up,36);}if(MOBK.on&&!DUN.on&&!CAVE.on){const k=(cam.aspect<1?(MOBK.kp||2.0):(MOBK.kl||1.4))/(!cE&&ccam()?0.58:1);back*=k;up*=k*(ccam()?2.2:1.1);}else if(MOBK.on){back*=1.15;}/* スマホは引きぎみ */if(charKey==='bomber'&&MOBK.on&&cam.aspect<1&&PETS.some(p=>p.escortSlot!==undefined)){back*=1.25;up*=1.15;}{const gz=EN.find(e=>e.giant&&!e.dead&&Math.hypot(e.mesh.position.x-P.pos.x,e.mesh.position.z-P.pos.z)<160);GZK.w+=((gz?1:0)-GZK.w)*Math.min(1,rdt*2);if(GZK.w>0.01){back*=1+1.3*GZK.w;up=up+(up*1.6+10)*GZK.w;}}  // 巨大な敵が近い時は大きく引く
     if(charKey==='nurarihyon')back=Math.max(33,back);
     if(trailView){const tight=DUN.on||CAVE.on,portrait=MOBK.on&&cam.aspect<1;
       back+=trailView*(tight?5:portrait?26:18);up+=trailView*(tight?2:portrait?13:10);}
@@ -11050,7 +11066,7 @@ function spfTails(dt){for(let i=TAILS.length-1;i>=0;i--){const q=TAILS[i];q.t+=d
 function glfSpot(){const B=BLD.filter(b=>!b.dead&&b.box).map(b=>b.box.getCenter(new V3()));let best=[58,-100],bs=-1;for(let x=-90;x<=90;x+=10)for(let z=-150;z<=-20;z+=10){let n=1e9;for(const c of B)n=Math.min(n,Math.hypot(c.x-x,c.z-z));n=Math.min(n,Math.hypot(x-P.pos.x,z-P.pos.z)*0.5);if(n>bs){bs=n;best=[x,z];}}return best;}   // 町の中で、建物から いちばん離れた空き地
 function glfSpawn(){const [sx,sz]=glfSpot();const e=addEnemy('biggolem',sx,sz);e.gf=1;e.gk=0.75;e.sc=(e.sc||1)*0.75;e.r*=0.75;e.hc*=0.75;e.hp=e.maxHp=EASY&&kingdomChapter()?495:620;e.boss='🗿 石の巨人';e.val=900;
   setTimeout(()=>{if(state==='play'&&!e.dead)talk([['魔術師','この国境の石は、千年、王国の盾だった。……目覚めよ、石の巨人！'],['ME','石の依頼人か。前世の癖でつい聞く。弁護人は？'],['魔術師','いない！ 判決は「粉々」だ、トカゲ！']]);},1200);return e;}
-if(w&&!w._gf){w._gf=1;const g0=w.go;w.go=function(){g0.apply(this,arguments);try{glfSpawn();}catch(_){}};w.msg=w.msg+'　魔術師が石の巨人を呼んだ！';}
+if(w&&!w._gf&&SCK[2][0]!=='valley'){w._gf=1;const g0=w.go;w.go=function(){g0.apply(this,arguments);try{glfSpawn();}catch(_){}};w.msg=w.msg+'　魔術師が石の巨人を呼んだ！';}
 const _ke3=killEnemy;killEnemy=function(e,quiet){const had=e&&e.gf&&!e.dead;_ke3.apply(this,arguments);try{if(had&&!quiet&&state==='play'){const q=e.mesh.position,H=e.hc*2;
   for(let i=0;i<3;i++)setTimeout(()=>{if(state!=='play')return;const c=new V3(q.x+rnd(-1,1)*H*0.25,q.y+H*rnd(0.2,0.8),q.z+rnd(-1,1)*H*0.25);debris(c,14,[0x8a8070,0x9a8a72,0x6a6a60,0xb0a080],H*0.12);smoke(c,5,H*0.35,2.4,0xb8a078,H*0.25);shock(new V3(q.x,q.y,q.z),0xd8c090,H*(0.8+i*0.5));},i*320);}}catch(_){}};
 }
@@ -22236,7 +22252,7 @@ function abilityGaugeState(slot){
   if(typeof ROYAL_PLAY!=='undefined'&&royalHuman()&&ROYAL_PLAY.motion)blocked('攻撃中');
   return result;
  }
- if(D?.worm){cool(D.wormToggleCd1120||0,.4);return result;}if(D?.landing)return blocked('着陸中');
+ if(charKey==='king'){energy(20);cool(throne.cd,20);return result;}if(D?.worm){cool(D.wormToggleCd1120||0,.4);return result;}if(D?.landing)return blocked('着陸中');
  if(charKey==='golem'){
   energy(GOLEM_SUPPLY.cost);cool(P.dashCd||0,GOLEM_SUPPLY.wait);
   if(!P.onGround)blocked('着地で使用');
@@ -34373,7 +34389,7 @@ function crownImpact(at,r,n,col,loft=0){
  for(const b of BLD)if(!b.dead&&b.box.distanceToPoint(at)<r)hitBld(b,n*.65);
  shake(.42);sfx('crash',at,.65);
 }
-function crownSkill(k){
+function crownSkill(k){if(charKey==='king'&&(k==='grandFleet'||k==='skyFleet')){callRoyal(k==='grandFleet'?'battleship':'bigairship',SPM());return true;}
  const f=POWER_FWD(),side=new V3(f.z,0,-f.x),from=P.pos.clone(),target=(autoTarget()||from.clone().addScaledVector(f,105)).clone(),dir=target.clone().sub(from).normalize(),K=SPM();
  if(k==='iceLeap'){
   if(crown.leap)return true;
@@ -34415,12 +34431,12 @@ function crownSkill(k){
 }
 
 // Wave-specific tactics. All clocks run in simulation time.
-const crownPlan={
+const crownPlan={valley:['王国の逆襲','前衛の包囲を抜けろ','隊長の金の斬撃をかわせ'],
  town:['城下の防衛線','塔の射手を落とせ','援軍の砲列を崩せ','重騎士の金の刃をかわせ','左右の護衛車を破壊せよ'],
  castle:['王城包囲戦','城壁の砲台を沈黙させろ','騎士団の包囲を突破せよ','巨大化に備えろ','勇者の護衛を引き離せ','踏みつけの外へ逃げろ'],
  sea:['最後の艦隊','船団の側面を突け','飛竜の群れを迎え撃て','一斉砲撃をすり抜けろ','空中戦艦の真下を離れろ']
 };
-const crownLines={
+const crownLines={golem:['王','余の拳を受けよ！','地面が割れるぞ！'],
  siegecart:['王国の技師','左右の二両で挟め！　中央、照準を合わせろ！','左右から挟む？　なら、片方ずつ潰すまでだ。'],
  walker:['王','城門を破ったつもりか？　今度は城がお前を踏み潰す！','あの巨体だ。足を上げたら、次に踏む場所が分かる。'],
  battleship:['艦長','全艦、横列を組め！　逃げ道ごと海に沈めろ！','砲列が光った。隙間を抜けるぞ！'],
@@ -34450,7 +34466,7 @@ function crownWave(){
  crown.goal=crownPlan[key][wave+1]||curWaves()[wave].name;
 }
 function crownWarning(b){
- const sea=STAGES[stage].key==='sea',walker=b.type==='walker',sky=b.type==='bigairship';
+ const sea=STAGES[stage].key==='sea',walker=['walker','golem'].includes(b.type),sky=b.type==='bigairship';
  const base=P.pos.clone().addScaledVector(P.vel,.22),v=base.clone().sub(cpos(b));v.y=0;v.normalize();
  const axis=sky?v:new V3(v.z,0,-v.x),r=walker?20:sky?12:9;
  const spots=(walker?[0]:b.crownPhase?[-2,-1,0,1,2]:[-1,0,1]).map(i=>{
@@ -34475,7 +34491,7 @@ function crownWarning(b){
 }
 function crownTick(dt){
  if(state!=='play'||PAUSED||LVUP||!(dt>0)||P.hp<=0)return;
- reignTick(dt);for(const q of [...crown.jobs])if((q.t-=dt)<=0){crown.jobs.splice(crown.jobs.indexOf(q),1);if(q.owner===D.g&&q.stamp===POWERS.stamp)q.fn();}
+ reignTick(dt);royalBossTick(dt);sovereignTick(dt);royalBossTick(dt);for(const q of [...crown.jobs])if((q.t-=dt)<=0){crown.jobs.splice(crown.jobs.indexOf(q),1);if(q.owner===D.g&&q.stamp===POWERS.stamp)q.fn();}
  const l=crown.leap;
  if(l){
   const t=Math.min(1,(l.t+=dt)/1.22);P.pos.lerpVectors(l.from,l.to,t);P.pos.y+=Math.sin(Math.PI*t)*(DUN.on?12:CAVE.on?22:43);
@@ -34523,7 +34539,7 @@ function crownRender(){
  const title=intro?curWaves()[wave].name:crownPlan[STAGES[stage].key][0]+'　'+combatWaveNumber(wave)+' / '+combatWaveNumber(curWaves().length-1);
  const msg=s?s.name+'　範囲外へ　'+Math.max(0,s.delay-s.t).toFixed(1)+'秒':b?.dead?'残敵を掃討せよ':b?.escorts&&!esc?'中央の砲車に集中攻撃':crown.goal;
  const a=crownHud.firstChild,d=crownHud.lastChild;
- if(a.textContent!==title)a.textContent=title;
+ const label=throne.form?'王城変身　'+Math.ceil(12-throne.form.age)+'秒':title;if(a.textContent!==label)a.textContent=label;
  if(d.textContent!==msg){d.textContent=msg;d.style.background=s?'#931923de':'linear-gradient(90deg,transparent,#0a1027ba,transparent)';}
 }
 {const hit=hitEnemy;hitEnemy=function(e,n){
@@ -34546,6 +34562,12 @@ function crownPose(){
  const b=crown.boss&&!crown.boss.dead?crown.boss:null,T=CINE.tg;
  if(!Number.isFinite(T.x+T.y+T.z+T.r))return false;
  const center=b?cpos(b).clone():new V3(T.x,T.y,T.z),u=CINE.t/CINE.d;
+ if(stage===3&&wave===3&&b){
+  const dir=P.pos.clone().sub(center);dir.y=0;dir.normalize();
+  const dist=(cam.aspect<1?275:182)*(1-.18*u);
+  CINE.p.copy(center).addScaledVector(dir,dist);CINE.p.y+=dist*.54;
+  CINE.l.copy(center);CINE.fov=55;return true;
+ }
  const a=Math.atan2(P.pos.x-center.x,P.pos.z-center.z)+(u-.5)*.84;
  const r=(b?Math.max(32,b.r*3.6):Math.max(54,T.r*1.5))*Math.max(1,1/Math.max(.48,cam.aspect));
  const dist=r*(b?1.24-.37*u:.88+.28*u);
@@ -34600,7 +34622,7 @@ function reignGuard(q){
  scene.add(g);q.flag=squadStandard({mesh:g},0,POWER_FWD());q.flag.tick(0);
 }
 
-function reignClear(){reignDismiss();
+function reignClear(){reignDismiss();throneClear();
  if(D){if(D.worm)D.worm.jump=null;if(D.reignCast)D.reignCast.on=false;D.reignCast=null;D.brace=0;D.breach=0;}
  reign.shot=null;
 }
@@ -34715,7 +34737,9 @@ function reignTick(dt){reignDismiss();
 
 
 // 台詞とカメラの切り替えを同じ行に結び付ける。
-const reignScript={
+const reignScript={valley:[
+ ['王国の隊長','この谷から先は王国領だ。','王に会いに来た。通してくれ。','ならば、まず俺を越えてみろ！','soldier'],
+ ['王国の隊長','陛下が町へ向かわれた。ここで食い止める！','わざわざ出迎えに？','地鳴りが聞こえるか。あれが陛下の足音だ。','soldier']],
  town:[
  ['王国の隊長','門を閉めろ！　橋の向こうに、まだ村人がいる！','なら、橋を空けろ。俺が追っているのは王だ。','……弓隊、塔へ！　橋には一発も落とすな！','archer'],
  ['王国の技師','荷車がつかえた！　大砲が三門、まだ門の外です！','それで門を閉めないのか。親切だな。','笑うなよ。砲口は全部、お前を向いてる。','cannon'],
@@ -34742,8 +34766,8 @@ const reignReplies={
 function crownDialogue(){
  if(!kingdomChapter())return null;
  const row=reignScript[STAGES[stage].key]?.[wave];if(!row)return null;
- const [who,opening,answer,reply]=row;
- return [[who,opening],['ME',wave===0&&reignReplies[charKey]?.[stage]||answer],[who,reply]];
+ const [who,opening,answer,reply]=charKey==='king'?royalLines[stage][wave]:row;
+ return [[who,opening],['ME',wave===0&&reignReplies[charKey]?.[stage-1]||answer],[who,reply]];
 }
 function reignStart(lines){
  const key=STAGES[stage].key,role=reignScript[key]?.[wave]?.[4];
@@ -34756,13 +34780,18 @@ function reignStart(lines){
   D.wormBuried1120=false;D.wormDepth1120=0;D.worm.root.position.y=-C.gOff;
   poseSandworm1120(D.worm,{time:0,emerge:.85,length:2.42,covered:1});
  }
- if(lines[0][0]==='王国の隊長'&&stage!==2)reignGuard(reign.shot);
+ if(lines[0][0]==='王国の隊長'&&stage!==3)reignGuard(reign.shot);
  crownHud.style.display='none';
  TK.q.length=0;TK.cur=null;voStop();talk(lines);
 }
 function reignExit(){
+ if(charKey==='king'){
+  const row=[['王国の隊長','その拳、確かに陛下のものです。','町まで案内せよ。'],['王国の隊長','橋を渡り終えました。最後の一人まで。','よし。次は余の城を取り返すぞ。'],['王国の技師','鏡の破片が一つ足りません。','あの船の帆が光っておる。港へ急げ！'],['王国の隊長','鏡が砕けました。お帰りなさい、陛下。','明日は橋で釣りじゃ。おぬしも来い。']][stage];
+  reignStart([[row[0],row[1]],['ME',row[2]]]);reign.shot.actor=null;return;
+ }
  const lines=[
- [['王国の技師','竜ごろしが……鉄くずだ。もう撃てない。'],['ME','だったら、その車で怪我人を運べ。城へは俺だけで行く。']],
+ [['王国の隊長','国境の町へ行け。陛下がお待ちだ。'],['ME','あの山みたいな影が王なのか。']],
+ [['王国の技師','陛下の肩にひびが……！　王都へお戻りください！'],['ME','あの足音を追えば、城まで迷わずに済むな。']],
  [['勇者','遅かったな。王はもう海の上だ。'],['ME','そうか。なら、あの鐘を鳴らせ。'],['勇者','撤退の合図を？　……分かった。もう十分だ。']],
  [['王','……なぜ、とどめを刺さぬ。'],['ME','町の橋を直せ。あんたの兵が、命懸けで守った橋だ。'],['王','分かった。王の名において、ここに戦を終える。']]
  ][stage];
@@ -34788,7 +34817,7 @@ function reignCamera(){
  if(me&&D.worm){center.y+=6;poseSandworm1120(D.worm,{time:TK.t,emerge:.85+.14*Math.sin(TK.t*2),bite:.5+.5*Math.sin(TK.t*9),length:2.42,covered:1});}
  const angle=me?P.yaw:Math.atan2(P.pos.x-center.x,P.pos.z-center.z);
  const k=clamp(TK.t/3,0,1),yaw=angle+(me?1:-1)*(.71-.33*k);
- const radius=(me?1.38:guard?1.37:2.1)*tall*Math.max(1,.72/cam.aspect)*(1.12-.16*k);
+ const radius=(me?1.38:guard?1.37:e?.royal&&stage===3?3.7:2.1)*tall*Math.max(1,.72/cam.aspect)*(1.12-.16*k);
  const eye=center.clone().add(new V3(Math.sin(yaw)*radius,radius*(me?.12:guard?.09:.25),Math.cos(yaw)*radius));
  eye.y=Math.max(eye.y,floorAt(eye.x,eye.z)+2,WATER+2);
  center.y-=tall*.08;
@@ -34797,7 +34826,7 @@ function reignCamera(){
 }
 
 
-function reignView(){
+function reignView(){if(charKey==='king'&&D?.body)coronation();
  if(D?.worm?.jump&&state==='play'&&!presentationHold())return sandView(D.worm.jump);
  const q=D?.reignCast,l=crown.leap;
  if(state!=='play'||(!q&&!l)||PAUSED||LVUP||presentationHold())return;
@@ -35053,6 +35082,249 @@ function sandView(q){
  const k=rigSm(q.u/.19)*(1-rigSm((q.u-1.22)/.29));
  const prev=cam.quaternion.clone();cam.position.lerp(eye,k);cam.lookAt(center);cam.quaternion.slerp(prev,1-k);cam.updateMatrixWorld();
 }
+
+const throne={guard:[],units:[],cd:0,owner:null};
+function throneClear(){restoreCrown();for(const e of EN)if(e.morph)scene.remove(e.morph.king);
+ for(const u of [...throne.guard,...throne.units])dismissRoyal(u);
+ throne.guard=[];throne.units=[];throne.owner=null;throne.cd=0;
+}
+function dismissRoyal(u){
+ scene.remove(u.g);
+ if(u.pool){scene.remove(u.pool);u.pool.geometry.dispose();u.pool.material.dispose();}
+}
+function regalia(root,h,fake=false,cape=true){
+ if(root.userData.diadem)return;
+ const bounds=posedModelBounds(root);
+ if(Number.isFinite(bounds.max.y))h=Math.min(h,Math.max(h*.45,bounds.max.y));
+ const g=new THREE.Group();root.add(g);root.userData.diadem=g;g.name='王冠';
+ g.scale.setScalar(h/10);g.position.y=h*(cape?.89:.94);
+ const gold=new THREE.MeshStandardMaterial({color:fake?0xcdaaff:0xffc331,metalness:.52,roughness:.26,emissive:fake?0x571896:0x874305});
+ const ruby=new THREE.MeshStandardMaterial({color:fake?0x67ffff:0xe91738,emissive:fake?0x128aca:0x990321});
+ function add(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;}
+ add(new THREE.CylinderGeometry(1.61,1.39,.72,12),gold,0,.2,0);
+ for(let i=0;i<10;i++){
+  const a=i*Math.PI/5,x=1.42*Math.sin(a),z=1.42*Math.cos(a);
+  add(new THREE.ConeGeometry(.49,i%2?.95:1.62,4),gold,x,.89,z);
+  add(new THREE.OctahedronGeometry(.26),ruby,1.08*x,.22,1.08*z);
+ }
+ if(cape){
+  const cloth=new THREE.MeshStandardMaterial({color:fake?0x422180:0xbd1530,side:THREE.DoubleSide,roughness:.8});
+  const panel=add(new THREE.CylinderGeometry(2.05,3.15,6.8,16,1,true,Math.PI*.66,Math.PI*.68),cloth,0,-4.85,-.38);
+  panel.rotation.x=.13;
+  add(new THREE.CylinderGeometry(3.08,3.15,.29,16,1,true,Math.PI*.66,Math.PI*.68),gold,0,-8.1,-.81).rotation.x=.13;
+  for(const z of [-3.45,1.55]){
+   add(new THREE.OctahedronGeometry(1.02),gold,0,-4,z).scale.set(.83,1.44,.4);
+   add(new THREE.OctahedronGeometry(.62),ruby,0,-4,z+Math.sign(z)*.26).scale.set(.8,1.5,.5);
+  }
+ }
+}
+function coronation(){regalia(D.body,10);}
+function royalWheels(g){
+ const chassis=new THREE.Group();g.add(chassis);
+ const tire=new THREE.MeshStandardMaterial({color:0x242334}),rim=new THREE.MeshStandardMaterial({color:0xd89b39,metalness:.46});
+ for(const side of [-1,1])for(const z of [-14,0,14]){
+  const w=new THREE.Group();chassis.add(w);w.position.set(side*7.8,.15,z);
+  for(const [r,d,m] of [[3.65,3,tire],[2.85,3.16,rim],[2.3,3.3,tire],[.85,3.6,rim]]){
+   const disc=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,16),m);disc.rotation.z=Math.PI/2;w.add(disc);
+  }
+  for(let i=0;i<4;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(3.42,.32,5.1),rim);bar.rotation.x=i*Math.PI/4;w.add(bar);}
+ }
+ return chassis;
+}
+function restoreCrown(){
+ const a=throne.form;if(!a)return;
+ a.d.inner.visible=true;a.d.g.remove(a.castle);a.d.mouth.position.copy(a.mouth);throne.form=null;
+}
+function becomeFort(){
+ const castle=makeProxy(30,30,30,0xb69665,false);attachModel(castle,'walker');regalia(castle,30,false,false);
+ D.g.add(castle);castle.position.y=-C.gOff;castle.scale.setScalar(.01);
+ throne.form={d:D,castle,age:0,cd:.7,mouth:D.mouth.position.clone()};
+ D.mouth.position.set(0,12,12);
+ magicCircle(gpos(P.pos),0xffcc47,27,1.3);banner('王城変身！　12秒間 全周砲撃',1.6);sfx('charge',P.pos);
+}
+function royalMotion(dt){
+ const a=throne.form;if(!a)return;
+ if(a.d!==D||(a.age+=dt)>=12){restoreCrown();return;}
+ const k=rigSm(a.age/.76)*rigSm((12-a.age)/.58);
+ a.castle.scale.setScalar(Math.max(.001,k));D.inner.visible=k<.43;
+ a.castle.position.y=-C.gOff+Math.min(1,P.vel.length()/8)*Math.abs(Math.sin(a.age*4));
+ a.castle.rotation.z=.026*Math.sin(a.age*4);
+ if((a.cd-=dt)>0||k<.9)return;
+ a.cd=2.3;
+ const base=gpos(P.pos);crownImpact(base,29,95*POW(),0xffc14f,11);
+ for(let i=0;i<12;i++){
+  const ang=i*Math.PI/6+P.yaw,v=new V3(Math.sin(ang),0,Math.cos(ang));
+  const m=base.clone().addScaledVector(v,11);m.y+=9;
+  v.multiplyScalar(87);v.y=6;
+  shoot(m,v,{from:'p',geo:'fire',mat:MAT.ball,size:1.6,r:2.4,splash:12,dmg:71*POW(),grav:17,life:2,ball:true,col:[0xff9831,0xffefa8]});
+  glowFlash(m,0xffcf75,6,.17);
+ }
+}
+function royalBossTick(dt){
+ if(!kingdomChapter())return;
+ for(const e of EN){
+  if(e.dead||!e.royal)continue;
+  if(e.morph){
+   const m=e.morph,k=rigSm((m.t+=dt)/1.6);
+   m.king.position.copy(e.mesh.position);m.king.rotation.y=e.mesh.rotation.y;
+   m.king.scale.setScalar(3*(1-k)+.001);
+   e.mesh.scale.setScalar(Math.max(.001,k*1.48));
+   if(k>=1){scene.remove(m.king);e.morph=null;e.inv=false;shock(e.mesh.position,0xffcb59,65);shake(.7);}
+  }
+  if(stage===3&&e.type==='walker')e.mesh.position.y=Math.max(WATER-1,e.mesh.position.y);
+ }
+}
+
+function sovereignTick(dt){
+ if(charKey!=='king'){if(throne.owner)throneClear();return;}
+ if(throne.owner!==D.g){
+  throneClear();throne.owner=D.g;
+  for(const side of [-1,1]){
+   const g=makeProxy(2.7,4,2.7,0x7799aa,false);attachModel(g,'soldier',0,true);scene.add(g);
+   throne.guard.push({side,g,cd:.28+(side+1)*.22});
+  }
+ }
+ throne.cd=Math.max(0,throne.cd-dt);royalMotion(dt);
+ const f=POWER_FWD(),side=new V3(f.z,0,-f.x),targets=powerEnemies(P.pos,222);
+ for(const u of throne.guard){
+  const p=P.pos.clone().addScaledVector(side,u.side*4.2).addScaledVector(f,2.6);
+  p.y=powerGround(p.x,p.z);u.g.position.copy(p);u.g.rotation.y=P.yaw;
+  if((u.cd-=dt)<=0&&targets.length){
+   const to=cpos(targets[0]).clone(),from=p.clone().add(new V3(0,2.6,0));
+   shoot(from,to.sub(from).normalize().multiplyScalar(119),{from:'p',geo:'arrow',mat:MAT.arrow,size:.88,r:1.6,dmg:27*POW(),life:2,col:[0xffdf7f]});u.cd=1.21;
+  }
+ }
+ for(const u of [...throne.units]){
+  u.age+=dt;
+  if(u.age>=u.life){dismissRoyal(u);throne.units.splice(throne.units.indexOf(u),1);continue;}
+  const {g,kind}=u,p=g.position,air=kind==='bigairship',fort=kind==='walker';
+  const k=rigSm(u.age/.64)*rigSm((u.life-u.age)/.6);
+  g.scale.setScalar(Math.max(.001,k));
+  const enemy=targets[0],at=enemy?cpos(enemy).clone():P.pos.clone().addScaledVector(f,60);
+  {
+   const home=P.pos.clone().addScaledVector(side,air?37:-40).addScaledVector(f,45);
+   p.lerp(home,1-Math.exp(-dt*1.35));
+   p.y=powerGround(p.x,p.z)+(air?37:1.8)+Math.sin(1.7*u.age)*.72;
+   g.rotation.y=Math.atan2(at.x-p.x,at.z-p.z)+(air?0:Math.PI/2);
+   if(u.pool){
+    const land=H(p.x,p.z)>WATER+.1;
+    u.wheels.visible=land;u.pool.visible=!land;
+    p.y=land?floorAt(p.x,p.z)+3.4:WATER+.8;
+    u.pool.position.copy(p);u.pool.position.y-=.68;u.pool.scale.set(k*28,k*28,1);
+    for(const w of u.wheels.children)w.rotation.x-=dt*4;
+   }
+  }
+  if((u.cd-=dt)>0||!enemy||k<.98)continue;
+  {
+   u.cd=air?2.2:2.65;
+   for(let i=0;i<(air?5:3);i++){
+    const dest=cpos(targets[i%targets.length]).clone();
+    crownLater(i*.14,()=>{
+     if(!throne.units.includes(u))return;
+     const m=p.clone().addScaledVector(f,(i-1)*4);m.y+=air?3:10;
+     const t=Math.max(.72,m.distanceTo(dest)/110),v=dest.sub(m).divideScalar(t);v.y+=t*19;
+     shoot(m,v,{from:'p',geo:'fire',mat:MAT.ball,size:air?1.42:2.1,r:2.6,splash:air?11:16,dmg:(air?49:85)*u.K,grav:38,life:t+1,ball:true,col:[0xf58b22,0xffef92]});
+     glowFlash(m,0xffc964,9,.15);sfx(air?'whoosh':'boom',m,.42);
+    });
+   }
+  }
+ }
+}
+function callRoyal(kind,K){
+ const fort=kind==='walker',air=kind==='bigairship';
+ if(fort){
+  if(state!=='play'||PAUSED||LVUP||presentationHold()||throne.cd>0||P.en<20||ultT>0)return;
+  P.en-=20;throne.cd=20;P.inv=Math.max(P.inv,.9);return becomeFort();
+ }
+ const old=throne.units.find(u=>u.kind===kind);
+ if(old){dismissRoyal(old);throne.units.splice(throne.units.indexOf(old),1);}
+ const f=POWER_FWD(),side=new V3(f.z,0,-f.x),at=P.pos.clone().addScaledVector(f,45).addScaledVector(side,air?37:-40);
+ at.y=powerGround(at.x,at.z);
+ const g=fort?makeProxy(32,32,32,0x996038,false):makeProxy(52,air?28:23,52,0xc39444,false);
+ attachModel(g,kind);scene.add(g);
+ magicCircle(at.clone(),air?0xffdf78:fort?0xff8423:0x60cfff,26,1.6);
+ g.position.copy(at);if(air)g.position.y+=37;g.scale.setScalar(.001);
+ const u={g,kind,age:0,life:fort?12:20,K,cd:.92};
+ if(!air&&!fort){
+  u.wheels=royalWheels(g);const pool=u.pool=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0x238fee,transparent:true,opacity:.69,side:THREE.DoubleSide,depthWrite:false}));
+  pool.rotation.x=-Math.PI/2;pool.position.copy(at);pool.scale.setScalar(.001);scene.add(pool);
+ }
+ throne.units.push(u);sfx('charge',at,.86);if(fort)banner('王城、進軍せよ！',1.5);
+}
+const royalLines=[
+ [['王国の隊長','王命だ。偽者を谷で止めろ！','余が偽者なら、その肩の傷をなぜ知っておる？','……陛下なのですか？'],['王国の隊長','では、城にいる方は？','鏡から出た余の影じゃ。','その拳で証をお見せください！']],
+
+ [
+ ['王国の隊長','止まれ！　国王陛下はすでに城におられる！','では、あの偽物は橋の下で釣りをしたことがあるか？','……その話を知っているのは、私と陛下だけだ。'],
+ ['王国の技師','王印のある命令書です。橋を落とせ、と。','余の印なら右の角が欠けておる。落としてな。','角が……丸い。砲兵！　誰がこれを持ってきた！'],
+ ['王国の隊長','竜騎士には声が届きません！','旗を逆さに掲げよ。昔の救難信号じゃ。','覚えております。あの川で、陛下が溺れた日の。'],
+ ['王国の技師','竜ごろしが暴走しています！','車輪だけを狙え。あれも民の税で買ったんじゃ。','修理代は陛下のお小遣いから引きますよ！']
+ ],[
+ ['王国の技師','王冠が二つ……どちらを信じれば？','砲台の下にへそくりがある。掘ってみよ。','……王妃様に報告します。'],
+ ['王国の隊長','偽王が兵の家族を人質に取りました。','裏門を開けておいた。皆もう橋の向こうじゃ。','ならば、ここは私にお任せを！'],
+ ['魔術師','陛下が二人。鏡の魔術ですな。','ならば鏡を割ればよいか？','それが……鏡は城の動力炉の中です。'],
+ ['勇者','王が二人なら、どうやって本物を選ぶ？','どちらが最後まで民と残るか、見ておれ。','その言葉、忘れるなよ！'],
+ ['王国の技師','城が港へ逃げていく！','歩く城を造れとは言ったが、逃げろとは言っとらん！','左足の歯車です！　あそこを止めて！']
+ ],[
+ ['艦長','偽王は金の帆の船です！','余の船はどれじゃ？','先月、橋の修繕費にとお売りになりました。'],
+ ['王国の隊長','陛下、あの影を！　空にも敵が！','ならば、こちらも空に船を出そう。','……あの予算、通ったんですか？'],
+ ['艦長','敵艦が港に砲を向けています！','間に入れ。余の船を盾にせよ！','全艦、陛下に続け！'],
+ ['空中戦艦の将軍','鏡を割れば、もう一人のあなたは消えますぞ！','王は一人でも多いくらいじゃ。','ならば最後の勝負、空で決めましょう！']
+ ]];
+
+{
+ const [v,t,c,s]=['valley','town','castle','sea'].map(key=>ALLST.find(q=>q.key===key));
+ Object.assign(v,{title:'王国の逆襲',place:'国境の谷',simg:['valley_1','valley_2','town_1'],storyN:null,story:['山道を埋める銀の盾。谷の出口に王国の旗が立った。','町から最後の一人が逃げるまで、隊長はここを動かない。','剣が金色に光ったら、横へ！'],waves:[
+ {name:'谷の守備隊',msg:'王国軍、展開！',mood:1,go(){s2Sol(0,2,2,7);s2A('archer',6,0,-18,24,8);s2A('cannon',2,0,-30,28,4);}},
+ {name:'王国の隊長',msg:'隊長の斬撃をかわせ！',mood:2,go(){const b=s2Knight(0,-12,13);b.boss='⚔ 王国の隊長';b.hp=b.maxHp=EASY?480:940;s2Sol(0,0,2,5);s2R('dknight',3,85,115,24,32);}}]});
+ t.title='国王出陣';c.title='動き出す王都';s.title='陸海空の総力戦';
+ t.story=['町の門が開く。兵士たちが道をあけた。','王冠をかぶった岩の巨人が、一歩ごとに石畳を割って進む。','三百年この国を守るゴーレム。その身こそが国王だ。'];
+ c.story=['王都の鐘が三度鳴る。','王の胸の紋章に応え、城壁が一枚ずつ浮き上がった。','王は城を鎧に変える。足元の光に気をつけろ。'];
+ s.story=['壊れたはずの王城が、港の向こうで立ち上がる。','海には巨大戦艦。雲を割って巨大飛空艇が降りてくる。','城ロボと二隻の旗艦。三つの脅威をすべて退けろ。'];
+ const fake=()=>charKey==='king',title=()=>fake()?'偽王':'国王';
+ t.waves[3]={name:'王冠の巨人',msg:'国王出陣！',mood:5,go(){
+  const [x,z]=gmOut(0,-99,14),e=s2a('golem',x,z);
+  e.royal=true;e.boss='👑 '+title()+'グランゴーレム';e.sc=3;e.r=11;e.hc=11;e.hp=e.maxHp=EASY?1160:2380;e.val=1900;
+  e.mesh.scale.setScalar(3);regalia(e.mesh,7.2,fake());shock(e.mesh.position,0xffd369,45);shake(.8);sfx('roar',e.mesh.position);
+ }};
+ function fort(e,transform){
+  e.royal=true;e.boss='🏰 '+title()+'・城ロボ';e.intro=0;
+  regalia(e.mesh,40,fake(),false);
+  if(transform){
+   const king=makeProxy(5,7.2,4,0x80634a,false);attachModel(king,'golem');regalia(king,7.2,fake());
+   e.mesh.scale.setScalar(.001);king.position.copy(e.mesh.position);king.scale.setScalar(3);scene.add(king);e.morph={king,t:0};e.inv=true;
+   magicCircle(e.mesh.position.clone(),0xffba35,52,2);
+  }
+ }
+ const last=c.waves.at(-1),old=last.go;
+ last.name='王城変身';last.go=function(){old.call(this);fort(EN.find(e=>!e.dead&&e.type==='walker'),true);};
+ s.waves[2]={name:'港の防衛線',msg:'港を突破せよ',mood:3,go(){s2R('ship',5,80,145);s2R('airship',3,95,140,36);s2R('dknight',3,95,140,25,35);}};
+ s.waves[3]={name:'城ロボと二隻の旗艦',msg:'陸海空、総攻撃！',mood:5,go(){
+  const f=POWER_FWD();
+  if(P.pos.clone().addScaledVector(f,125).length()>285){f.set(-P.pos.x,0,-P.pos.z).normalize();P.yaw=Math.atan2(f.x,f.z);}
+  const r=new V3(f.z,0,-f.x),p=P.pos.clone().addScaledVector(f,120);
+  const wk=s2a('walker',p.x,p.z,WATER);wk.mesh.position.copy(gpos(p));fort(wk,false);
+  const [x,z]=kingdomDeepWater(P.yaw-.77,[110,130,150,180,210,240]),ship=s2a('battleship',x,z);
+  const b=p.clone().addScaledVector(r,82),air=s2a('bigairship',b.x,b.z,Math.max(WATER,P.pos.y)+45);
+  for(const e of [wk,ship,air]){e.hp=e.maxHp=Math.round(e.maxHp*(EASY?.68:.81));e.cd+=e===wk?0:e===ship?1:2;}
+ }};
+ reignScript.town[3]=['王','下がれ、隊長。余の国は余が守る。','その岩の中に王がいるのか？','岩も拳も、この王冠の下は全部、余じゃ！','golem'];
+ reignScript.castle[4]=['王','城壁よ、余の鎧となれ！','王が……城そのものに変わった！','さあ、王都の重みを受けてみよ！','walker'];
+ reignScript.sea[0]=['艦長','陛下の脚を直すまで港を守れ！','城の修理を造船所で？','水陸両用に改造中だ！','ship'];
+ reignScript.sea[3]=['王','戦艦、左へ！　飛空艇は雲を抜けよ！','城まで海を渡ってきたか。','余が先頭じゃ。全軍、続け！','walker'];
+ royalLines[1][3]=['王','その王冠ごと砕いてやろう。','鏡の中の余よ。拳の傷まで同じか？','試してみるがよい！'];
+ royalLines[3][0]=['艦長','偽王の城が港で修理中です！','あの足跡なら迷わずに済むな。','海の中まで続いています！'];
+ royalLines[3][3]=['王','この城も艦隊も、今は余のものだ！','鏡に映らぬものもある。民の心じゃ。','ならば、力で決めようぞ！'];
+ crownPlan.town[4]='王の震脚をかわせ';crownPlan.sea[3]='港の守備隊を崩せ';crownPlan.sea[4]='城ロボ・巨大戦艦・飛空艇を倒せ';
+ for(const [key,ids] of Object.entries({valley:['archer','soldier','captain','cannon','dknight'],town:['golem'],castle:['golem','walker'],sea:['walker','battleship','bigairship']}))MOBILE_DEPS.stages[key]=[...new Set([...(MOBILE_DEPS.stages[key]||[]),...ids])];
+}
+
+const mirrorPlot=[
+ ['王座の鏡から、もう一人の王が現れた。','本物の王を追えと、偽王が軍に命じた。','谷を守る隊長に、あの日の約束を思い出させよう。'],
+ ['町には王冠をかぶった巨人が二人。','橋の向こうで、偽王が拳を振り上げる。','民を逃がし、偽王を王都へ追いつめろ。'],
+ ['偽王が城壁を吸い上げ、城ロボに変身した。','胸の動力炉には王座の鏡がある。','城が港に着く前に、鏡を砕け。'],
+ ['鏡の最後の破片が海で光った。','偽王の城ロボが二隻の旗艦を従えて立ち上がる。','味方を呼び、港を取り戻せ。']
+];
 
 </script>
 <script>/* MUSOU_ENTRY_1118 */
