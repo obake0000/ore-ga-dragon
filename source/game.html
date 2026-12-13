@@ -1493,7 +1493,7 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13sq'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
 function maouTest1213(){return new URLSearchParams(location.search).get('debug')==='maou';}
 function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent=maouTest1213()?'タップで魔王戦へ　｜　デバッグプレイ':'クリック／タップではじめる';}
@@ -7180,6 +7180,7 @@ function updEnemies(dt){if(EASY&&storyDragon()&&dt>0&&!BTK.on)for(const e of EN)
       if(e.type==='imp'&&e.cd<=0&&hd<90){e.cd=rnd(3,5);shootAtP(p.clone(),70,{mat:MAT.dfire,size:0.8,r:1.2,dmg:6,life:3,trail:PURP,col:PURP});}
       if(d3<e.r+4)hurt(e.dmg*dt,true);break;}
     case 'drak':case 'ogre':case 'gdrake':{if(e.king||e.gen){orcBossAI(e,dt,dx,dz,hd,d3);break;}if(storyDragon()&&DUN.on&&e.type==='drak'&&drakStrike1120(e,dt,hd,d3))break;grav(e,dt);walk(e,P.pos.x,P.pos.z,hd>(e.type==='drak'&&sc1EasyDrak1120()?15:22)?(e.type==='gdrake'?17:e.type==='drak'&&sc1EasyDrak1120()?11:6.5):0,dt);animWalk(e,4);
+      if(e.type==='drak'&&storyDragon()&&DUN.on)break;
       if(e.cd<=0&&hd<150){e.cd=rnd(3.5,5);const f=cpos(e).clone();f.y+=7*(e.type==='drak'?1.3:1);shoot(f,lob(f,tmp2.copy(P.pos).addScaledVector(P.vel,0.8),55,30),{geo:'rock',mat:MAT.rock,size:1.8*(e.type==='drak'?1.3:1),r:2.2,splash:6,dmg:16,grav:30,life:6,col:[0x999080,0xbbaa90]});if(e.mesh.userData.armR)e.mesh.userData.armR.rotation.x=-2.5;else bubble(e,e.type==='gdrake'?'ガオーッ！':'ウガー！','shout',1);}
       if(e.mesh.userData.armR)e.mesh.userData.armR.rotation.x*=Math.max(0,1-dt*3);
       if(d3<e.r+5*(e.type==='drak'?1.3:1))hurt(e.dmg*dt,true);break;}
@@ -10722,9 +10723,9 @@ function frame(now){
     if(TER.lava&&!seaFieldAt(P.pos.x,P.pos.z)&&(P.onGround||P.pos.y<=floorAt(P.pos.x,P.pos.z)+C.gOff+0.5)&&H(P.pos.x,P.pos.z)<WATER){hurt(30*dt,true);if(Math.random()<0.3)burst(P.pos,2,FIRE,3,8,0.4);}
     P.melCd-=dt;if(P.melT>0)P.melT-=dt;playerAttackAdvance(dt);
     if(charKey==='orctank')orcAttackTick(dt);
-    const arcMode=storyDragon()?arcAttack(dt):null;if(arcMode!=='stream'&&charKey!=='bomber'&&charKey!=='airship'&&charKey!=='cube'&&P.melCd<=0&&!playerAttackBlocked('melee')&&!(CINE.k===4&&cvOn())&&(maouGiant()||charKey==='slime'||gimmickMeleeTarget()||treeMeleeTarget(P.pos,aimDir(),C.mel.r)||(charKey==='orctank'?(!orcTank()&&!ORCATT.queue.length&&EN.some(e=>orcInReach(e,P.pos,orcDir(),8,0.10,5))):ufoMech()?EN.some(ufoBladeNear):EN.some(e=>{if(e.dead)return false;const c=cpos(e);return Math.hypot(c.x-P.pos.x,c.z-P.pos.z)<C.mel.r+e.r&&Math.abs(c.y-P.pos.y)<12+e.r;}))))melee();
-    let tg=arcMode?null:autoTarget();if(tg&&CINE.k===4&&cvOn())tg=null;if(tg&&refHallQuiet())tg=null;P.tgt=tg?tg.clone():null;P.firing=!!tg&&!wormArenaBuried1120()&&!playerAttackBlocked('auto');
-    if(arcMode){P.firing=arcMode==='stream';P.fireCd=Math.max(P.fireCd,0);}else if(P.firing){let k=0;while(P.fireCd<=0&&k<4){P.fireCd+=C.br.cd/RATE();breathe(tg.clone());k++;}}else P.fireCd=Math.max(P.fireCd,0);P.fireCd=Math.max(P.fireCd,charKey==='golem'?0:-C.br.cd);
+    if(charKey!=='bomber'&&charKey!=='airship'&&charKey!=='cube'&&P.melCd<=0&&!playerAttackBlocked('melee')&&!(CINE.k===4&&cvOn())&&(maouGiant()||charKey==='slime'||gimmickMeleeTarget()||treeMeleeTarget(P.pos,aimDir(),C.mel.r)||(charKey==='orctank'?(!orcTank()&&!ORCATT.queue.length&&EN.some(e=>orcInReach(e,P.pos,orcDir(),8,0.10,5))):ufoMech()?EN.some(ufoBladeNear):EN.some(e=>{if(e.dead)return false;const c=cpos(e);return Math.hypot(c.x-P.pos.x,c.z-P.pos.z)<C.mel.r+e.r&&Math.abs(c.y-P.pos.y)<12+e.r;}))))melee();
+    let tg=autoTarget();if(tg&&CINE.k===4&&cvOn())tg=null;if(tg&&refHallQuiet())tg=null;P.tgt=tg?tg.clone():null;P.firing=!!tg&&!wormArenaBuried1120()&&!playerAttackBlocked('auto');
+    if(P.firing){let k=0;while(P.fireCd<=0&&k<4){P.fireCd+=C.br.cd/RATE();breathe(tg.clone());k++;}}else P.fireCd=Math.max(P.fireCd,0);P.fireCd=Math.max(P.fireCd,charKey==='golem'?0:-C.br.cd);
     P.en=Math.min(100,P.en+(EASY?17:6.5)*dt);easyRecover(dt);
     if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;$('combo').style.opacity=0;}}
     updEnemies(dt);updProj(dt);treeTick(dt);updPill(dt);updPets(dt,t);
@@ -10791,7 +10792,7 @@ function frame(now){
   if(speechT>0){speechT-=rdt;if(speechT<=0)$('speech').style.opacity=0;}upd2d(rdt);
   firstplayUpdate(rdt);if(hud){drawMap();drawInd();}
   drawSpeed(rdt,vv);
-  if(window.CAMOV){cam.position.copy(CAMOV.p);if(DUN.castle&&CAMOV.msf)castleCameraFit(cam.position,false);cam.lookAt(CAMOV.t);}fadeClouds();colSightUpdate(rdt);colGuideUpdate();treeFade();ufoBarrierArtTick(rdt);gwizardFeetPlace();arcFrame();R.render(scene,cam);bomberBombCameraAfterRender(bombView);
+  if(window.CAMOV){cam.position.copy(CAMOV.p);if(DUN.castle&&CAMOV.msf)castleCameraFit(cam.position,false);cam.lookAt(CAMOV.t);}fadeClouds();colSightUpdate(rdt);colGuideUpdate();treeFade();ufoBarrierArtTick(rdt);gwizardFeetPlace();squadFloor();arcFrame();R.render(scene,cam);bomberBombCameraAfterRender(bombView);
 }
 TER=Object.assign(TER,STAGES[0].ter);setChar('dragon');setupStage(0);{const sc=maouTest1213()?null:loadGame();if(reached)setupStage(reached);if(sc||reached)setChar(sc||'dragon');}sizeAll();updMood(0,true);loadModels();
 requestAnimationFrame(frame);
@@ -12383,7 +12384,7 @@ function msfUltTick(S,dt){const U=S.ult,e=S.e;if(dt<=0)return;U.t+=dt;if(U.lift)
   if(U.t>=U.cast+(U.staged?(U.second?2.86:3.48):1.8)){S.ult=null;e.pose=2;if(U.second&&storyDragon()&&!U.storyReply1212){U.storyReply1212=true;S.blinkPending1213=true;talk([['魔王','今度こそ、跡形も……なぜ立っておる!?'],['ME','見えた。両手で魔力を練って、前へ押し出す。……いい術だ'],['魔王','くっ、ならば次は、見切れぬ速さで仕留める！']]);}}}
 // 炎と魔法のぶつかり合い（竜・ワイバーン・地の竜で、魔王へ火をはいている間）
 function msfClash(S,dt){const e=S.e;let on=false,X=MSV.c;
-  if(dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
+  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
     if(d<70&&d>14&&v.angleTo(aimDir())<0.9){on=true;X.copy(m).addScaledVector(v,clamp(1-(e.r+12)/d,0.4,0.62));
       const h=msfHand(S),hv=MSV.a.subVectors(X,h);if(Math.random()<0.5){MSV.b.copy(h).addScaledVector(hv,Math.random());burst(MSV.b,1,PURP,2.5,7,0.3);}
       S.ks-=dt;if(S.ks<=0){S.ks=0.09;burst(X,2,[0xff8a30,0xe050ff,0xffb060],2.0,26,0.35);}
@@ -12729,7 +12730,7 @@ msfShatter=function(S){const c=new V3(S.cx,S.ay+1,S.az);flashV=0.25;shake(1.0);s
   S.shd2={im:im2,t:0,L:[]};for(let i=0;i<12;i++){const a=i/12*6.283+rnd(-0.3,0.3),r=rnd(4,12);S.shd2.L.push({p:new V3(S.cx+Math.sin(a)*r,S.ay+1.2,S.az+Math.cos(a)*r),v:new V3(Math.sin(a)*rnd(8,20),rnd(12,28),Math.cos(a)*rnd(8,20)+4),e:new THREE.Euler(rnd(0,6),rnd(0,6),rnd(0,6)),w:rnd(2,6),z:rnd(0.9,1.7)});}};
 // 炎と魔法のぶつかり合い：魔王の手から紫の光の帯・小さないなずま・火花・床の岩のかけら（白くとばさない）
 msfClash=function(S,dt){const e=S.e;let on=false,X=MSV.c;
-  if(dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
+  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
     if(d<70&&d>14&&v.angleTo(aimDir())<0.9){on=true;X.copy(m).addScaledVector(v,clamp(1-(e.r+12)/d,0.4,0.62));
       const h=msfHand(S),hv=MSV.a.subVectors(X,h),L=hv.length()||1;if(Math.random()<0.5){MSV.b.copy(h).addScaledVector(hv,Math.random());burst(MSV.b,1,PURP,2.5,7,0.3);}
       S.ks-=dt;if(S.ks<=0){S.ks=0.08;burst(X,3,[0xff8a30,0xe050ff,0xffb060],2.0,28,0.35);}
@@ -27342,7 +27343,7 @@ function solCutDamage(n){
  const flash=$('dmg');flash.style.opacity=Math.min(.24,Number(flash.style.opacity)||0);
 }
 function solBreath(q,target,rdt){
- if(storyDragon())return duelFlame(q,target,rdt);
+ if(storyDragon())return squadOrb(q,target);
  const origin=mouthPos(),delta=target.clone().sub(origin),length=delta.length();
  if(length<.8)return;
  const f=delta.multiplyScalar(1/length),guarded=q.kind==='cave',width=guarded?.49:.72;
@@ -28470,7 +28471,7 @@ function presentationFrame(rdt){
   }
  }
  if(window.CAMOV){cam.position.copy(CAMOV.p);cam.lookAt(CAMOV.t);}
- rdStageCamera(rdt);duelLens();arcCamera(rdt);
+ squadFloor();rdStageCamera(rdt);duelLens();arcCamera(rdt);
  if(PRESENTATION.owner?.id==='frost-arrival')guardReveal(PRESENTATION.owner.elapsed,cam.aspect>.86,(target,eye)=>{
   cam.position.copy(eye);cam.lookAt(target);cam.updateMatrixWorld(true);
  });scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);presentationUI(rdt);presentationLetterbox();R.render(scene,cam);
@@ -29061,16 +29062,90 @@ function party1120Fit(e){
   hips:[bones.LeftUpLeg?.rotation.x||0,bones.RightUpLeg?.rotation.x||0],samples:dinoFootSamples(model)};
  return e.party1120;
 }
-function party1120Ground(e){
- const art=party1120Fit(e);
- if(!art)return;
- art.model.position.y=art.y;
- if(!art.samples.length){art.model.position.y+=.36;return;}
- const root=e.mesh,base=Math.max(CAVE.y,floorAt(root.position.x,root.position.z));
- if(root.position.y>base+.8)return;
- const need=dinoFootMin(root,art.samples),up=root.matrixWorld.elements[5];
- if(up>.15)art.model.position.y+=Math.min(2,need/up)+.34/up;
+// Align posed vertices after animation and staging have both run.
+function squadSole(e){
+ const art=e.party1120,root=e.mesh;
+ if(!art?.samples.length)return sc1GoblinFeet(e);
+ root.updateWorldMatrix(true,true);root.updateMatrixWorld(true);
+ let low=Infinity;
+ const v=new V3();
+ for(const {o,ids} of art.samples){
+  const p=o.geometry.attributes.position;o.skeleton.update();
+  for(const i of ids){
+   v.fromBufferAttribute(p,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);
+   low=Math.min(low,v.y);
+  }
+ }
+ return low;
 }
+function squadFloor(){
+ if(!CAVE.on||!storyDragon()||state!=='play')return;
+ for(const sh of CAVE.g.userData.partyShadows||[])sh.visible=false;
+ for(const e of EN){
+  if(!e.cave||e.dead||!PARTY1120_HEIGHT[e.type]||!e.mesh.visible)continue;
+  const art=party1120Fit(e);if(!art)continue;
+  const p=e.mesh.position,base=Math.max(floorAt(p.x,p.z),CAVE.y-4)+.32;
+  art.model.position.y=art.y;
+  const gap=squadSole(e)-base,up=e.mesh.matrixWorld.elements[5];
+  if(!Number.isFinite(gap)||up<.1)continue;
+  if(p.y<base+.62){
+   art.model.position.y-=(gap+.012)/up;
+   art.model.updateWorldMatrix(true,true);
+  }
+  if(!art.contact){
+   const shadow=art.contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:GT,color:0x150c09,transparent:true,opacity:.89,depthWrite:false}));
+   shadow.rotation.x=-Math.PI/2;CAVE.g.add(shadow);(CAVE.g.userData.partyShadows??=[]).push(shadow);
+  }
+  const sh=art.contact;
+  sh.position.set(p.x,base+.029,p.z);sh.scale.set(3.25,2.18,1);
+  sh.visible=p.y<base+.62;sh.material.opacity=.88;
+ }
+}
+function squadOrb(q,end){
+ const u=q.progress,shield=q.kind==='cave',t=clamp((u-(shield?.19:.13))/(shield?.22:.54),0,1);
+ if(!q.emberBall){
+  const g=q.emberBall=solProp(q,scene,new THREE.Group());
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:0xfff4a5}));
+  g.add(core);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xff6006,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+  halo.scale.setScalar(5);g.add(halo);
+  for(let i=0;i<3;i++){const band=new THREE.Mesh(new THREE.TorusGeometry(1.1,.115,6,24),addMat(0xff8122));band.rotation.set(i*1.1,i*.8,0);g.add(band);}
+  q.fireStart=mouthPos().clone();q.fireEnd=end.clone();
+ }
+ const g=q.emberBall;g.visible=t<1;
+ g.position.lerpVectors(q.fireStart,q.fireEnd,t);g.position.y+=Math.sin(t*Math.PI)*(shield?.85:2.2);
+ g.rotation.set(t*5,t*7,t*4);g.scale.setScalar((shield?.77:1.45)*(.45+.55*rigSm(t*4)));
+ if(t>=1&&!q.orbBurst){q.orbBurst=true;burst(g.position,16,FIRE,2,18,.34);sfx('boom',g.position,.48);}
+}
+function squadStandard(e,index,axis){
+ const group=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.065,.09,6.2,7),new THREE.MeshLambertMaterial({color:0x875020}));
+ pole.position.y=3.1;group.add(pole);
+ const tip=new THREE.Mesh(new THREE.OctahedronGeometry(.24),new THREE.MeshBasicMaterial({color:0xffce49}));tip.scale.y=1.85;tip.position.y=6.37;group.add(tip);
+ const c=document.createElement('canvas');c.width=256;c.height=192;
+ const x=c.getContext('2d');
+ x.fillStyle=['#1b4a99','#8b1535','#1b4a99'][index];x.fillRect(0,0,256,192);
+ x.strokeStyle='#ffc55a';x.lineWidth=8;x.strokeRect(5,5,246,182);
+ x.fillStyle='#ffe18a';x.beginPath();
+ for(const [a,b] of [[67,68],[99,93],[128,42],[157,93],[189,68],[174,130],[82,130]])x.lineTo(a,b);
+ x.fill();x.fillRect(82,137,92,8);
+ const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;
+ const flag=new THREE.Mesh(new THREE.PlaneGeometry(3.1,2.25,12,2),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+ const sign=index===0?-1:1;
+ flag.position.set(sign*1.55,4.94,0);group.add(flag);group.rotation.y=Math.atan2(axis.x,axis.z);
+ scene.add(group);
+ const pos=flag.geometry.attributes.position;
+ return {tick(t){
+  group.position.copy(e.mesh.position);group.position.x+=axis.z*sign*.67;group.position.z-=axis.x*sign*.67;
+  for(let i=0;i<pos.count;i++){
+   const k=pos.getX(i)*sign+1.55;
+   pos.setZ(i,.15*k*Math.sin(k*2.3-9*t)); 
+  }
+  pos.needsUpdate=true;
+ },end(){
+  scene.remove(group);tex.dispose();for(const m of group.children){m.geometry.dispose();m.material.dispose();}
+ }};
+}
+
 {const old=mobileWaveIds;mobileWaveIds=function(i,n){
  const ids=old.apply(this,arguments);
  return storyDragon()&&STAGES[i]?.key==='valley'&&n===0?[...new Set([...ids,'wizard','cave_party_shield_1120'])]:ids;
@@ -29092,7 +29167,7 @@ function party1120Ground(e){
 {const old=updMix;updMix=function(dt){
  const result=old.apply(this,arguments);
  if(CAVE.on&&storyDragon())for(const e of EN)
-  if(e.cave&&!e.dead&&PARTY1120_HEIGHT[e.type]){if(e.type==='soldier')partyWarriorFitLive(e,dt);party1120Ground(e);if(e.type==='soldier')partyWarriorShield(e);}
+  if(e.cave&&!e.dead&&PARTY1120_HEIGHT[e.type]){if(e.type==='soldier')partyWarriorFitLive(e,dt);if(e.type==='soldier')partyWarriorShield(e);}
  return result;
 };}
 {const old=solShield;solShield=function(q){
@@ -30565,7 +30640,7 @@ function sc1BossPose1120(q,dt){
  root.rotation.copy(p.rotation);
  root.rotation.x+=q.kind==='drak'?.61*f:q.kind==='golem'?.36*f:-.40*recoil+.25*f;
  root.rotation.z+=(q.kind==='demon'?.58:.24)*f;
- if(q.kind==='demon'&&e===MSF.e)sc1MaouFinishingFire(p.fire||(p.fire={e,t:0}));
+ if(q.kind==='demon'&&e===MSF.e&&!p.finalSpark){p.finalSpark=true;burst(cpos(e),18,FIRE,4,22,.45);}
  if(p.fire)p.fire.t=p.time;
  const size=Math.max(e.hc*1.85,e.r*1.8,7);
  const dist=size*(cam.aspect<.85?2.25:1.65);
@@ -31836,7 +31911,7 @@ function drakJumpTick1212(e,dt){
 {const before=drakStrike1120;drakStrike1120=function(e,dt,hd,d3){
  if(!storyDragon()||!DUN.on||e.type!=='drak')return before.apply(this,arguments);
  if(e.jump1212)return drakJumpTick1212(e,dt);
- if(sc1GuardianStory1120()&&e.axeAge==null&&duelCast(e,dt,hd,true))return true;
+ if(sc1GuardianStory1120()&&e.axeAge==null&&(e.duelShot||hd>e.r+63||!e.duelOpened||e.cd>0||e.nextJump1212===false)&&duelCast(e,dt,hd,true))return true;
  if(sc1EasyDrak1120()&&sc1DrakOpen1120(e))return before.apply(this,arguments);
  if(e.axeAge==null&&e.cd<=0&&hd<=e.r+63&&Math.abs(P.pos.y-cpos(e).y)<=e.hc+31&&(e.nextJump1212!==false||hd>e.r+30)){
   if(e.paceWeakUntil1120){e.paceWeakUntil1120=0;glowOff(e);}
@@ -32696,7 +32771,7 @@ function duelCast(e,dt,d,drak){
  if(!e.duelShot){
   const opener=drak&&!e.duelOpened;
   e.duelCd=(e.duelCd??(drak?.14:1.05))-dt;
-  if(e.duelCd>0||d>(drak?170:145)||drak&&d<e.r+(opener?12:24))return false;
+  if(e.duelCd>0||d>(drak?230:145)||drak&&d<e.r+(opener?12:24))return false;
   const aim=P.pos.clone().addScaledVector(P.vel,.12),from=cpos(e).clone();
   from.y+=drak?2:1.4;
   const dir=aim.clone().sub(from).normalize(),col=drak?0x58eaff:0xffb43d;
@@ -32724,7 +32799,7 @@ function duelCast(e,dt,d,drak){
  for(let i=0;i<n;i++){
   const v=s.dir.clone().applyAxisAngle(new V3(0,1,0),(i-(n-1)/2)*.17).multiplyScalar(drak?57:69);
   const start=PROJ.length;
-  shoot(s.from,v,{geo:'fire',mat:duelSun,size:drak?1.85:2,r:drak?2.5:2.9,dmg:drak?(EASY?6:12):(EASY?7:14),life:3.2,col:[s.col,0xffffce],duelBolt:drak?'frost':'sun'});
+  shoot(s.from,v,{geo:'fire',mat:duelSun,size:drak?1.85:2,r:drak?2.5:2.9,dmg:drak?(EASY?6:12):(EASY?7:14),life:drak?4.3:3.2,col:[s.col,0xffffce],duelBolt:drak?'frost':'sun'});
   if(PROJ.length>start){
    const shot=PROJ.at(-1),h=shot.m;
    h.lookAt(s.from.clone().add(v));shot.duelBlade=duelMissile(h,drak);
@@ -33058,15 +33133,17 @@ function signalReserve1213(){
  if(axis.lengthSq()<.2)axis.z=1;axis.normalize();
  const side=new V3(axis.z,0,-axis.x),team=[],oldView=window.CAMOV,wasVisible=D.g.visible;
  const view={p:new V3(),t:new V3()},id='royal-signal-1213';
- const q={letterbox:true,label:'王国の隊長',text:'援軍を呼べ！　第二隊、前へ！',next:false};
+ const q={letterbox:true,label:'王国の隊長',text:'援軍だ！　三個小隊、前へ！',next:false};
  let time=0,arrived=false;
  const at=(lane,depth)=>{
   const p=mark.clone().addScaledVector(axis,-depth).addScaledVector(side,lane);
   p.y=floorAt(p.x,p.z);return p;
  };
  function enter(){
-  for(const wing of [-1,1])for(let i=0;i<3;i++){
-   const bow=i===2,lane=wing*[3.3,6.6,4.9][i],from=at(lane*1.35,18+i*3),to=at(lane,bow?7:1.6);
+  for(const wing of [-1,1,0])for(let i=0;i<8;i++){
+   const bow=wing===0,row=i>>2,col=i%4;
+   const lane=bow?(col-1.5)*3.45:wing*(3.3+col*3.35+row*.65);
+   const from=at(lane*1.5,(bow?42:31)+row*4),to=at(lane,(bow?12:2)+row*4+Math.abs(lane)*.1);
    const e=addEnemy(bow?'archer':'soldier',from.x,from.z,from.y);
    e.royalPatrol=e.valleyPaceRoyal1120=e.reserve1213=true;e.inv=true;e.thrower=false;
    e.mesh.rotation.y=Math.atan2(axis.x,axis.z);e.rdHeight=bow?3.05:3.28;e._sz=1;
@@ -33077,7 +33154,7 @@ function signalReserve1213(){
     const box=posedModelBounds(model),h=(box.max.y-box.min.y)*model.getWorldScale(new V3()).y;
     if(h>.15){model.scale.multiplyScalar(.74*e.rdHeight/h);model.position.y=-box.min.y*model.scale.y;}
    }
-   team.push({e,from,to,delay:i*.09});
+   e.squadIndex=wing+1;team.push({e,from,to,standard:i===(bow?1:3)?squadStandard(e,wing+1,axis):null,delay:Math.abs(wing)*.09+(wing===0?.48:0)+row*.22+col*.045});
   }
   sfx('clang',mark,.75);
  }
@@ -33086,20 +33163,20 @@ function signalReserve1213(){
   if(state!=='play'||leader.dead||!EN.includes(leader)){presentationEnd(id);return;}
   time+=Math.min(.05,dt);
   const k=rigSm((time-.48)/1.24),portrait=cam.aspect<.85;
-  view.p.copy(at((1-k)*3+k*1.5,-(portrait?10+24*k:7.2+10*k)));view.p.y+=2.1+4.5*k;
-  view.t.copy(mark).addScaledVector(axis,-3*k);view.t.y+=2.1-.45*k;
+  view.p.copy(at((1-k)*3+k*1.5,-(portrait?9+43*k:6.2+9*k)));view.p.y+=2.1+(portrait?24:7.8)*k;
+  view.t.copy(mark).addScaledVector(axis,-7*k);view.t.y+=2.1-.45*k;
   if(time>.58&&!team.length)enter();
-  for(const {e,from,to,delay} of team){
-   const p=e.mesh.position,prev=p.clone(),t=rigSm((time-.58-delay)/1.32);
-   p.lerpVectors(from,to,t);p.y=floorAt(p.x,p.z);royalStride1120(e,p.distanceTo(prev),dt,true);
+  for(const {e,from,to,delay,standard} of team){
+   const p=e.mesh.position,prev=p.clone(),t=rigSm((time-.58-delay)/1.85);
+   p.lerpVectors(from,to,t);p.y=floorAt(p.x,p.z);royalStride1120(e,p.distanceTo(prev),dt,true);standard?.tick(time);
   }
-  if(time>1.68&&!arrived){arrived=true;PRESENTATION.owner.text='歩兵は左右へ！　弓隊は後ろから狙え！';sfx('clang',mark,.7);}
-  if(time>=2.82)presentationEnd(id);
+  if(time>2.22&&!arrived){arrived=true;PRESENTATION.owner.text='一、二小隊は左右へ！　三小隊は弓を構えろ！';sfx('clang',mark,.7);}
+  if(time>=4.05)presentationEnd(id);
  };
  q.finish=()=>{
   document.body.classList.remove('signal1213');if(window.CAMOV===view)window.CAMOV=oldView;
   D.g.visible=wasVisible;leader.inv=prior;
-  for(const {e} of team){royalStrideFinish1120(e);e.inv=false;e.cd=1.3;}
+  for(const {e,standard} of team){standard?.end();royalStrideFinish1120(e);e.inv=false;e.cd=1.3;}
  };
  const prior=leader.inv;
  if(!presentationBegin(id,q))return false;
@@ -34109,7 +34186,7 @@ function guardArrival(e){
 }
 
 // Chapter two is now a live exchange on the battlefield. Keep save indices stable.
-let arcExit=null,arcJet=null,arcTick=0;
+let arcExit=null;
 function arcAfterArmy(){
  if(!storyDragon()||STAGES[stage]?.key!=='valley')return false;
  if(arcExit)return true;
@@ -34140,7 +34217,7 @@ function arcAfterArmy(){
  }
  return r;
 };}
-{const before=clearWorld;clearWorld=function(){arcExit=null;arcJet=null;return before.apply(this,arguments);};}
+{const before=clearWorld;clearWorld=function(){arcExit=null;return before.apply(this,arguments);};}
 function arcCamera(dt){
  if(!storyDragon()||state!=='play')return;
  const q=solEncounter,phone=cam.aspect<.85,a=arcExit;
@@ -34185,47 +34262,9 @@ function arcCamera(dt){
  }
 }
 function arcStop(){
- arcJet=null;arcTick=0;
+
  if(BRC.m){BRC.m.visible=false;BRC.k=0;}
  if(MSF.on){sc1MaouClearFire(MSF);for(const o of [MSF.counterFlame,MSF.bm,...(MSF.bl||[])])if(o)o.visible=false;}
-}
-function arcAttack(dt){
- const old=arcJet;arcJet=null;
- if(dt<=0||presentationHold()||playerAttackBlocked('auto')||refHallQuiet()||wormArenaBuried1120()){if(old)arcStop();return null;}
- const aim=autoTarget();
- let target=null,best=Infinity;
- for(const e of EN){
-  if(e.dead||e.inv||e.blinkHidden1213||e.powerHeld)continue;
-  const c=cpos(e),dist=c.distanceTo(P.pos);
-  const dx=c.x-P.pos.x,dz=c.z-P.pos.z,flat=Math.hypot(dx,dz);
-  if(flat<C.mel.r+e.r&&Math.abs(c.y-P.pos.y)<12+e.r&&(flat<3||dx*Math.sin(P.yaw)+dz*Math.cos(P.yaw)>-.2*flat)){if(old)arcStop();return 'claw';}
-  if(!aim||dist>72+e.r)continue;
-  const err=c.distanceToSquared(aim);
-  if(err<best&&err<(e.r+6)**2){target=e;best=err;}
- }
- if(!target||(!old&&P.fireCd>0)){if(old)arcStop();return null;}
- const from=mouthPos().clone(),end=cpos(target).clone(),len=from.distanceTo(end);
- if(len<1){if(old)arcStop();return null;}
- arcHeat=old?Math.min(1,arcHeat+dt*3.5):0;arcJet=target;P.tgt=end;
- if(!old){arcTick=0;sfx('fire',from,.55);}
- breathCone(from,end);
- const size=1.3+len*.065;BRC.m.scale.set(size,len,size);
- arcTick-=dt;
- if(arcTick<=0){
-  arcTick+=.125;
-  const power=C.br.dmg*POW()*RATE()*.125/C.br.cd*(1+.36*(UP.multi||0));
-  const dir=end.clone().sub(from).normalize(),cone=[];
-  for(const other of EN){
-   if(other===target||other.dead||other.inv||other.blinkHidden1213)continue;
-   const rel=cpos(other).clone().sub(from),along=rel.dot(dir);
-   if(along>0&&along<len+7&&rel.addScaledVector(dir,-along).length()<other.r+1+along*.1)cone.push(other);
-  }
-  hitEnemy(target,power*(target.royalPatrol?1.25:1));
-  for(const other of cone)if(!presentationHold()&&!other.dead)hitEnemy(other,power*.75);
-  burst(end,4,FIRE,2.6,14,.26);glowFlash(end,0xff7b18,5,.15);
-  if(target.dead||presentationHold())arcStop();
- }
- return 'stream';
 }
 function arcFeet(){
  if(!sc1GuardianStory1120()||!DUN.on)return;
@@ -34254,20 +34293,20 @@ function arcBlade(h){
 function arcFrame(){
  if(!storyDragon()||state!=='play'||presentationHold()||window.CAMOV)return;
  const e=sc1GuardianStory1120()&&EN.find(x=>!x.dead&&x.jump1212);
- if(!e&&!arcJet)return;
+ if(!e)return;
  const t=e?.jump1212?.t,phone=cam.aspect<.85;
- const k=e?rigSm(t/.45)*(1-rigSm((t-1.13)/.48)):Math.min(1,arcHeat);
+ const k=rigSm(t/.45)*(1-rigSm((t-1.13)/.48));
  const forward=new V3(Math.sin(P.yaw),0,Math.cos(P.yaw)),right=new V3(forward.z,0,-forward.x);
- const at=e?cpos(e).clone():cpos(arcJet).clone();
+ const at=cpos(e).clone();
  if(at.clone().sub(P.pos).dot(forward)<-6)return;
- const look=P.pos.clone().lerp(at,e?.51:.4);
- const eye=P.pos.clone().addScaledVector(forward,e?-44:-24).addScaledVector(right,e?(phone?12:24):(phone?6:11));
- eye.y+=e?14:8;
+ const look=P.pos.clone().lerp(at,.51);
+ const eye=P.pos.clone().addScaledVector(forward,-44).addScaledVector(right,phone?12:24);
+ eye.y+=14;
  if(DUN.on){eye.x=clamp(eye.x,DUN.x0+4,DUN.x1-4);eye.z=clamp(eye.z,DUN.z0+5,DUN.z1-5);eye.y=Math.max(eye.y,dunFloorY(eye.x,eye.z)+5);}
  const prev=cam.quaternion.clone();
  cam.position.lerp(eye,k);cam.lookAt(look);cam.quaternion.slerp(prev,1-k);cam.updateMatrixWorld();
 }
-let arcHeat=0;
+
 
 </script>
 </body>
