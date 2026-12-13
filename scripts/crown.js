@@ -94,8 +94,7 @@ function crownSkill(k){
   });banner('三個小隊、展開！　総員15名・砲3門',1.85);return true;
  }
  if(charKey==='ground'&&k==='boulder'){
-  const at=gpos(from).clone();D.erupt=.56;sfx('roar');crownImpact(at,24,86*K,0xffbc5a,19);
-  crownLater(.49,()=>{D.cast=.52;fxQuake(at,1);crownImpact(at,51,190*K,0xffdf97,11);});return true;
+  launchSand(true,K);return true;
  }
  if(charKey==='maou'&&(k==='thunder'||k==='gbeam')){reignMagic(k==='gbeam',K);return true;}
 
@@ -220,7 +219,7 @@ function crownRender(){
 };}
 {const tick=powerBurrowTick;powerBurrowTick=function(dt){
  const q=POWERS.burrow;tick(dt);if(!q||!D.worm)return;
- if(!POWERS.burrow){D.breach=1.55;surgeTrail({playerWorm:D.g},P.pos,true);sfx('roar');crownImpact(gpos(P.pos),25,81*SPM(),0xffce80,17);return;}
+ if(!POWERS.burrow){launchSand(false,SPM());return;}
  if(q.t>.23&&Math.floor(q.t*12)!==Math.floor((q.t-dt)*12)){
   const a=gpos(P.pos);surgeTrail({playerWorm:D.g},a,false);smoke(a,4,5,1,0xbda07d,4);shock(a,0xe3b574,8);q.swept??=new Set();
   for(const e of powerEnemies(a,12))if(!q.swept.has(e)){q.swept.add(e);hitEnemy(e,83*SPM());}
@@ -253,7 +252,7 @@ Object.assign(CH.ground.mel,{r:19,dmg:128});
 Object.assign(CH.maou.br,{dmg:82,cd:.58,spd:169,splash:10,size:2.5});
 SKDASH['転移']='dash_dodge';SKDASH['潜る']=SKDASH['浮上']='dash_charge';
 crownDescribe('maou','空から紫の魔弾を放つ。転移で間合いを変え、眷属と共に敵陣を焼き払う。',['召喚・魔光線','魔物を6体呼び出し、紫のレーザーで援護する。'],['終焉の魔砲','金色のレーザーを6連射。最後に巨大な紫の光線で敵陣を貫く。']);
-crownDescribe('ground','砂を噴き上げて地中を進む。敵の足元で浮上すると、巨体で周囲を突き上げる。',['地中急襲','敵の真下まで自動で潜行し、一気に跳ね上がる。'],['大砂震','咆哮とともに身を反らし、地面を叩き割る。']);
+crownDescribe('ground','砂を噴き上げて地中を進む。敵の足元で浮上すると、巨体で周囲を突き上げる。',['地中急襲','砂を割って敵の真下から跳ね上がり、着地で周囲を吹き飛ばす。'],['大砂震','巨体ごと空へ跳び、前方に落下。着地で地面を砕き、岩と衝撃波を放つ。']);
 for(const id of ['ground','maou']){
  const c=CH[id],card=document.querySelector('#cards [data-k="'+id+'"]');
  card.querySelector('.tag').textContent=c.tag;
@@ -289,7 +288,7 @@ function reignGuard(q){
 }
 
 function reignClear(){reignDismiss();
- if(D){if(D.reignCast)D.reignCast.on=false;D.reignCast=null;D.brace=0;D.breach=0;}
+ if(D){if(D.worm)D.worm.jump=null;if(D.reignCast)D.reignCast.on=false;D.reignCast=null;D.brace=0;D.breach=0;}
  reign.shot=null;
 }
 function reignHold(t){D.brace=Math.max(t,D.brace||0);P.vel.x=P.vel.z=0;}
@@ -326,7 +325,7 @@ function reignMagic(big,K){
  poseSet(q.e,1);
  if(q.e.poseB?.LeftHand&&q.e.poseB.RightHand)q.playerSource=()=>duelOrigin(q);
  else q.e.poseB=null;
- if(!big)reignSpawn();
+ if(!big)reignSpawn();imperialSeal(q);
  maouDarkCharge1212(q,U);sfx('charge',P.pos,.7);
  P.inv=Math.max(P.inv,U.cast+.32);
 }
@@ -367,6 +366,7 @@ function reignRay(q,gold){
 function reignTick(dt){reignDismiss();
  D.brace=Math.max(0,(D.brace||0)-dt);
  if(D.worm){
+  if(D.worm.jump)advanceSand(dt);
   D.breach=Math.max(0,(D.breach||0)-dt);
   const buried=wormArenaBuried1120(),name=buried?'浮上':'潜る';
   C.dashN=name;if($('tdash').textContent!==name)$('tdash').textContent=name;if($('sk0').dataset.nm!==name)$('sk0').dataset.nm=name;
@@ -485,13 +485,14 @@ function reignCamera(){
 
 
 function reignView(){
+ if(D?.worm?.jump&&state==='play'&&!presentationHold())return sandView(D.worm.jump);
  const q=D?.reignCast,l=crown.leap;
  if(state!=='play'||(!q&&!l)||PAUSED||LVUP||presentationHold())return;
  let k,eye,look;
  if(q){
   const U=q.ult;
   q.pos.copy(P.pos);
-  if(q.e.poseB)duelArms(q,q.e.poseB,U);
+  if(q.e.poseB)duelArms(q,q.e.poseB,U);if(q.seal)placeSeal(q);
   k=rigSm(U.t/.33)*(1-rigSm((U.t-U.cast-(U.second?.92:.58))/.48));
   const v=q.axis,right=new V3(v.z,0,-v.x),narrow=cam.aspect<1;
   look=P.pos.clone().lerp(q.focus,narrow?.29:.36);look.y+=6;
@@ -509,5 +510,234 @@ function reignView(){
  if(DUN.on||CAVE.on||window.CAMOV)return;
  const prev=cam.quaternion.clone();
  cam.position.lerp(eye,k);cam.lookAt(look);cam.quaternion.slerp(prev,1-k);cam.updateMatrixWorld();
+}
+
+
+// Circular spellwork is drawn once, then animated as independent planes in 3D.
+const sealTextures=[];
+function sealLayer(i){
+ if(sealTextures[i])return sealTextures[i];
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
+ const c=canvas.getContext('2d'),pi=Math.PI;c.translate(512,512);
+ c.fillRect(-512,-512,1024,1024);c.strokeStyle='#fff';c.lineWidth=6;c.lineJoin='round';
+ const circle=(r,w)=>{c.beginPath();c.arc(0,0,r,0,2*pi);c.lineWidth=w*1.85;c.stroke();};
+ const path=(p,w)=>{c.beginPath();for(const [x,y] of p)c.lineTo(x,y);c.lineWidth=w*1.85;c.stroke();};
+ if(!i){
+  circle(475,10);circle(452,3);circle(379,7);circle(362,3);
+  for(let j=0;j<48;j++){
+   c.rotate(pi/24);c.save();c.translate(0,-415);
+   path([[-12,16],[0,-20],[12,16],[0,7],[-12,16]],4);
+   if(j%3)path([[-17,-9],[17,-9]],3);
+   else path([[0,-25],[0,22]],4);
+   c.restore();
+   path([[0,469],[0,j%4?484:504]],j%4?3:9);
+  }
+ }else{
+  for(let j=0;j<2;j++){
+   c.rotate(pi/3);path([[0,-351],[304,175],[-304,175],[0,-351]],9);
+  }
+  for(let j=0;j<6;j++){
+   c.rotate(pi/3);c.save();c.translate(0,-286);circle(40,6);circle(26,3);c.restore();
+   path([[0,-233],[32,-181],[0,-134],[-32,-181],[0,-233]],5);
+  }
+  circle(124,7);circle(101,3);
+ }
+ const t=new THREE.CanvasTexture(canvas);t.anisotropy=4;return sealTextures[i]=t;
+}
+function imperialSeal(q){
+ const g=q.seal=new THREE.Group();g.name='imperialSeal';
+ const big=q.ult.second;
+ for(let i=0;i<2;i++)for(const glow of [true,false]){
+  const mat=new THREE.MeshBasicMaterial({alphaMap:sealLayer(i),color:glow?0x9126ff:0xffe6ff,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);
+  m.renderOrder=10+(glow?0:1);m.position.z=i*.18;m.scale.setScalar(glow?1.013:1);
+  g.add(m);
+ }
+ const disk=new THREE.Mesh(new THREE.RingGeometry(.19,.94,96),new THREE.MeshBasicMaterial({color:0x380660,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+ disk.renderOrder=9;g.add(disk);
+ fxAdd(g,q.ult.cast+(big?1.53:1.09),(o,t)=>{
+  if(!q.on||D?.reignCast!==q){o.visible=false;return;}
+  const a=q.ult.t,f=rigSm(a/.26)*(1-rigSm((t-.82)/.18)),fire=q.ult.fired;
+  const gold=big&&!fire;
+  o.scale.setScalar((big?23:17)*(.6+.4*rigSm(a/q.ult.cast))*f*(1+.055*Math.cos(13*a)));
+  for(let i=0;i<4;i++){
+   const m=o.children[i];m.rotation.z=a*(i<2?.54:-.78);
+   m.material.color.setHex(i%2?(gold?0xfff6ba:0xffd9ff):(gold?0xff8500:0xc53aff));
+   m.material.opacity=f*(i%2?.98:.93);
+  }
+  disk.material.opacity=f*.54;disk.material.color.setHex(gold?0x592308:0x350357);
+  placeSeal(q);
+ });
+}
+function placeSeal(q){
+ const origin=q.playerSource(),direction=q.playerAim.clone().sub(origin).normalize();
+ const g=q.seal;g.position.copy(origin).addScaledVector(direction,10);
+ const eye=cam.position.clone().sub(g.position).normalize();
+ if(direction.dot(eye)<0)direction.negate();
+ g.quaternion.setFromUnitVectors(new V3(0,0,1),direction.lerp(eye,.5).normalize());
+}
+// Plates and glowing vents follow the actual deformed surface, including the tail.
+let chitin;
+function forgeWorm(w){
+ if(!chitin){
+  const tooth=new THREE.ConeGeometry(1,1,6,1);tooth.translate(0,.5,0);
+  const a=tooth.attributes.position;
+  for(let i=0;i<a.count;i++)a.setZ(i,a.getZ(i)-a.getY(i)**2*.87);
+  tooth.computeVertexNormals();
+  const shell=new THREE.MeshStandardMaterial({color:0x995438,emissive:0x280d04,roughness:.54,metalness:.32,flatShading:true});
+  const horn=new THREE.MeshStandardMaterial({color:0xffdda2,roughness:.43,metalness:.22,flatShading:true});
+  const lava=new THREE.MeshBasicMaterial({color:0xff7923});
+  chitin={tooth,shell,horn,lava,plate:new THREE.IcosahedronGeometry(1,0),core:new THREE.SphereGeometry(1,16,12),
+   skin:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.63,metalness:.17})};
+ }
+ const c=chitin;
+ w.body.material=c.skin;
+ const color=w.body.geometry.attributes.color,paint=new THREE.Color();
+ for(let i=0;i<w.longitudinal;i++){
+  const t=i/(w.longitudinal-1);
+  w.shellRadius[i]*=1.18+.13*Math.sin(Math.PI*t);
+  for(let j=0;j<w.radial;j++){
+   const a=j/w.radial*2*Math.PI,h=i*w.radial+j;
+   const seam=(t*19+.19*Math.cos(2*a)+1)%1;
+   paint.setHex(seam<.12?0x321b20:seam<.23?0xe9a84c:0xac6037);
+   paint.multiplyScalar(.77+.2*Math.cos(5*a)+.27*Math.sin(seam*3.14));
+   paint.toArray(color.array,h*3);
+  }
+ }
+ color.needsUpdate=true;
+ const rowCount=mobileSmall()?13:18,parts=[];
+ const batch=(name,geo,mat,n)=>{
+  const o=new THREE.InstancedMesh(geo,mat,n);o.name=name;o.frustumCulled=false;
+  o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);w.root.add(o);parts.push(o);return o;
+ };
+ const shell=batch('砂蟲・重甲',c.plate,c.shell,rowCount*3);
+ const spikes=batch('砂蟲・背棘',c.tooth,c.horn,rowCount*3);
+ const vents=batch('砂蟲・灼熱の継ぎ目',c.plate,c.lava,rowCount*2);
+ w.armor={rowCount,shell,spikes,vents,dispose(){for(const m of parts)m.dispose?.();},pose:new THREE.Object3D()};
+ const jaw=new THREE.Group();jaw.name='砂蟲・六本牙';w.head.add(jaw);
+ for(let i=0;i<6;i++){
+  const pivot=new THREE.Group();pivot.rotation.z=i*Math.PI/3+.31;jaw.add(pivot);
+  const tusk=new THREE.Mesh(c.tooth,c.horn);tusk.position.set(0,1.19,-.08);
+  tusk.rotation.x=1.38;tusk.scale.set(.21,1.46,.26);pivot.add(tusk);
+  const scale=new THREE.Mesh(c.plate,c.shell);scale.position.set(0,1.15,-.39);
+  scale.scale.set(.62,.48,1.08);pivot.add(scale);
+  const gem=new THREE.Mesh(c.plate,c.lava);gem.position.set(0,1.54,-.19);gem.scale.set(.14,.10,.53);pivot.add(gem);
+ }
+ const inferno=new THREE.Mesh(c.core,c.lava);inferno.position.z=.07;w.head.add(inferno);
+ w.armor.jaw=jaw;w.armor.inferno=inferno;w.head.scale.setScalar(1.34);
+}
+function poseArmor(w,time,bite,burrow){
+ const {rowCount,shell,spikes,vents,pose,jaw,inferno}=w.armor,p=w.positions,n=w.radial;
+ const v=new V3(),normal=new V3(),z=new V3(),x=new V3(),basis=new THREE.Matrix4();
+ const emit=(mesh,index,offset,sx,sy,sz)=>{
+  pose.position.copy(v).addScaledVector(normal,offset);
+  pose.scale.set(sx,sy,sz);pose.updateMatrix();mesh.setMatrixAt(index,pose.matrix);
+ };
+ for(let i=0;i<rowCount;i++){
+  const t=(i+.85)/(rowCount+1.25),r=w.shellRadius[Math.round(t*(w.longitudinal-1))];
+  for(let j=0;j<3;j++){
+   const a=Math.round(n*(.25+(j-1)*.169));
+   const h=Math.round(t*(w.longitudinal-1))*n+a;
+   v.fromBufferAttribute(p,h);
+   normal.fromBufferAttribute(p,h-a+(a+n/2)%n).sub(v).negate().normalize();
+   z.fromBufferAttribute(p,h-n).sub(v).normalize();
+   x.crossVectors(normal,z).normalize();z.crossVectors(x,normal).normalize();
+   pose.quaternion.setFromRotationMatrix(basis.makeBasis(x,normal,z));
+   emit(shell,i*3+j,-r*.12,r*.63,r*.38,r*1.05);
+   emit(spikes,i*3+j,r*.09,r*.24,r*(j===1?.93:.58),r*.45);
+   if(j!==1)emit(vents,i*2+(j===2?1:0),r*.197,r*.39,r*.09,r*.17);
+  }
+ }
+ for(const o of [shell,spikes,vents])o.instanceMatrix.needsUpdate=true;
+ const k=.23+.12*bite+.04*Math.sin(7*time);
+ inferno.scale.set(k,k,.16);jaw.scale.setScalar(.91+.15*bite+.08*Math.sin(time*4));
+ for(const p of jaw.children)p.children[0].rotation.x=1.7-.34*bite+.15*burrow;
+}
+
+
+function launchSand(big,K){
+ if(D.worm.jump)return;
+ const start=gpos(P.pos),axis=POWER_FWD(),target=powerEnemies(P.pos,85).find(e=>cpos(e).clone().sub(start).dot(axis)>15);
+ const distance=big?(target?clamp(cpos(target).clone().sub(start).dot(axis),35,79):57):23;
+ let end=start.clone();
+ for(const s of [1,.78,.56,.36,.18]){
+  const a=start.clone().addScaledVector(axis,distance*s);
+  if(powerOpen(a.x,a.z,5)){end=gpos(a);break;}
+ }
+ const height=DUN.on?Math.min(14,DUN.h*.4):CAVE.on?23:big?54:38;
+ const q=D.worm.jump={start,end,axis,height,K,big,u:0,t:0,lift:0,lag:.51,duration:big?1.56:1.31,yaw:P.yaw,hit:new Set()};
+ D.erupt=D.breach=0;D.g.visible=true;P.vel.set(0,0,0);P.vy=0;P.inv=Math.max(P.inv,q.duration*1.6);
+ sfx('roar',start,.94);surgeTrail({playerWorm:D.g},start,true);
+ crownImpact(start,big?26:25,(big?93:81)*K,0xffbc58,23);
+ debris(start,26,wormPalette1120,2.2);
+ for(let i=0;i<9;i++){
+  const a=i*2*Math.PI/9,v=new V3(Math.cos(a),0,Math.sin(a));
+  const p=start.clone().addScaledVector(v,6);
+  smoke(p,3,9,1.15,0xbc8952,5);burst(p,5,[0xf8c977,0x975d32],1.65,32,.81);
+ }
+ magicCircle(end,0xf1a539,big?26:18,q.duration);
+}
+function sandCrater(point,big){
+ const g=new THREE.Group();g.name='sandFracture';g.position.copy(point);
+ const r=big?36:24;
+ for(let i=0;i<15;i++){
+  const a=i*Math.PI*2/15,v=new V3(Math.cos(a),0,Math.sin(a)),side=new V3(-v.z,0,v.x);
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:[0xa06b43,0xdb9b56,0x674036][i%3]}));
+  rock.userData={v,d:r*(.45+.4*Math.random()),h:7+Math.random()*18,w:1.3+Math.random()*2.3};
+  g.add(rock);
+  const verts=[];
+  for(let j=0;j<=5;j++){
+   const c=v.clone().multiplyScalar(r*j/5).addScaledVector(side,(Math.random()-.5)*3);
+   c.y=powerGround(point.x+c.x,point.z+c.z)-point.y+.38;
+   for(const sign of [-1,1])verts.push(...c.clone().addScaledVector(side,sign*(1-j/5)*.92).toArray());
+  }
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+  const indices=[];for(let j=0;j<10;j+=2)indices.push(j,j+1,j+2,j+1,j+2,j+3);geo.setIndex(indices);
+  g.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffb232,transparent:true,side:THREE.DoubleSide})));
+ }
+ fxAdd(g,1.68,(o,t)=>{
+  for(const m of o.children){
+   const p=m.userData;
+   if(!p.v){m.material.opacity=1-rigSm((t-.31)/.64);continue;}
+   const u=Math.min(1,t*1.38);m.position.copy(p.v).multiplyScalar(p.d*u);
+   m.position.y=4*p.h*u*(1-u);m.rotation.set(5*u,8*u,p.d);m.scale.setScalar(p.w*(1-rigSm((u-.76)/.24)));
+  }
+ });
+}
+function advanceSand(dt){
+ const q=D.worm.jump;
+ q.t+=dt;q.u=q.t/q.duration;
+ const u=clamp(q.u,0,1);q.lift=4*u*(1-u);
+ P.pos.lerpVectors(q.start,q.end,u);P.pos.y+=C.gOff+q.lift*q.height;
+ P.yaw=P.lastYaw=q.yaw;P.vel.set(0,0,0);P.vy=0;P.onGround=u>=1;
+ D.g.position.copy(P.pos);
+ if(u<1){
+  D.cast=.26;
+  for(const e of powerEnemies(P.pos,13))if(!q.hit.has(e)){q.hit.add(e);hitEnemy(e,139*q.K);}
+  if(q.u>.7&&!q.roared){q.roared=true;sfx('whoosh',P.pos,.8);}
+ }else if(!q.landed){
+  q.landed=true;D.cast=.52;
+  const at=q.end;
+  sandCrater(at,q.big);crownImpact(at,q.big?55:36,(q.big?312:186)*q.K,0xffbd54,22);
+  sfx('boom',at,.92);shake(.9);glowFlash(at,0xffb74f,30,.45);shock(at,0xffefbd,q.big?62:43);
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6,p=at.clone().add(new V3(Math.cos(a)*14,0,Math.sin(a)*14));
+   p.y=powerGround(p.x,p.z);smoke(p,4,11,1.65,0xb78554,7);
+  }
+  treeDamageArea(at,q.big?46:28,180*q.K);
+ }
+ if(q.u>1+q.lag){D.worm.jump=null;D.cast=0;D.erupt=.42;}
+}
+function sandView(q){
+ const u=clamp(q.u,0,1),portrait=cam.aspect<1;
+ const f=q.axis,right=new V3(f.z,0,-f.x),scale=portrait?1.36:1;
+ const base=q.start.clone().lerp(q.end,u);
+ const center=base.clone().addScaledVector(f,-13);
+ center.y+=6+q.height*(.53*q.lift+.35*Math.max(0,4*(q.u-.28)*(1-q.u+.28)));
+ const eye=center.clone().addScaledVector(right,(portrait?45:61)*scale).addScaledVector(f,(portrait?74:39)-u*18);
+ eye.y+=17-25*q.lift;eye.y=Math.max(eye.y,floorAt(eye.x,eye.z)+7,WATER+6);
+ if(DUN.on||CAVE.on)return;
+ const k=rigSm(q.u/.19)*(1-rigSm((q.u-1.22)/.29));
+ const prev=cam.quaternion.clone();cam.position.lerp(eye,k);cam.lookAt(center);cam.quaternion.slerp(prev,1-k);cam.updateMatrixWorld();
 }
 

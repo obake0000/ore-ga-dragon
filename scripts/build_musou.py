@@ -86,6 +86,23 @@ change("function duelForward(S){","function duelForward(S){if(S.playerAim)return
 change("arcFrame();crownRender();","arcFrame();reignView();crownRender();")
 change("const src=key==='captain'&&SCN===1?", "const src=kingdomChapter()&&who==='ME'?(C.portrait||'chara/'+charKey+'.webp'):key==='captain'&&SCN===1?")
 change("const scripted=presentationHold()&&(", "const scripted=presentationHold()&&(kingdomChapter()&&!!TK.cur||")
+change("scale:1.85});worm.surge=true;", "scale:1.85});worm.surge=true;forgeWorm(worm);")
+change("if(SCENE_REPAIR_1119.deathDepth||presentationHold())return;", "if(D?.worm?.jump||D?.reignCast||SCENE_REPAIR_1119.deathDepth||presentationHold())return;")
+change("if(EN.length===0&&!orcWolfBusy()", "if(!D?.worm?.jump&&!D?.reignCast&&EN.length===0&&!orcWolfBusy()")
+change("const y=ridge+Math.max(.12,r*.88)", "let y=ridge+Math.max(.12,r*.88)")
+change("const basePitch=neck*", """let airPitch=0;
+  if(worm.jump){
+   const q=worm.jump,u=q.u-t*q.lag,a=clamp(u,0,1),lift=4*a*(1-a);
+   y+=(lift-q.lift)*q.height/root.scale.x+lift*2.25*t;
+   airPitch=Math.atan2(4*q.height*q.lag*(1-2*a),13.7*length*root.scale.x)*rigSm(lift*4);
+  }
+  const basePitch=airPitch+neck*""")
+change("root.updateMatrixWorld(true);\n return worm;", "if(worm.armor)poseArmor(worm,time,bite,burrow);root.updateMatrixWorld(true);\n return worm;")
+change("if(D?.reignCast||crown.leap", "if(D?.worm?.jump||D?.reignCast||crown.leap")
+change("if(D.wormBuried1120){\n  const safe=", "if(D.worm.jump)return false;\n if(D.wormBuried1120){\n  const safe=")
+change("if(!wormArenaBuried1120())bldBlock(dt);", "if(!wormArenaBuried1120()&&!D.worm?.jump)bldBlock(dt);")
+change("if(!SEA_KING_MOVE.ride&&!wormArenaBuried1120())collide(dt);","if(!SEA_KING_MOVE.ride&&!wormArenaBuried1120()&&!D.worm?.jump)collide(dt);")
+change("if(D.worm)D.worm.body.geometry.dispose();", "if(D.worm){D.worm.body.geometry.dispose();D.worm.armor?.dispose();}")
 pos=s.rindex('</script>')
 s=s[:pos]+combat+s[pos:]
 change('</body>',foot+'</body>');out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(s.encode('utf8'));print(out)
