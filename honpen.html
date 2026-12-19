@@ -1501,7 +1501,7 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13sq'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13sqr'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
 function maouTest1213(){return new URLSearchParams(location.search).get('debug')==='maou';}
 function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent=maouTest1213()?'タップで魔王戦へ　｜　デバッグプレイ':'クリック／タップではじめる';}
@@ -2257,6 +2257,10 @@ function updRig(o,dt){const f=o.rig,me=(typeof D!=='undefined'&&D&&f.g===D.g),pl
     else if(r<0.35){spd=7+up*0.1;amp=f.amp*1.15;}                         // とどまる：はげしく羽ばたく
     else{spd=4.2+r*1.6+up*0.14;amp=f.amp*0.85+Math.min(0.25,up*0.02);}}
   else if(me)spd=5.5;
+  const hero=me&&play&&charKey==='dragon'&&f.g.visible&&!CINE.k&&P.hp>0;
+  const motion=hero?heroFlight1219(f,dt,spd,amp,glide):null;
+  if(motion){spd=motion.rate;amp=motion.amp;}
+  else if(f.flight1219)f.flight1219=null;
   f.ph+=dt*spd;f.tp+=dt*(2.2+Math.min(4,f.v*0.1));f.gl+=(glide-f.gl)*Math.min(1,dt*4);
   // 歩き（骨の動き）：地上にいる割合だけ効かせる。足の速さは進む速さに合わせ、止まれば足も止まる
   {const fs=(me&&play)?0.55+0.45*Math.min(1,Math.hypot(P.vel.x,P.vel.z)/Math.max(C.spd,1)/0.5):1;f.st=(f.st||1)+(fs-(f.st||1))*Math.min(1,dt*3);}const v=(me&&play&&f.wk>0.02)?(storyDragon()&&presentationHold()?f.v:Math.hypot(P.vel.x,P.vel.z)):0;o.act.setEffectiveWeight(f.wk);o.act.timeScale=v<0.6?0:Math.min(3,Math.max(0.7,v/K.stride));f.lp+=dt*(1.5+Math.min(9,v*0.22));
@@ -2275,9 +2279,11 @@ function updRig(o,dt){const f=o.rig,me=(typeof D!=='undefined'&&D&&f.g===D.g),pl
   // 首：弾を出す時に前へ突き出す。ダメージを受けた時は、のけぞる
   if(me&&play){const at=P.atkM>0?Math.sin((1-Math.max(0,P.atkM)/0.22)*Math.PI):0,ht=P.hitM>0?Math.sin(Math.max(0,P.hitM)/0.38*Math.PI):0,a=A.n-ht*0.22;if(a)f.neck.forEach(j=>rigRot(j,a));if(A.h)f.head.forEach(j=>rigRot(j,A.h));
     if(A.dk===0){const i=A.sd>0?0:1,L=dmL(A.m),S=dmS(A.m);rigRot(f.legF[i],-(1.5+1.0*k)*L,A.sd*S*1.1);rigRot(f.legF2[i],-0.7*L,A.sd*S*0.5);}else if(A.c){const i=A.sd>0?0:1,c=A.c;rigRot(f.legF[i],-(1.2+0.8*k)*c);rigRot(f.legF2[i],-0.5*c);}}
+  if(motion)heroBend1219(f,motion,k,A);
   for(const j of f.all)j.out.copy(j.b.quaternion);
   if(me&&f.headB&&D.mouth&&D.mouth.parent){f.headB.updateWorldMatrix(true,false);D.mouth.position.copy(D.mouth.parent.worldToLocal(f.headB.localToWorld(RV.set(0,K.mth||0.09,0))));}
-  f.holder.position.y=-w1*f.h*0.02*k+(K.gy||0)*f.wk;}
+  f.holder.position.y=-w1*f.h*0.02*k+(K.gy||0)*f.wk;
+  if(motion)f.holder.position.y+=motion.heave;}
 // 竜の体の動き（骨の無い模型でも、形の場所ごとに回して動かす）
 //  ・翼：体の中心から横に離れた所を、肩を軸に上下に回す（羽ばたき）
 //  ・尾：うしろの方を左右にふる　・足（アースドラゴン）：腰より下を、対角の2本ずつ前後にふる
@@ -3222,6 +3228,7 @@ const ESHOT=[];
 function eShotOk(pos){const n=performance.now();for(let i=ESHOT.length-1;i>=0;i--)if(n-ESHOT[i].t>450)ESHOT.splice(i,1);
   let c=0;for(const q of PROJ)if(q.from!=='p'&&q.geo!=='arrow')c++;if(c>=10)return false;for(const q of ESHOT)if(q.p.distanceToSquared(pos)<900)return false;ESHOT.push({t:n,p:pos.clone()});return true;}
 function shoot(pos,vel,o){if(o&&o.from!=='p'&&o.geo!=='arrow'&&!o.fairyBossShot&&!o.duelBolt&&state==='play'&&!eShotOk(pos))return;const m=o.ballistaArt?ballistaRigMesh(o):o.geo==='modernBomb'?modernBombMesh():o.rcRain?new THREE.Mesh(RC_RAIN_ART.geometry,RC_RAIN_ART.material):new THREE.Mesh(GEO[o.geo||'fire'],o.mat);m.position.copy(pos);m.scale.setScalar((o.size||1)*(o.ball?0.4:1)*(o.from!=='p'&&o.geo!=='arrow'?0.72:1));if(o.fat){m.scale.x*=o.fat;m.scale.y*=o.fat;}scene.add(m);
+  if(o.heroEmber1219)heroFireTail1219(m,vel);
   if(FXT.ok&&(!o.geo||o.geo==='fire')&&!o.ball&&!(o.from==='p'&&o.mat===MAT.fire)){const fs=new THREE.Sprite(new THREE.SpriteMaterial({map:fxT(0,4),color:(o.col&&o.col[0])||0xffa030,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));fs.scale.set(4.4,4.4,1);fs.material.rotation=rnd(0,6.3);m.add(fs);m.userData.fs=fs;}
   let glow=null;
   if(o.geo==='rideBlade'){const core=new THREE.Mesh(RIDE_BLADE_INSET,RIDE_BLADE_CORE);core.position.y=0.23;m.add(core);}
@@ -6087,7 +6094,7 @@ function animatePlayerSandworm1120(dt, yawRate) {
   burst(at,P.dashT>0?5:2,[0xb39464,0x9c7853,0xc0a079],.65,4.5,.31);
  }
 }
-function setChar(k){k='dragon';P.dvE=P.dvS=0;charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm)D.worm.body.geometry.dispose();}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
+function setChar(k){k='dragon';P.dvE=P.dvS=0;heroWakeReset1219();charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm)D.worm.body.geometry.dispose();}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
   {const [sx,sz]=TER.start;P.pos.set(sx,floorAt(sx,sz)+(C.fly?40:C.gOff),sz);}
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   skUI();$('tdash').textContent=C.dashN;$('enl').textContent=`⚡ 必殺ゲージ（${SPC()}で必殺技）`;}
@@ -6341,7 +6348,7 @@ function shoot1(m,tg,b,sz,sp,dm,snd){
   const d=tg.clone().sub(m).normalize();d.x+=rnd(-0.02,0.02);d.y+=rnd(-0.02,0.02);d.z+=rnd(-0.02,0.02);
   const blade=D.riding==='hero'&&b===C.br,col=blade?RIDE_BLADE_COL:b.col;
   const v=d.multiplyScalar(b.spd).add(P.vel),zap=charKey==='wyvern'&&b.geo==='bolt';
-  shoot(m,v,{from:'p',mat:blade?RIDE_BLADE_EDGE:b.mat,geo:blade?'rideBlade':b.geo,size:sz,r:1.6*sz/b.size,splash:sp,dmg:dm,life,zapFrom:zap?m.clone():null,zapLeft:zap?WYVERN_BOLT_RANGE:0,trail:blade?null:b.col,col});burst(m,2,col,2.5,8,0.25);if(b.geo==='bolt')zapMuzzle(m,v,tg);
+  shoot(m,v,{from:'p',heroEmber1219:charKey==='dragon'&&b===C.br,mat:blade?RIDE_BLADE_EDGE:b.mat,geo:blade?'rideBlade':b.geo,size:sz,r:1.6*sz/b.size,splash:sp,dmg:dm,life,zapFrom:zap?m.clone():null,zapLeft:zap?WYVERN_BOLT_RANGE:0,trail:blade?null:b.col,col});burst(m,2,col,2.5,8,0.25);if(b.geo==='bolt')zapMuzzle(m,v,tg);
   if(snd)sfx(charKey==='wyvern'?'zapb':'fire',null,0.8);}
 /* ---- 必殺技の演出：カットイン・魔法陣・光の柱・竜巻・ドーム・岩のトゲ ---- */
 const ULTL={tkflame:'焼きはらえーっ！',tkcannon:'撃てーっ！ 三連発だ！',tkrush:'ひきつぶせーっ！',bigfire:'判決。丸焼き！',thunder:'天罰だ。女神のツケでな！',quake:'大地よ、はか穴をほれ！',pillars:'天の光よ、悪を討て！',barrage:'全砲門、撃てーっ！',
@@ -8837,6 +8844,7 @@ function breathCone(m,to){if(!BRC.m){const c=document.createElement('canvas');c.
     const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;const geo=new THREE.CylinderGeometry(1,0.16,1,14,1,true);geo.translate(0,0.5,0);BRC.tx=t;
     BRC.m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));BRC.m.frustumCulled=false;scene.add(BRC.m);}
   const o=BRC.m,d=FBD.subVectors(to,m),L=d.length()||1,w=1.0+L*0.045;o.visible=true;BRC.k=3;o.position.copy(m);o.quaternion.setFromUnitVectors(UPV,d.multiplyScalar(1/L));o.scale.set(w*(1+0.12*Math.sin(DUN.t*37)),L,w*(1+0.12*Math.cos(DUN.t*29)));BRC.tx.offset.x=(BRC.tx.offset.x+0.037)%1;o.material.opacity=0.34+0.1*Math.sin(DUN.t*23);if(storyDragon())emberBreath(o);}
+const heroRawCone1219=breathCone;
 // 風の斬り：三日月が回りながら広がる
 function windSlash(c,col){for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.RingGeometry(4.6+i*1.7,5.9+i*1.7,28,1,rnd(0,6.3),2.4),new THREE.MeshBasicMaterial({color:i===1?0xffffff:col,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
     m.position.copy(c);m.lookAt(cam.position);m.rotateZ(rnd(0,6.3));const sp=rnd(6,10)*(i%2?1:-1);fxAdd(m,0.5,(o,k,dt)=>{o.rotateZ(sp*(dt||0.016));o.scale.setScalar(0.75+k*1.2);o.material.opacity=0.9*(1-k*k);});}}
@@ -9111,7 +9119,7 @@ function updDun(dt,rdt){if(storyBanterHold())return;if(!DUN.on)return;DUN.t+=rdt
   if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),ad=aimDir();let b=null,bs=1e9;
     for(const e of EN){if(e.dead)continue;const v=tmp.subVectors(cpos(e),m),d=v.length(),an=v.angleTo(ad);if(d>70||an>0.9)continue;const sc=d*(1+an*1.5);if(sc<bs){bs=sc;b=e;}}
     const to=b?tmp2.copy(cpos(b)):tmp2.copy(m).addScaledVector(ad,30);{const sv=tmp3.subVectors(to,m),L=sv.length()||1,ft=charKey==='wyvern'?2:0;sv.multiplyScalar(1/L);FBV.copy(sv).multiplyScalar(L*1.7);
-      for(let j=0;j<8;j++){const q=Math.random(),q2=q*q;FBP.copy(m).addScaledVector(sv,0.6+L*q2*0.92);flame(FBP,1,1.1+q2*3.6,0.24+q*0.1,FBV,ft,1.5+q*5);}if(ft===0)breathCone(m,to);}
+      for(let j=0;j<(charKey==='dragon'?3:8);j++){const q=Math.random(),q2=q*q;FBP.copy(m).addScaledVector(sv,0.6+L*q2*0.92);flame(FBP,1,1.1+q2*3.6,0.24+q*0.1,FBV,ft,1.5+q*5);}if(ft===0)breathCone(m,to);}
     if(b){if(Math.random()<0.6)burst(to,2,SPARK,2.2,30,0.4);if(Math.random()<0.35)burst(to,1,FIRE,2.6,18,0.6,8);
       if(ROCKY.includes(b.type)){if(Math.random()<0.1)debris(to,1,[0x9a8a72,0x7a7468,0xb0a48a],0.55);if(Math.random()<0.12)glowFlash(to.clone(),0x8ad0ff,9,0.22);}}}
   if(dt>0&&DUN.tor.length&&Math.random()<0.5){const q=DUN.tor[(Math.random()*DUN.tor.length)|0];flame(q.p,1,1.5*(q.k||1),0.5,null,0,0.6);if(Math.random()<0.3)burst(q.p,1,FIRE,1.1,5,1.1,9);}
@@ -10784,7 +10792,7 @@ function frame(now){
     if(state==='play'&&D.dk&&dt>0)dkSquadAttitude(dt);
     updSlash(rdt);
   }
-  updParts(dt);updAirProp(dt);updEmit(dt);updDeb(dt);updMix(dt);updPose();ufoLaserTick(dt);updBow(dt);updSwing(dt);updArmy(dt);updArmyThrust(dt);updOrcAx(dt);updBolts(dt);updShock(dt);updFX(dt);updBld(dt,t);updFall(rdt);updRanks(rdt);updRings(rdt,t);robotStep(dt,t);updCave(dt,rdt);updDun(dt,rdt);updSw(dt,t);
+  updParts(dt);updAirProp(dt);updEmit(dt);updDeb(dt);updMix(dt);updPose();heroWake1219(dt);ufoLaserTick(dt);updBow(dt);updSwing(dt);updArmy(dt);updArmyThrust(dt);updOrcAx(dt);updBolts(dt);updShock(dt);updFX(dt);updBld(dt,t);updFall(rdt);updRanks(rdt);updRings(rdt,t);robotStep(dt,t);updCave(dt,rdt);updDun(dt,rdt);updSw(dt,t);
   const vv=state==='play'?P.vel.length():0;updFeel(rdt,vv,t);
   clouds.forEach((c,i)=>{c.position.x+=dt*(2+i%3);if(c.position.x>1050)c.position.x=-1050;});updTheme(dt,t);
   // カメラ
@@ -27801,6 +27809,157 @@ function solEncounterTick(rdt){
 {const previous=clearWorld;clearWorld=function(){
  solEncounterAbort();return previous.apply(this,arguments);
 };}
+
+
+// 炎の重ね描きを抑える。判定の出発点は従来のまま、見える炎だけ口先に合わせる。
+const HERO_BREATH_1219={until:0,mouth:new V3(),target:new V3(),last:0,cone:false};
+{const base=breathCone;breathCone=function(m,to){
+ if(charKey!=='dragon'||state!=='play')return base.apply(this,arguments);
+ const f=D?.g?.userData.flap;
+ if(f?.headB&&D.g.visible&&!CINE.k)m=f.headB.getWorldPosition(HERO_BREATH_1219.mouth);
+ heroRawCone1219(m,to);
+ const o=BRC.m,L=m.distanceTo(to),now=performance.now()/1000;
+ o.scale.x=o.scale.z=Math.min(2.4,.65+L*.025);
+ o.material.color.setHex(0xffad55);o.material.opacity=.23+.035*Math.sin(now*31);
+ HERO_BREATH_1219.until=now+.12;HERO_BREATH_1219.cone=true;
+ HERO_BREATH_1219.mouth.copy(m);HERO_BREATH_1219.target.copy(to);
+ if(now-HERO_BREATH_1219.last>.065){
+  HERO_BREATH_1219.last=now;
+  const dir=to.clone().sub(m).normalize(),p=m.clone().addScaledVector(dir,1.1);
+  flame(p,1,.85,.16,dir.clone().multiplyScalar(8),0,.3);
+  // 少数の火の粉を口から進行方向へ流す。
+  const q=(now*2.7)%1,tip=m.clone().addScaledVector(dir,L*q);
+  flame(tip,1,.35+q*.5,.2,dir.clone().multiplyScalar(22),0,.8);
+ }
+};}
+{const base=breatheProjectiles;breatheProjectiles=function(tg){
+ const r=base.apply(this,arguments);if(charKey==='dragon'&&state==='play'){
+ const now=performance.now()/1000;HERO_BREATH_1219.until=now+.2;
+ HERO_BREATH_1219.cone=false;
+ }return r;
+};}
+window.HERO_BREATH_1219=HERO_BREATH_1219;
+
+
+// レッドドラゴンの翼・首・尾。重ねる回転も毎フレーム基準姿勢から作る。
+function heroFlight1219(f,dt,rate,amp,glide){
+ const h=f.flight1219||(f.flight1219={rate,amp,t:0,bank:0,turn:0,tail:new Float32Array(6),
+   lift:0,drive:0,flame:0,heave:0,land:0,ground:!!P.onGround});
+ const speed=Math.hypot(P.vel.x,P.vel.z)/Math.max(C.spd,1);
+ const approach=(a,b,w)=>a+(b-a)*(1-Math.exp(-dt*w));
+ h.t+=dt;
+ const thrust=P.dashT>0||P.ringT>0;
+ h.rate=approach(h.rate,Math.min(10,rate),7);
+ h.amp=approach(h.amp,amp,glide?10:6);
+ h.bank=approach(h.bank,clamp(-P.roll*1.6,-1,1),8);
+ h.turn=approach(h.turn,h.bank,7);
+ for(let i=0;i<h.tail.length;i++)h.tail[i]=approach(h.tail[i],i?h.tail[i-1]:h.turn,14);
+ h.lift=approach(h.lift,clamp(P.vel.y/36,-1,1),6);
+ h.drive=approach(h.drive,thrust?1:rigSm((speed-.82)/.60),thrust?14:6);
+ h.flame=approach(h.flame,P.firing||ultT>0||HERO_BREATH_1219.until>performance.now()*.001?1:0,12);
+ if(!h.ground&&P.onGround)h.land=1;
+ h.ground=!!P.onGround;
+ h.land=Math.max(0,h.land-dt*2.8);
+ return h;
+}
+function heroBend1219(f,h,air,A){
+ const still=1-air,breath=Math.sin(h.t*2.45),press=Math.sin(h.land*Math.PI);
+ const beat=wvDn(f.ph-.55,.4),power=air*(1-.85*f.gl);
+ const free=(A.dk>=0||P.melA>0||P.hitM>0||ultT>0||P.spM>0) ? .16 : 1;
+ h.heave=still*(breath*.045-.20*press)+power*(-.12*beat+.035*Math.sin(f.ph*2));
+ for(const wing of f.wings){
+  const j=wing.j,s=wing.sd,inside=s*h.bank;
+  // 旋回の内側は翼を引き、外側は広く残す。羽先は肩より遅れて返る。
+  const sweep=(.24*h.drive+.18*Math.max(0,inside)-.08*h.lift)*air;
+  rigRot(j[0],s*(air*(.12*h.lift-.09*inside)+still*(.036*breath+.14*press)),s*sweep);
+  rigRot(j[2],s*(.10*power*wvDn(f.ph-.42,.4)-.055*air*inside),s*sweep*.45);
+  rigRot(j[3],s*(.13*power*wvDn(f.ph-1.05,.4)+.08*air*inside+.04*still*breath),-s*sweep*.33);
+  rigRot(j[5],s*(.17*power*wvDn(f.ph-1.60,.4)+still*.055*Math.sin(h.t*2.45-.72)));
+ }
+ // 呼吸、着地時の沈み込み、進行方向へ先に向く首。攻撃中は既存のポーズを優先。
+ const pitch=free*(.023*beat*power-.024*breath*still+.066*press-.038*h.lift+.035*h.flame);
+ for(const j of f.neck)rigRot(j,pitch,.067*h.bank*free*(1-.78*h.flame));
+ for(const j of f.head)rigRot(j,-1.45*pitch-.035*h.flame*free,.036*h.bank*free);
+ for(let i=0;i<f.tail.length;i++){
+  const j=f.tail[i];
+  rigRot(j,(.107+.013*i)*h.tail[i]*(1-.42*still));
+  rigTw(j,air*(.042*Math.sin(f.ph-.65*i)*power+.046*h.lift)+still*.023*Math.sin(h.t*2.45-i*.66));
+ }
+ for(const j of f.legH)rigRot(j,air*(.13*h.drive-.07*h.lift+.048*power*beat));
+ for(const j of f.legF2)rigRot(j,air*free*(.13*h.drive+.06*power*wvDn(f.ph-.92,.4)));
+}
+// 風の筋は両翼の実座標から作る。左右を1枚にまとめ、停止・転移・交代時は残さない。
+var HERO_WAKE_1219, HERO_PLUME_1219;
+function heroWakeReset1219(){
+ const q=HERO_WAKE_1219;
+ if(q){q.mesh.visible=false;q.count=0;q.owner=null;}
+}
+function heroRibbonMap1219(fire){
+ const c=document.createElement('canvas');c.width=96;c.height=32;
+ const x=c.getContext('2d'),v=x.createLinearGradient(0,0,0,32);
+ const col=fire?'255,110,15':'255,199,107';
+ for(const [n,a] of [[0,0],[.28,.24],[.46,.86],[.54,.86],[.72,.24],[1,0]])
+  v.addColorStop(n,'rgba('+(a>.8?'255,249,196':col)+','+a+')');
+ x.fillStyle=v;x.fillRect(0,0,96,32);
+ const fade=x.createLinearGradient(0,0,96,0);fade.addColorStop(0,'white');fade.addColorStop(1,'transparent');
+ x.globalCompositeOperation='destination-in';x.fillStyle=fade;x.fillRect(0,0,96,32);
+ return new THREE.CanvasTexture(c);
+}
+function heroFireTail1219(m,vel){
+ if(!HERO_PLUME_1219){
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0,0,1,0,0,0,-6.6,-1,0,0,1,0,0,0,0,-6.6],3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,.5,0,0,0,1,1,.5],2));
+  HERO_PLUME_1219=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:heroRibbonMap1219(true),
+    transparent:true,opacity:.86,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+ }
+ const tail=HERO_PLUME_1219.clone();tail.quaternion.setFromUnitVectors(new V3(0,0,1),vel.clone().normalize());m.add(tail);
+}
+function heroWake1219(dt){
+ const f=D?.g?.userData.flap,h=f?.flight1219,N=22;
+ // 姿勢計算後、炎の根元と光の位置を最終的な頭の位置へ追従させる。
+ if(h&&f.headB&&D.g.visible&&!CINE.k&&state==='play'){
+  const b=HERO_BREATH_1219,lip=f.headB.getWorldPosition(b.mouth);
+  if(CVFX.a?.visible){CVFX.a.position.copy(lip);CVFX.b.position.copy(lip);}
+  if(b.cone&&BRC.m?.visible&&b.until>=performance.now()*.001){
+   const m=BRC.m,d=FBD.subVectors(b.target,lip),length=d.length();
+   if(length>.001){m.position.copy(lip);m.scale.y=length;m.quaternion.setFromUnitVectors(UPV,d.multiplyScalar(1/length));}
+  }
+ }
+ if(!h||charKey!=='dragon'||state!=='play'||!D.g.visible||P.onGround||CINE.k||h.drive<.07||P.hp<=0){
+  heroWakeReset1219();return;
+ }
+ if(dt<=0)return;
+ if(!HERO_WAKE_1219){
+  const geo=new THREE.BufferGeometry(),pos=new THREE.BufferAttribute(new Float32Array(2*N*6),3);
+  const uv=[],idx=[];
+  for(let k=0;k<2;k++)for(let i=0;i<N;i++){
+   const j=2*(k*N+i);uv.push(0,0,0,1);if(i)idx.push(j-2,j-1,j,j,j-1,j+1);
+  }
+  geo.setAttribute('position',pos);geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:heroRibbonMap1219(false),blending:THREE.AdditiveBlending,
+    side:THREE.DoubleSide,transparent:true,depthWrite:false}));
+  mesh.frustumCulled=false;mesh.renderOrder=2;scene.add(mesh);
+  HERO_WAKE_1219={mesh,pos,uv:geo.attributes.uv,count:0,age:new Float32Array(N),p:Array.from({length:2*N},()=>new V3()),last:new V3(),axis:new V3()};
+ }
+ const q=HERO_WAKE_1219;
+ if(q.owner!==f||q.last.distanceToSquared(P.pos)>225||dt>.13)q.count=0;
+ q.last.copy(P.pos);q.owner=f;
+ const count=q.count=Math.min(q.count+1,N),u=q.axis.set(1,0,0).applyQuaternion(D.g.quaternion);
+ for(let i=count-1;i>0;i--)q.age[i]=q.age[i-1]+dt;
+ for(let k=0;k<2;k++){
+  const w=f.wings[k],tip=w.j[w.j.length-1];if(!tip){heroWakeReset1219();return;}
+  const start=N*k;
+  for(let i=count-1;i>0;i--)q.p[start+i].copy(q.p[start+i-1]);
+  tip.b.getWorldPosition(q.p[start]);
+  for(let i=0;i<N;i++){
+   const t=i<count?Math.min(1,q.age[i]/.245):1,width=.22*(1-t),j=2*(start+i),p=q.p[start+Math.min(i,count-1)];
+   q.pos.setXYZ(j,p.x-u.x*width,p.y-u.y*width,p.z-u.z*width);q.pos.setXYZ(j+1,p.x+u.x*width,p.y+u.y*width,p.z+u.z*width);
+   q.uv.setX(j,t);q.uv.setX(j+1,t);
+  }
+ }
+ q.mesh.visible=count>1;q.pos.needsUpdate=q.uv.needsUpdate=true;q.mesh.material.opacity=.78*h.drive;
+}
 
 window.GAME={P,EN,BLD,get storyEncounter(){return solEncounterStatus();},WAVES,STAGES,CH,setChar,startGame,setupStage,hurt,go(){KAMI.i=99;$('storyGo').click();},get stage(){return stage;},get D(){return D;},get MODEL(){return MODEL;},get TER(){return TER;},addEnemy,killAll(){EN.slice().forEach(e=>killEnemy(e));},get state(){return state;},get wave(){return wave;},get charKey(){return charKey;},H:(x,z)=>H(x,z),ST,STACKS,get EASY(){return EASY;}};
 /* MOBILE_RENDER_1117 */
