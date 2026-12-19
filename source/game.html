@@ -1493,7 +1493,7 @@ const MODEL=new Proxy({}, {get(target,id){mobileModelGet(id);return Reflect.get(
 // 自分のキャラだけ別のモデルを使う時の対応（ワイバーン＝緑の方）。読めなかった時は元のモデルにもどる
 const PMODEL={wyvern:'wyvern2',bomber:'p8bomber',slime:'slime2',necromancer:'skelmage'};
 // 3Dモデルの版。モデルを作り直したら数字を変える（古い版がブラウザに残らないように）
-const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13sqr'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
+const ASSET_V='1116aazxb152xy9abcdmvwgystpqcrfxAhBCTYMKAcoDspgfSswBUWCsDNnnLPabbcKLQRSTUVWXYZ0ABCDEFGHIJKLMNOPQRMTNOOUVPWQXRAFTADGPACBVFDRKUIFRDKFGLWFIfPRSFmNCDHYRsFKLUNSWCBRWSAFBMOMGGXVUJFhpyvcLGMTCFsgrbkSjHumHHrSunAwGpuFairynNFjMTEBYSCPGWSchVTNhSPaQICON1117LPIAAR2SeaFMOBILE1117ART2LUNA4GRAPHICS1117_KINGDOM_BARRACKS_1117MUSIC5COLCAM1118COLGUIDE1118RULEART1118FIRSTPLAY1118WYVERNFIX1118Sa140mr1119oku67hp1212rd64eb941fdu902ba588boss389d5c32siege1b8fe601blink098c438dnova84bb6bb7mistb97ce062risec7917e33arc13sqrs'/* ARCHANGEL_ICON_CACHE_1117 *//* ICON_ART_CACHE_1117 */;let LOADED=0,LOADN=0,READY=false;
 function loadStep(){LOADED++;const k=Math.round(LOADED/Math.max(1,LOADN)*100)+'%';const b=$('ldp');if(b)b.style.width=k;const n=$('ldn');if(n)n.textContent=k;}
 function maouTest1213(){return new URLSearchParams(location.search).get('debug')==='maou';}
 function loadDone(){if(READY)return;READY=true;$('title').classList.add('ready');$('press').textContent=maouTest1213()?'タップで魔王戦へ　｜　デバッグプレイ':'クリック／タップではじめる';}
@@ -2220,11 +2220,11 @@ function rigSm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
 // 近接の動きの流れ：0〜0.28 首を引く（マイナス）→ 0.5 で前へ出きる（1）→ もどる
 function rigMel(){const m=1-Math.max(0,P.melA||0)/0.45;return m<0.28?-0.6*Math.sin(m/0.28*1.571):m<0.5?-0.6+1.6*rigSm((m-0.28)/0.22):1-rigSm((m-0.5)/0.5);}
 function rigAtk(f,on,dt){const A=ATK;A.n=A.h=A.w=A.c=0;A.dk=-1;if(!on)return A;
-  if(P.melA>0){P.melA-=dt;const m=1-Math.max(0,P.melA)/0.45,s=rigMel();A.n+=s*0.3;A.h+=s*0.28;A.w-=s*0.5;A.c=m<0.28?0:m<0.5?rigSm((m-0.28)/0.22):1-rigSm((m-0.5)/0.5);A.sd=P.melS||1;if(charKey==='dragon'&&P.dmK>=0){A.dk=P.dmK;A.m=m;if(A.dk===1){A.n+=s*0.55;A.h+=s*0.45;}if(m>=0.3&&!P.dmFx){P.dmFx=1;dmFx(P.dmK,A.sd);}}}
+  if(P.melA>0){P.melA-=dt;const m=1-Math.max(0,P.melA)/0.45,s=rigMel();A.n+=s*0.3;A.h+=s*0.28;A.w-=s*0.5;A.c=m<0.28?0:m<0.5?rigSm((m-0.28)/0.22):1-rigSm((m-0.5)/0.5);A.sd=P.melS||1;if(charKey==='dragon'&&P.dmK>=0){A.dk=P.dmK;A.m=m;if(A.dk===1){A.n=.14*s;A.h=-.082*s;A.w=-.24*s;}else{A.n=.053*s;A.h=-.042*s;A.w=-.21*s;}if(m>=0.3&&!P.dmFx){P.dmFx=1;dmFx(P.dmK,A.sd);}}}
   const uw=ultT>0;if(f.uw&&!uw)P.spM=0.6;f.uw=uw;
   if(uw){const u=Math.sqrt(1-Math.max(0,ultT)/0.45);A.n-=u*0.3;A.h-=u*0.3;A.w+=u*0.6;}
   else if(P.spM>0){P.spM-=dt;const u=Math.sin(Math.max(0,P.spM)/0.6*1.571);A.n+=u*0.3;A.h+=u*0.12;A.w-=u*0.55;}
-  if(P.atkM>0){const m=1-Math.max(0,P.atkM)/0.22,s=m<0.25?-0.5*rigSm(m/0.25):m<0.55?-0.5+1.5*rigSm((m-0.25)/0.3):1-rigSm((m-0.55)/0.45);const wk=charKey==='wyvern'?1.9:1;A.n+=s*0.2*wk;A.h-=Math.max(0,s)*0.14*wk;A.w-=s*0.14*wk;}
+  if(P.atkM>0){const m=1-Math.max(0,P.atkM)/0.22,s=m<0.25?-0.5*rigSm(m/0.25):m<0.55?-0.5+1.5*rigSm((m-0.25)/0.3):1-rigSm((m-0.55)/0.45);const wk=charKey==='wyvern'?1.9:charKey==='dragon'?.52:1;A.n+=s*0.2*wk;A.h-=Math.max(0,s)*0.14*wk;A.w-=s*0.14*wk;}
   return A;}
 function rigRot(j,a,u){if(!j)return;if(a)j.b.quaternion.premultiply(RQ.setFromAxisAngle(j.ax,a));if(u)j.b.quaternion.premultiply(RQ.setFromAxisAngle(j.au,u));}
 function updRig(o,dt){const f=o.rig,me=(typeof D!=='undefined'&&D&&f.g===D.g),play=typeof state!=='undefined'&&state==='play',K=RIGCF;
@@ -2257,7 +2257,7 @@ function updRig(o,dt){const f=o.rig,me=(typeof D!=='undefined'&&D&&f.g===D.g),pl
   f.tail.forEach((j,i)=>rigRot(j,Math.sin(f.tp-i*0.7)*K.tail*(0.6+i*0.25)));
   // 首：弾を出す時に前へ突き出す。ダメージを受けた時は、のけぞる
   if(me&&play){const at=P.atkM>0?Math.sin((1-Math.max(0,P.atkM)/0.22)*Math.PI):0,ht=P.hitM>0?Math.sin(Math.max(0,P.hitM)/0.38*Math.PI):0,a=A.n-ht*0.22;if(a)f.neck.forEach(j=>rigRot(j,a));if(A.h)f.head.forEach(j=>rigRot(j,A.h));
-    if(A.dk===0){const i=A.sd>0?0:1,L=dmL(A.m),S=dmS(A.m);rigRot(f.legF[i],-(1.5+1.0*k)*L,A.sd*S*1.1);rigRot(f.legF2[i],-0.7*L,A.sd*S*0.5);}else if(A.c){const i=A.sd>0?0:1,c=A.c;rigRot(f.legF[i],-(1.2+0.8*k)*c);rigRot(f.legF2[i],-0.5*c);}}
+    if(A.dk===0){const i=A.sd>0?0:1,L=dmL(A.m)*.68,S=dmS(A.m)*.76;rigRot(f.legF[i],-(1.5+1.0*k)*L,A.sd*S*1.1);rigRot(f.legF2[i],-0.7*L,A.sd*S*0.5);}else if(A.c){const i=A.sd>0?0:1,c=A.c;rigRot(f.legF[i],-(1.2+0.8*k)*c);rigRot(f.legF2[i],-0.5*c);}}
   if(motion)heroBend1219(f,motion,k,A);
   for(const j of f.all)j.out.copy(j.b.quaternion);
   if(me&&f.headB&&D.mouth&&D.mouth.parent){f.headB.updateWorldMatrix(true,false);D.mouth.position.copy(D.mouth.parent.worldToLocal(f.headB.localToWorld(RV.set(0,K.mth||0.09,0))));}
@@ -3207,14 +3207,14 @@ const ESHOT=[];
 function eShotOk(pos){const n=performance.now();for(let i=ESHOT.length-1;i>=0;i--)if(n-ESHOT[i].t>450)ESHOT.splice(i,1);
   let c=0;for(const q of PROJ)if(q.from!=='p'&&q.geo!=='arrow')c++;if(c>=10)return false;for(const q of ESHOT)if(q.p.distanceToSquared(pos)<900)return false;ESHOT.push({t:n,p:pos.clone()});return true;}
 function shoot(pos,vel,o){if(o&&o.from!=='p'&&o.geo!=='arrow'&&!o.fairyBossShot&&!o.duelBolt&&state==='play'&&!eShotOk(pos))return;const m=o.ballistaArt?ballistaRigMesh(o):o.geo==='modernBomb'?modernBombMesh():o.rcRain?new THREE.Mesh(RC_RAIN_ART.geometry,RC_RAIN_ART.material):new THREE.Mesh(GEO[o.geo||'fire'],o.mat);m.position.copy(pos);m.scale.setScalar((o.size||1)*(o.ball?0.4:1)*(o.from!=='p'&&o.geo!=='arrow'?0.72:1));if(o.fat){m.scale.x*=o.fat;m.scale.y*=o.fat;}scene.add(m);
-  if(o.heroEmber1219)heroFireTail1219(m,vel);
+  if(o.heroEmber1219)heroOrb1219(m,vel);
   if(FXT.ok&&(!o.geo||o.geo==='fire')&&!o.ball&&!(o.from==='p'&&o.mat===MAT.fire)){const fs=new THREE.Sprite(new THREE.SpriteMaterial({map:fxT(0,4),color:(o.col&&o.col[0])||0xffa030,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));fs.scale.set(4.4,4.4,1);fs.material.rotation=rnd(0,6.3);m.add(fs);m.userData.fs=fs;}
   let glow=null;
   if(o.geo==='rideBlade'){const core=new THREE.Mesh(RIDE_BLADE_INSET,RIDE_BLADE_CORE);core.position.y=0.23;m.add(core);}
   else if(o.geo==='arrow'&&!o.rcRain){m.add(new THREE.Mesh(GEO.ahead,AMAT.head));m.add(new THREE.Mesh(GEO.afeath,o.holyArrow?o.mat:o.from==='p'?AMAT.feath:AMAT.feathR));if(o.holyArrow){m.children[0].material=o.mat;glow=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffed90,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0.6}));glow.scale.set(2.5,2.5,1);m.add(glow);}else o.trail=null;}
   else if(o.geo==='bolt'){m.geometry=ZGEO[(Math.random()*ZGEO.length)|0];m.material=ZMAT;glow=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0x7fc8ff,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0.8}));if(o.from==='p'){glow.scale.set(3.4,3.4,1);m.scale.multiplyScalar(1.3);m.scale.x*=1.7;m.scale.y*=1.7;const st=new THREE.Mesh(ZST,ZSTM);st.position.z=-8;m.add(st);}else glow.scale.set(5,5,1);m.add(glow);}
-  else if(FIREMATS.has(o.mat)&&!o.ball){glow=new THREE.Sprite(new THREE.SpriteMaterial({map:FLT,color:o.mat.color.clone().lerp(new THREE.Color(0xff3000),0.35),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0.6}));glow.scale.set(3,3,1);m.add(glow);}
-  if(o.from==='p'&&storyDragon()&&(o.mat===MAT.fire||o.mat===MAT.big))emberShot(m,vel);
+  else if(!o.heroEmber1219&&FIREMATS.has(o.mat)&&!o.ball){glow=new THREE.Sprite(new THREE.SpriteMaterial({map:FLT,color:o.mat.color.clone().lerp(new THREE.Color(0xff3000),0.35),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0.6}));glow.scale.set(3,3,1);m.add(glow);}
+  if(!o.heroEmber1219&&o.from==='p'&&storyDragon()&&(o.mat===MAT.fire||o.mat===MAT.big))emberShot(m,vel);
   PROJ.push(Object.assign({m,glow,vel:vel.clone(),life:3,grav:0,r:1,splash:0,dmg:5,from:'e',col:FIRE},o));{const q=PROJ[PROJ.length-1];if(q.from!=='p'&&q.geo!=='arrow')q.r*=0.85;if(q.crag)cragInit(q);}}
 /* ---- 投石機の岩（rock_ring.py）：でこぼこの岩。形と色は1回だけ作って使い回す。回りながら飛び、土けむりの尾を引く。落ちた所で土けむり・かけら・衝撃の輪 ---- */
 const CRAG={g:null,m:null,col:[0x6e665a,0x5a5348,0x7e7566,0x494339],dust:[0xe6dcc2,0xd2c4a2,0xf2ead6]};
@@ -3253,7 +3253,7 @@ function updProj(dt){
     if(p.duelBolt||p.geo==='arrow'||p.geo==='beam'||p.geo==='rideBlade'||p.geo==='bolt'||p.geo==='bomberBullet'||p.geo==='orcShell'||p.geo==='modernBomb'||p.geo==='ufoLaser'||p.geo==='armyCannonShot')p.m.lookAt(tmp.copy(pp).add(p.vel));else if(p.crag)cragFly(p,dt);else if(p.geo==='rock')p.m.rotation.x+=dt*6;
     if(p.geo==='bolt'){if(Math.random()<0.5)p.m.geometry=ZGEO[(Math.random()*ZGEO.length)|0];p.glow.material.opacity=0.5+Math.random()*0.5;if(Math.random()<0.35)burst(pp,1,ZAP,p.size*1.6,10,0.18);}
     else if(p.glow){const f=0.85+Math.random()*0.35;p.glow.scale.set(3.4*f,3.4*f,1);p.glow.material.rotation+=dt*5;}
-    if(p.glow&&p.geo!=='bolt'){if(Math.random()<0.55)flame(pp,1,p.size*2.3,0.42,tmp2.copy(p.vel).multiplyScalar(-0.06),p.mat===MAT.dfire?1:p.mat===MAT.bfire?2:0);}
+    if(p.heroEmber1219){p.m.rotation.y+=dt*7;p.m.rotation.x+=dt*3;}else if(p.glow&&p.geo!=='bolt'){if(Math.random()<0.55)flame(pp,1,p.size*2.3,0.42,tmp2.copy(p.vel).multiplyScalar(-0.06),p.mat===MAT.dfire?1:p.mat===MAT.bfire?2:0);}
     else if(p.geo==='rideBlade'){if(Math.random()<0.8)burst(pp,2,RIDE_BLADE_COL,0.75,6,0.16);}
     else if(p.trail&&Math.random()<0.6){burst(pp,1,p.trail,p.size*2.2,3,0.35);if(FXT.ok&&Math.random()<0.6)flame(pp,1,(p.size||1)*2,0.3,null,p.trail===PURP?1:p.trail===BLUE?2:0,2);}if(p.m.userData.fs)p.m.userData.fs.material.rotation+=dt*9;
     if(p.smk&&Math.random()<0.7)smoke(pp,1,1.6,0.9,0x6a6a6a,0.3);if(p.from==='p'&&(p.fxk||(!p.geo&&(p.mat===MAT.fire||p.mat===MAT.big))))fxProj(p,dt);
@@ -3270,7 +3270,7 @@ function updProj(dt){
   }
 }
 function explode(p){const pp=p.m.position;const big=p.splash>10&&!p.tk;if(p.powerBomb){bomberBombImpactFx(p);}else if(p.geo==='armyCannonShot'){armyCannonImpact(p);}else if(p.rcRain){burst(pp,2,p.col,0.86,7,0.26,3.5);}else if(p.dkSmall){burst(pp,p.geo==='arrow'?2:3,p.col,p.geo==='arrow'?0.28:0.5,7,0.18);}else{if(p.tk){burst(pp,16,p.col||FIRE,3.2,22,0.55);smoke(pp,2,3.5,1.6,0x4a4a4a,2.5);sfx('cannon',pp,0.5);}try{fxHit(p);}catch(_){}
-  if(p.glow&&p.geo!=='bolt'){const ft=p.mat===MAT.dfire?1:p.mat===MAT.bfire?2:0;flame(pp,big?34:7,big?9:3.2,big?1.1:0.55,null,ft,big?22:7);burst(pp,big?18:3,SPARK,big?2:1,big?50:18,big?0.9:0.4);if(big)shock(pp,0xffa040,28);}
+  if((p.heroEmber1219||p.glow)&&p.geo!=='bolt'){const ft=p.mat===MAT.dfire?1:p.mat===MAT.bfire?2:0;flame(pp,big?34:7,big?9:3.2,big?1.1:0.55,null,ft,big?22:7);burst(pp,big?18:3,SPARK,big?2:1,big?50:18,big?0.9:0.4);if(big)shock(pp,0xffa040,28);}
   else if(p.geo==='bolt'){burst(pp,6,ZAP,2.6,22,0.3);flame(pp,2,4,0.25,null,2,2);}
   else if(p.crag)cragHit(p);else burst(pp,big?40:p.from==='p'?6:5,p.col,big?7:2.4,big?40:12,big?1.0:0.5);
   if(big){smoke(pp,6,6,2.5,0x3a3a3a,4);sfx(p.ball?'cannon':'boom',pp,p.ball?0.6:1);if(p.from==='p'&&pp.y-floorAt(pp.x,pp.z)<4)addEmit(pp,4,1.2);}
@@ -3289,7 +3289,7 @@ const WYVERN_BOLT_RANGE=110,THUNDER_RANGE=80,DISCHARGE_RANGE=40;
 const SANDWORM_MUSOU_1120=!document.body.classList.contains('honpen');
 const SANDWORM_PORTRAIT_1120='assets/sandworm-1120/portrait.webp';
 const CH={
-  dragon:{name:'レッドドラゴン',em:'🐉',tag:'空を飛ぶ',ds:'空も飛べる、バランス型。炎の息と大火球で、まとめて焼きはらう。',hp:260,spd:50,turn:1.8,fly:true,range:210,
+  dragon:{name:'レッドドラゴン',em:'🐉',tag:'空を飛ぶ',ds:'中距離は口元でためた火球を放つ。近くでは左右の爪で切り裂き、3回目は噛みつく。',hp:260,spd:50,turn:1.8,fly:true,range:210,
     br:{mat:MAT.fire,dmg:38,cd:0.5,spd:170,life:2.2,size:1.1,splash:5,col:FIRE},sp:'bigfire',spN:'大火球',sp2:'flamering',sp2N:'炎の渦',dash:'charge',dashN:'突進',mel:{r:10,dmg:40,cd:0.6,ono:'バシィッ！'},col:[0xc0281c,0xf0b040],s:1.38,o:{},gOff:3.7,stat:[3,3,3]},
   wyvern:{name:'ワイバーン',em:'🦅',tag:'空を飛ぶ・速い',ds:'いちばん速く、よく曲がる。雷の息を連射し、必殺技は近い敵への落雷と、周りへの放電。体力は少なめ。',hp:170,spd:60,turn:2.9,fly:true,range:WYVERN_BOLT_RANGE,
     br:{mat:MAT.zap,geo:'bolt',dmg:31,cd:0.36,spd:260,life:1.4,size:0.9,splash:3,col:ZAP},sp:'thunder',spN:'落雷',sp2:'discharge',sp2N:'放電',dashN:'緊急回避',mel:{r:9,dmg:30,cd:0.45,ono:'ズバッ！'},col:[0x2e8a5a,0xc8e070],s:1.15,o:{wy:1,eye:0xff5050},gOff:3.2,stat:[2,5,3]},
@@ -4351,7 +4351,7 @@ function fxCharge(k){const mouth=(k==='bigfire'||k==='thunder'),col=k==='thunder
 function fxBigGlow(pr){if(!pr)return;pr.g1=fxSp(0xff9a30,5,0.85);pr.g2=fxSp(0xffffff,2.2,0.9);pr.m.add(pr.g1);pr.m.add(pr.g2);}
 // 飛んでいる間のしっぽ（大火球は火と火の粉と少しのけむり。炎の息は火の粉だけ少なめ）
 function fxProj(p,dt){const pp=p.m.position;
-  if(p.fxk==='big'){flame(pp,2,9,0.7,tmp2.copy(p.vel).multiplyScalar(-0.1),0,5);if(Math.random()<0.8)burst(pp,1,[0xffe070,0xffffff,0xff7a10],2,14,0.7);if(Math.random()<0.3)smoke(pp,1,5,1.2,0x2a2a2a,1.5);
+  if(p.fxk==='big'){if(!p.heroEmber1219)flame(pp,2,9,0.7,tmp2.copy(p.vel).multiplyScalar(-0.1),0,5);if(Math.random()<0.8)burst(pp,1,[0xffe070,0xffffff,0xff7a10],2,14,0.7);if(Math.random()<0.3)smoke(pp,1,5,1.2,0x2a2a2a,1.5);
     if(p.g1){p.g1.scale.setScalar(5*(0.9+Math.random()*0.2));p.g1.material.rotation+=dt*3;}}
   else if(Math.random()<0.4)burst(pp,1,[0xffe070,0xffffff],(p.size||1)*0.9,12,0.5);}
 // 焼けあと：黒い丸がしばらく残ってすっと消える（同時に6個まで）
@@ -5666,7 +5666,10 @@ function waveClearDelay(last,major){if(sc1MaouPace())return last?1.8:1.4;
   return last?2.4:major?2.6:1.8;
 }
 function wvWarn(W){const ni=nextCombatWave(wave),nx=W[ni];if(!nx||WV.warn)return;WV.warn=1;wvFx('warn','⚠ 次が来る！','第'+combatWaveNumber(ni)+'波'+(nx.name?'　'+nx.name:''));sfx('charge',null,0.7);sfx('roar',null,0.3);}
-function melee(){if(ufoMech()){ufoBladeStart();return;}if(charKey==='orctank'){orcMelee();return;}if(D&&D.dk){P.melCd=C.mel.cd;return;}if(charKey==='archangel'){archangelMelee();return;}if(charKey==='dragon'&&D&&D.g.userData.flap&&D.g.userData.flap.rig){P.dmN=((P.dmN||0)+1)%3;P.dmK=P.dmN===0?1:0;P.dmFx=0;}else P.dmK=-1;P.melT=0.3;P.melA=0.45;P.melS=-(P.melS||1);P.melCd=C.mel.cd;if(D&&D.human==='hero')mixOnce(D.units[0].m.userData.mix,2);if(D&&D.model)mixOnce(D.body.userData.mix,1.8);const ad=aimDir();ad.y=0;ad.normalize();treeDamageMelee(P.pos,ad,C.mel.r,C.mel.dmg);let n=0,golemImpact=null,golemDist=Infinity;
+function melee(){heroSalvoReset1219();if(ufoMech()){ufoBladeStart();return;}if(charKey==='orctank'){orcMelee();return;}if(D&&D.dk){P.melCd=C.mel.cd;return;}if(charKey==='archangel'){archangelMelee();return;}if(charKey==='dragon'&&D&&D.g.userData.flap&&D.g.userData.flap.rig){P.dmN=((P.dmN||0)+1)%3;P.dmK=P.dmN===0?1:0;P.dmFx=1;}else P.dmK=-1;P.melT=0.3;P.melA=0.45;P.melS=-(P.melS||1);P.melCd=C.mel.cd;if(D&&D.human==='hero')mixOnce(D.units[0].m.userData.mix,2);if(D&&D.model)mixOnce(D.body.userData.mix,1.8);const ad=aimDir();ad.y=0;ad.normalize();if(charKey==='dragon'&&D.g.userData.flap?.rig){
+    heroClawStart1219(ad);return;
+  }
+  treeDamageMelee(P.pos,ad,C.mel.r,C.mel.dmg);let n=0,golemImpact=null,golemDist=Infinity;
   for(const e of EN){if(e.dead)continue;const c=cpos(e),v=tmp.subVectors(c,P.pos);if(Math.abs(v.y)>12+e.r)continue;v.y=0;const d=v.length();if(d>C.mel.r+e.r)continue;if(d>3&&v.normalize().dot(ad)<-0.2)continue;
     if(charKey==='golem'&&d<golemDist){golemDist=d;golemImpact=c.clone();}
     hitEnemy(e,C.mel.dmg);n++;burst(c,6,SPARK,3,14,0.3);}
@@ -6063,7 +6066,7 @@ function animatePlayerSandworm1120(dt, yawRate) {
   burst(at,P.dashT>0?5:2,[0xb39464,0x9c7853,0xc0a079],.65,4.5,.31);
  }
 }
-function setChar(k){P.dvE=P.dvS=0;heroWakeReset1219();charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm)D.worm.body.geometry.dispose();}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
+function setChar(k){heroClearAction1219();P.dvE=P.dvS=0;heroWakeReset1219();charKey=k;C=CH[k];P.sp=C.sp;P.sp2=C.sp2;if(D){scene.remove(D.g);if(D.worm)D.worm.body.geometry.dispose();}if(k==='ground'&&SANDWORM_MUSOU_1120)D=makePlayerSandworm1120();else if(C.human)D=makePlayerHuman(k);else if(C.model)D=makePlayerModel(k);else{D=makeDragon(C.col[0],C.col[1],C.s,C.o);((k==='wyvern'&&attachWy3(D.g,true))||attachModel(D.g,PMODEL[k]||k)||attachModel(D.g,k));}if(k==='orctank'){tankRider(D.g,22,30,-11);D.g.scale.setScalar(0.55);D.inner.position.y=-C.gOff/0.55;}scene.add(D.g);if(typeof updGo==='function')updGo();
   {const [sx,sz]=TER.start;P.pos.set(sx,floorAt(sx,sz)+(C.fly?40:C.gOff),sz);}
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   skUI();$('tdash').textContent=C.dashN;$('enl').textContent=`⚡ 必殺ゲージ（${SPC()}で必殺技）`;}
@@ -6565,7 +6568,7 @@ function meteorize(pr){if(!pr||!MODEL.meteor)return;const mm=cloneModel('meteor'
 function gpos(v){return new V3(v.x,floorAt(v.x,v.z),v.z);}
 function skillA(SK){const SPZ=(1+0.15*(UP.sp||0))*(EASY?1:0.8);{
   if(SK==='bigfire'){const m=mouthPos(),d=(autoTarget()||aimPoint()).sub(m).normalize();magicCircle(m.clone().addScaledVector(d,5),0xff7a20,10,1.2,d.clone());glowFlash(m.clone(),0xffa040,34,0.6);
-    shoot(m,d.multiplyScalar(120),{from:'p',mat:MAT.big,size:2.6,r:3,splash:24*SPZ,dmg:140*SPM(),life:3,trail:FIRE,col:FIRE,fxk:'big'});fxBigGlow(PROJ[PROJ.length-1]);glowFlash(m.clone(),0xffffff,40,0.2);flame(m,10,8,0.6,null,0,14);ono(m.clone().add(new V3(0,6,0)),'ボォォッ！','#ffb040',46);burst(m,14,FIRE,4,20,0.4);shake(0.2);sfx('roar',null,0.6);}
+    shoot(m,d.multiplyScalar(120),{from:'p',heroEmber1219:charKey==='dragon',mat:MAT.big,size:2.6,r:3,splash:24*SPZ,dmg:140*SPM(),life:3,trail:FIRE,col:FIRE,fxk:'big'});fxBigGlow(PROJ[PROJ.length-1]);glowFlash(m.clone(),0xffffff,40,0.2);flame(m,10,8,0.6,null,0,14);ono(m.clone().add(new V3(0,6,0)),'ボォォッ！','#ffb040',46);burst(m,14,FIRE,4,20,0.4);shake(0.2);sfx('roar',null,0.6);}
   else if(SK==='thunder'){const pos=P.pos.clone(),yaw=P.yaw,fx=Math.sin(yaw),fz=Math.cos(yaw),stamp=POWERS.stamp,K=SPM(),ad=aimDir();
     const inReach=c=>{const x=c.x-pos.x,z=c.z-pos.z;return c.distanceToSquared(pos)<=THUNDER_RANGE**2&&(x*fx+z*fz)>=Math.hypot(x,z)*0.5;};
     const list=EN.filter(e=>!e.dead&&!e.rise&&inReach(cpos(e))).map(e=>{const v=tmp.subVectors(cpos(e),pos);return {e,s:v.length()*(1+v.angleTo(ad)*0.6)};}).sort((a,b)=>a.s-b.s).slice(0,6+2*(UP.sp||0));
@@ -8808,12 +8811,35 @@ function wyvDuel(){if(CAVE.on)caveFront();const a=P.yaw,fx=Math.sin(a),fz=Math.c
 // 風をまいて横へよける（自分の弾が近づいた時）
 const FBV=new V3(),FBP=new V3(),FBD=new V3(),BRC={m:null,tx:null,k:0};
 // 炎の筒：口から相手まで、先へ行くほど太くなる光る炎（息を出している間だけ）
-function breathCone(m,to){if(!BRC.m){const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(255,110,30,0)');g.addColorStop(0.3,'rgba(255,130,40,0.5)');g.addColorStop(0.75,'rgba(255,200,80,0.85)');g.addColorStop(1,'rgba(255,255,220,1)');x.fillStyle=g;x.fillRect(0,0,64,256);
+function breathCone(m,to){if(charKey==='dragon')return;if(!BRC.m){const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(255,110,30,0)');g.addColorStop(0.3,'rgba(255,130,40,0.5)');g.addColorStop(0.75,'rgba(255,200,80,0.85)');g.addColorStop(1,'rgba(255,255,220,1)');x.fillStyle=g;x.fillRect(0,0,64,256);
     x.globalCompositeOperation='destination-out';for(let i=0;i<46;i++){x.fillStyle='rgba(0,0,0,'+(0.15+Math.random()*0.35)+')';x.fillRect(Math.random()*64,Math.random()*230,1.5+Math.random()*4,24+Math.random()*70);}
     const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;const geo=new THREE.CylinderGeometry(1,0.16,1,14,1,true);geo.translate(0,0.5,0);BRC.tx=t;
     BRC.m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));BRC.m.frustumCulled=false;scene.add(BRC.m);}
-  const o=BRC.m,d=FBD.subVectors(to,m),L=d.length()||1,w=1.0+L*0.045;o.visible=true;BRC.k=3;o.position.copy(m);o.quaternion.setFromUnitVectors(UPV,d.multiplyScalar(1/L));o.scale.set(w*(1+0.12*Math.sin(DUN.t*37)),L,w*(1+0.12*Math.cos(DUN.t*29)));BRC.tx.offset.x=(BRC.tx.offset.x+0.037)%1;o.material.opacity=0.34+0.1*Math.sin(DUN.t*23);if(storyDragon())emberBreath(o);}
-const heroRawCone1219=breathCone;
+  const o=BRC.m,d=FBD.subVectors(to,m),L=d.length()||1,w=1.0+L*0.045;o.visible=true;BRC.k=3;o.position.copy(m);o.quaternion.setFromUnitVectors(UPV,d.multiplyScalar(1/L));o.scale.set(w*(1+0.12*Math.sin(DUN.t*37)),L,w*(1+0.12*Math.cos(DUN.t*29)));BRC.tx.offset.x=(BRC.tx.offset.x+0.037)%1;o.material.opacity=0.34+0.1*Math.sin(DUN.t*23);}
+
+// 通常火球の予兆。ゲーム時間のみで進め、メニュー中に予約弾を発射しない。
+const HERO_SALVO_1219={charge:0,active:false,target:null,owner:null,stage:null};
+window.HERO_SALVO_1219=HERO_SALVO_1219;
+function heroSalvoReset1219(){const q=HERO_SALVO_1219;q.charge=0;q.active=false;q.target=null;q.owner=null;q.stage=null;}
+function heroSalvoTick1219(dt,tg){
+ const q=HERO_SALVO_1219;
+ if(!formPlaying()||dt<=0)return;
+ if(!P.firing||!tg||CINE.k||P.melT>.17||P.melA>.17||playerAttackBlocked('auto')||
+    (q.active&&(q.owner!==D||q.stage!==stage))){
+  heroSalvoReset1219();P.fireCd=Math.max(0,P.fireCd);return;
+ }
+ const interval=C.br.cd/Math.max(.1,RATE()),wind=Math.min(.21,interval*.42);
+ if(!q.active){
+  if(P.fireCd>wind)return;
+  q.owner=D;q.stage=stage;q.active=true;q.charge=0;q.target=tg.clone();
+  q.elapsed=0;
+ }
+ q.target.copy(tg);q.elapsed+=dt;q.charge=rigSm(q.elapsed/wind);
+ if(q.elapsed+1e-6>=wind&&P.fireCd<=.00001&&!(P.melA>0)&&!(P.melT>0)){
+  const target=q.target;heroSalvoReset1219();
+  P.fireCd=Math.max(0,interval+Math.max(-dt,P.fireCd));breathe(target);
+ }
+}
 // 風の斬り：三日月が回りながら広がる
 function windSlash(c,col){for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.RingGeometry(4.6+i*1.7,5.9+i*1.7,28,1,rnd(0,6.3),2.4),new THREE.MeshBasicMaterial({color:i===1?0xffffff:col,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
     m.position.copy(c);m.lookAt(cam.position);m.rotateZ(rnd(0,6.3));const sp=rnd(6,10)*(i%2?1:-1);fxAdd(m,0.5,(o,k,dt)=>{o.rotateZ(sp*(dt||0.016));o.scale.setScalar(0.75+k*1.2);o.material.opacity=0.9*(1-k*k);});}}
@@ -9085,10 +9111,10 @@ function dunBuild(o){dunClear();const g=new THREE.Group(),cx=o.cx,cz=o.cz,w=o.w,
 function updDun(dt,rdt){if(storyBanterHold())return;if(!DUN.on)return;DUN.t+=rdt;
   for(const q of DUN.tor){const k=1+0.14*Math.sin(DUN.t*9+q.ph)+0.08*Math.sin(DUN.t*23+q.ph*2);q.s.scale.set(14*k*(q.k||1),14*k*(q.k||1),1);}if(DUN.mc)DUN.mc.rotation.z+=rdt*0.25;
   if(state!=='play')return;
-  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),ad=aimDir();let b=null,bs=1e9;
+  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),ad=aimDir();let b=null,bs=1e9;
     for(const e of EN){if(e.dead)continue;const v=tmp.subVectors(cpos(e),m),d=v.length(),an=v.angleTo(ad);if(d>70||an>0.9)continue;const sc=d*(1+an*1.5);if(sc<bs){bs=sc;b=e;}}
     const to=b?tmp2.copy(cpos(b)):tmp2.copy(m).addScaledVector(ad,30);{const sv=tmp3.subVectors(to,m),L=sv.length()||1,ft=charKey==='wyvern'?2:0;sv.multiplyScalar(1/L);FBV.copy(sv).multiplyScalar(L*1.7);
-      for(let j=0;j<(charKey==='dragon'?3:8);j++){const q=Math.random(),q2=q*q;FBP.copy(m).addScaledVector(sv,0.6+L*q2*0.92);flame(FBP,1,1.1+q2*3.6,0.24+q*0.1,FBV,ft,1.5+q*5);}if(ft===0)breathCone(m,to);}
+      for(let j=0;j<8;j++){const q=Math.random(),q2=q*q;FBP.copy(m).addScaledVector(sv,0.6+L*q2*0.92);flame(FBP,1,1.1+q2*3.6,0.24+q*0.1,FBV,ft,1.5+q*5);}if(ft===0)breathCone(m,to);}
     if(b){if(Math.random()<0.6)burst(to,2,SPARK,2.2,30,0.4);if(Math.random()<0.35)burst(to,1,FIRE,2.6,18,0.6,8);
       if(ROCKY.includes(b.type)){if(Math.random()<0.1)debris(to,1,[0x9a8a72,0x7a7468,0xb0a48a],0.55);if(Math.random()<0.12)glowFlash(to.clone(),0x8ad0ff,9,0.22);}}}
   if(dt>0&&DUN.tor.length&&Math.random()<0.5){const q=DUN.tor[(Math.random()*DUN.tor.length)|0];flame(q.p,1,1.5*(q.k||1),0.5,null,0,0.6);if(Math.random()<0.3)burst(q.p,1,FIRE,1.1,5,1.1,9);}
@@ -9140,7 +9166,7 @@ function skIc(b,nm,fb){const u='chara/ic/'+nm+'.webp';b.dataset.ic=nm;b.style.ba
 /* ---- 構え：骨を回して形を作る（1＝ゴーレム：うでを広げてこぶしを前へ／2＝魔王：うでを大きく広げて浮く） ---- */
 function poseSet(e,k){const B={};e.mesh.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});if(!B.LeftArm||!B.LeftForeArm)return;e.pose=k;e.poseB=B;}
 function updPose(){if(MODEL_JAW&&charKey==='dragon'&&D&&D.g){const j=D.g.userData;if(j.jawB===undefined){j.jawB=null;D.g.traverse(o=>{if(o.isBone&&o.name==='jaw')j.jawB=o;});}
-    if(j.jawB){const want=(window.JAWT||(state==='play'&&(P.firing||ultT>0||(P.melT||0)>0)))?1:0;j.jawK=(j.jawK||0)+(want-(j.jawK||0))*0.25;j.jawB.quaternion.setFromAxisAngle(MODEL_JAW.ax,JAWCF.ang*j.jawK*(0.85+0.15*Math.sin(performance.now()/60)));}}
+    if(j.jawB){const want=(window.JAWT||(state==='play'&&(HERO_SALVO_1219.charge>.42||P.atkM>.095||ultT>0||(P.melT||0)>0)))?1:0;j.jawK=(j.jawK||0)+(want-(j.jawK||0))*0.25;j.jawB.quaternion.setFromAxisAngle(MODEL_JAW.ax,JAWCF.ang*j.jawK*(0.85+0.15*Math.sin(performance.now()/60)));}}
   for(const e of EN){if(!e.pose||e.dead)continue;const B=e.poseB,mx=e.mesh.userData.mix,t=e.t||0,sw=Math.sin(t*1.6)*0.08;
     const demonLegs=refHallDemonLegs(e,B);if(storyDragon()&&e===MSF.e&&MSF.ult){duelArms(MSF,B,MSF.ult);continue;}
     if(sc1MaouFighting(e)&&B&&MSF.orders1213?.attack&&!MSF.ult){
@@ -9271,7 +9297,7 @@ function addHell(){const gate=STAGES[stage]?.key==='hellgate',N=64,sg=gate?hellB
   const gy=H(0,-160);
   const bm=new THREE.Mesh(new THREE.CylinderGeometry(6,10,320,16,1,true),new THREE.MeshBasicMaterial({color:0xb060ff,transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));bm.position.set(0,gy+160,-160);scene.add(bm);TERRAIN.push(bm);
   const rg=new THREE.Mesh(new THREE.RingGeometry(12,30,40),new THREE.MeshBasicMaterial({color:0xff4a8a,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));rg.rotation.x=-Math.PI/2;rg.position.set(0,gy+0.8,-160);scene.add(rg);TERRAIN.push(rg);}
-function setupStage(i){if(storyDragon()&&STAGES[i]?.key==='dungeon')i=2;P.dvE=P.dvS=0;P.skLast=-1e9;stage=i;const S=STAGES[i];
+function setupStage(i){heroClearAction1219();if(storyDragon()&&STAGES[i]?.key==='dungeon')i=2;P.dvE=P.dvS=0;P.skLast=-1e9;stage=i;const S=STAGES[i];
   TER=Object.assign({amp:1,ox:0,oz:0,flats:[],dirt:[],grass:0x5c9e3c,hill:0x6e7a3a,rock:0x7a756d,snow:0xf4f6f8,sand:0xd8c690,dirtC:0x9a8a62,water:0x2a70b8,lava:false,trees:480,trunk:0x6b4a2a,leaf:0x2f6e2a,rocks:40,rockC:0x8a857c,start:[0,120]},S.ter);
   if(TER.forest){const o=S.ter||{};if(o.grass===undefined)TER.grass=0x35542c;if(o.hill===undefined)TER.hill=0x3a4a2a;if(o.dirtC===undefined)TER.dirtC=0x5a4a34;TER.leaf=0x1f4426;}
   if(['coralsea','deepsea','seaking'].includes(S.key)){Object.assign(TER,{grass:S.key==='coralsea'?0x6f7780:0x545c66,hill:S.key==='coralsea'?0x626a72:0x4a525c,sand:S.key==='coralsea'?0xa49c8c:0x77726a,dirtC:0x5e5a56,rockC:0x7a7f88,trees:0,rocks:90});}
@@ -10729,11 +10755,11 @@ function frame(now){
     ufoTouchGround(dt);
     P.fireCd-=dt;P.inv-=dt;
     if(TER.lava&&!seaFieldAt(P.pos.x,P.pos.z)&&(P.onGround||P.pos.y<=floorAt(P.pos.x,P.pos.z)+C.gOff+0.5)&&H(P.pos.x,P.pos.z)<WATER){hurt(30*dt,true);if(Math.random()<0.3)burst(P.pos,2,FIRE,3,8,0.4);}
-    P.melCd-=dt;if(P.melT>0)P.melT-=dt;playerAttackAdvance(dt);
+    heroClawTick1219(dt);P.melCd-=dt;if(P.melT>0)P.melT-=dt;playerAttackAdvance(dt);
     if(charKey==='orctank')orcAttackTick(dt);
     if(charKey!=='bomber'&&charKey!=='airship'&&charKey!=='cube'&&P.melCd<=0&&!playerAttackBlocked('melee')&&!(CINE.k===4&&cvOn())&&(maouGiant()||charKey==='slime'||gimmickMeleeTarget()||treeMeleeTarget(P.pos,aimDir(),C.mel.r)||(charKey==='orctank'?(!orcTank()&&!ORCATT.queue.length&&EN.some(e=>orcInReach(e,P.pos,orcDir(),8,0.10,5))):ufoMech()?EN.some(ufoBladeNear):EN.some(e=>{if(e.dead)return false;const c=cpos(e);return Math.hypot(c.x-P.pos.x,c.z-P.pos.z)<C.mel.r+e.r&&Math.abs(c.y-P.pos.y)<12+e.r;}))))melee();
     let tg=autoTarget();if(tg&&CINE.k===4&&cvOn())tg=null;if(tg&&refHallQuiet())tg=null;P.tgt=tg?tg.clone():null;P.firing=!!tg&&!wormArenaBuried1120()&&!playerAttackBlocked('auto');
-    if(P.firing){let k=0;while(P.fireCd<=0&&k<4){P.fireCd+=C.br.cd/RATE();breathe(tg.clone());k++;}}else P.fireCd=Math.max(P.fireCd,0);P.fireCd=Math.max(P.fireCd,charKey==='golem'?0:-C.br.cd);
+    if(charKey==='dragon'){heroSalvoTick1219(dt,tg);}else{heroSalvoReset1219();if(P.firing){let k=0;while(P.fireCd<=0&&k<4){P.fireCd+=C.br.cd/RATE();breathe(tg.clone());k++;}}else P.fireCd=Math.max(P.fireCd,0);}P.fireCd=Math.max(P.fireCd,charKey==='golem'?0:-C.br.cd);
     P.en=Math.min(100,P.en+(EASY?17:6.5)*dt);easyRecover(dt);
     if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;$('combo').style.opacity=0;}}
     updEnemies(dt);updProj(dt);treeTick(dt);updPill(dt);updPets(dt,t);
@@ -12392,7 +12418,7 @@ function msfUltTick(S,dt){const U=S.ult,e=S.e;if(dt<=0)return;U.t+=dt;if(U.lift)
   if(U.t>=U.cast+(U.staged?(U.second?2.86:3.48):1.8)){S.ult=null;e.pose=2;if(U.second&&storyDragon()&&!U.storyReply1212){U.storyReply1212=true;S.blinkPending1213=true;talk([['魔王','今度こそ、跡形も……なぜ立っておる!?'],['ME','見えた。両手で魔力を練って、前へ押し出す。……いい術だ'],['魔王','くっ、ならば次は、見切れぬ速さで仕留める！']]);}}}
 // 炎と魔法のぶつかり合い（竜・ワイバーン・地の竜で、魔王へ火をはいている間）
 function msfClash(S,dt){const e=S.e;let on=false,X=MSV.c;
-  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
+  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
     if(d<70&&d>14&&v.angleTo(aimDir())<0.9){on=true;X.copy(m).addScaledVector(v,clamp(1-(e.r+12)/d,0.4,0.62));
       const h=msfHand(S),hv=MSV.a.subVectors(X,h);if(Math.random()<0.5){MSV.b.copy(h).addScaledVector(hv,Math.random());burst(MSV.b,1,PURP,2.5,7,0.3);}
       S.ks-=dt;if(S.ks<=0){S.ks=0.09;burst(X,2,[0xff8a30,0xe050ff,0xffb060],2.0,26,0.35);}
@@ -12534,7 +12560,7 @@ const FXVIEW={cap:0.30,shk:0.35},fxk=f=>1-(1-f)*(window.FXK===undefined?1:+windo
  const uf=updFX;
  updFX=function(dt){uf.apply(this,arguments);const K=window.FXK===undefined?1:+window.FXK;if(K<=0||state!=='play')return;
   const cp=cam.position,pp=P.pos,L2=(pp.x-cp.x)**2+(pp.y-cp.y)**2+(pp.z-cp.z)**2+1e-3;
-  for(const f of FXL){f.m.traverse(o=>{const mt=o.material;if(!mt||!mt.transparent)return;if(mt.opacity===mt._fxo||o.name==='emberHelix'||o.name==='guardFrost')return;
+  for(const f of FXL){f.m.traverse(o=>{const mt=o.material;if(!mt||!mt.transparent)return;if(mt.opacity===mt._fxo||o.name==='emberHelix'||o.name==='guardFrost'||o.name==='redClaw1219')return;
     let r=6;if(o.isMesh&&o.geometry){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();r=g.boundingSphere.radius*Math.max(Math.abs(o.scale.x),Math.abs(o.scale.y),Math.abs(o.scale.z))*Math.max(Math.abs(f.m.scale.x),1e-3);}
     let k=0.55;if(r>12)k*=0.85;o.getWorldPosition(FXV.w);if(segD2(FXV.w,cp,pp,L2)<r*r*0.36+16)k*=0.5;const dc=FXV.w.distanceTo(cp)-r*0.5;if(dc<60)k*=0.6+0.4*Math.max(0,dc)/60;
     mt.opacity*=1-(1-k)*K;mt._fxo=mt.opacity;});}};
@@ -12553,7 +12579,7 @@ const FXVIEW={cap:0.30,shk:0.35},fxk=f=>1-(1-f)*(window.FXK===undefined?1:+windo
 const CVFX={on:1,k:0,a:null,b:null,jaw:2.2,last:0,p:new V3()};
 function cvfxUpd(){const nw=performance.now(),rdt=Math.min(0.05,Math.max(0,(nw-CVFX.last)/1000));CVFX.last=nw;
   const f=D&&D.g&&D.g.userData.flap,ok=CVFX.on&&state==='play'&&charKey==='dragon'&&f&&f.rig&&f.headB&&D.g.visible;
-  const chg=ok&&(ultT>0||(P.spM||0)>0),want=!ok?0:chg?1:(P.firing&&!PAUSED&&!LVUP)?0.6:0;
+  const chg=ok&&(ultT>0||(P.spM||0)>0),want=!ok?0:chg?1:0;
   CVFX.k+=(want-CVFX.k)*Math.min(1,rdt*(want>CVFX.k?14:7));
   // ほえる口：ためている間と放った直後だけ、下あごを大きく開ける
   if(chg&&MODEL_JAW){const j=D.g.userData;if(j.jawB)j.jawB.quaternion.setFromAxisAngle(MODEL_JAW.ax,JAWCF.ang*CVFX.jaw*(j.jawK||0));}
@@ -12738,7 +12764,7 @@ msfShatter=function(S){const c=new V3(S.cx,S.ay+1,S.az);flashV=0.25;shake(1.0);s
   S.shd2={im:im2,t:0,L:[]};for(let i=0;i<12;i++){const a=i/12*6.283+rnd(-0.3,0.3),r=rnd(4,12);S.shd2.L.push({p:new V3(S.cx+Math.sin(a)*r,S.ay+1.2,S.az+Math.cos(a)*r),v:new V3(Math.sin(a)*rnd(8,20),rnd(12,28),Math.cos(a)*rnd(8,20)+4),e:new THREE.Euler(rnd(0,6),rnd(0,6),rnd(0,6)),w:rnd(2,6),z:rnd(0.9,1.7)});}};
 // 炎と魔法のぶつかり合い：魔王の手から紫の光の帯・小さないなずま・火花・床の岩のかけら（白くとばさない）
 msfClash=function(S,dt){const e=S.e;let on=false,X=MSV.c;
-  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
+  if(!storyDragon()&&dt>0&&P.firing&&(charKey==='wyvern'||charKey==='ground')){const m=mouthPos(),c=cpos(e),v=MSV.d.subVectors(c,m),d=v.length();
     if(d<70&&d>14&&v.angleTo(aimDir())<0.9){on=true;X.copy(m).addScaledVector(v,clamp(1-(e.r+12)/d,0.4,0.62));
       const h=msfHand(S),hv=MSV.a.subVectors(X,h),L=hv.length()||1;if(Math.random()<0.5){MSV.b.copy(h).addScaledVector(hv,Math.random());burst(MSV.b,1,PURP,2.5,7,0.3);}
       S.ks-=dt;if(S.ks<=0){S.ks=0.08;burst(X,3,[0xff8a30,0xe050ff,0xffb060],2.0,28,0.35);}
@@ -12755,7 +12781,7 @@ msfClash=function(S,dt){const e=S.e;let on=false,X=MSV.c;
   S.bm.children[0].material.opacity=0.45*w;S.bm.children[1].material.opacity=0.55*w;};
 // 魔王の弾が、竜の炎の筋・竜の弾に重なった所に、小さな火花といなずま（見た目だけ。弾は消さない）
 function m2Proj(S,dt){if(!(S.ph===1||S.ph===4)||dt<=0)return;const ms=[],ps=[];for(const q of PROJ){if(!q.m||!q.m.parent)continue;if(q.from==='p')ps.push(q);else if(q.geo!=='arrow')ms.push(q);}
-  if(!ms.length)return;let m=null,ad=null;if(P.firing&&(charKey==='dragon'||charKey==='wyvern'||charKey==='ground')){m=mouthPos().clone();ad=aimDir().clone();}
+  if(!ms.length)return;let m=null,ad=null;if(P.firing&&(charKey==='wyvern'||charKey==='ground')){m=mouthPos().clone();ad=aimDir().clone();}
   for(const a of ms){if(a._m2)continue;const ap=a.m.position;
     if(m){MSV.a.subVectors(ap,m);const t=MSV.a.dot(ad);if(t>6&&t<75){MSV.b.copy(m).addScaledVector(ad,t);if(MSV.b.distanceTo(ap)<4.5){a._m2=1;m2Hit(ap.clone());continue;}}}
     for(const b of ps){if(b.m.position.distanceTo(ap)<4+(b.r||1)){a._m2=1;m2Hit(ap.clone());break;}}}}
@@ -23329,6 +23355,7 @@ function dragonBiteHit(q){
  const at=P.pos.clone().addScaledVector(q.dir,q.reach*.67),box=bldAt(at.x,at.z,q.reach*.35);
  if(box.hit&&P.pos.y-C.gOff<box.top&&dragonBiteTarget(q,box.hit.box.clampPoint(P.pos,new V3()),2))hitBld(box.hit,q.damage*.6);
  if(enemies.length||box.hit){
+  if(charKey==='dragon')heroFangMark1219(impact,q.dir);
   const side=new V3(q.dir.z,0,-q.dir.x);
   for(const s of [-1,1]){
    const p=impact.clone().addScaledVector(side,s*1.5);
@@ -23344,7 +23371,7 @@ function dragonBiteClear(){
  if(q.body)q.body.rotation.x=q.bodyPitch;
  DRAGON_BITE.action=null;
 }
-function dragonBiteStart(){
+function dragonBiteStart(){if(charKey==='dragon')heroSalvoReset1219();
  if(DRAGON_BITE.action||!formPlaying()||playerAttackBlocked('melee'))return;
  const dir=POWER_FWD(),body=charKey==='dragonking'?D.body:null;
  if(charKey==='dragon'){P.dmN=0;P.dmK=1;P.dmFx=1;}
@@ -27355,7 +27382,7 @@ function solBreath(q,target,rdt){
  const origin=mouthPos(),delta=target.clone().sub(origin),length=delta.length();
  if(length<.8)return;
  const f=delta.multiplyScalar(1/length),guarded=q.kind==='cave',width=guarded?.49:.72;
- breathCone(origin,target,guarded);q.breath=true;BRC.m.material.opacity=guarded?.54:.67;
+ if(charKey==='dragon')return;breathCone(origin,target,guarded);q.breath=true;BRC.m.material.opacity=guarded?.54:.67;
  BRC.m.scale.x*=width;BRC.m.scale.z*=width;
  q.spout-=rdt;
  if(q.spout>0)return;
@@ -27785,36 +27812,196 @@ function solEncounterTick(rdt){
 
 
 // 炎の重ね描きを抑える。判定の出発点は従来のまま、見える炎だけ口先に合わせる。
-const HERO_BREATH_1219={until:0,mouth:new V3(),target:new V3(),last:0,cone:false};
-{const base=breathCone;breathCone=function(m,to){
- if(charKey!=='dragon'||state!=='play')return base.apply(this,arguments);
- const f=D?.g?.userData.flap;
- if(f?.headB&&D.g.visible&&!CINE.k)m=f.headB.getWorldPosition(HERO_BREATH_1219.mouth);
- heroRawCone1219(m,to);
- const o=BRC.m,L=m.distanceTo(to),now=performance.now()/1000;
- o.scale.x=o.scale.z=Math.min(2.4,.65+L*.025);
- o.material.color.setHex(0xffad55);o.material.opacity=.23+.035*Math.sin(now*31);
- HERO_BREATH_1219.until=now+.12;HERO_BREATH_1219.cone=true;
- HERO_BREATH_1219.mouth.copy(m);HERO_BREATH_1219.target.copy(to);
- if(now-HERO_BREATH_1219.last>.065){
-  HERO_BREATH_1219.last=now;
-  const dir=to.clone().sub(m).normalize(),p=m.clone().addScaledVector(dir,1.1);
-  flame(p,1,.85,.16,dir.clone().multiplyScalar(8),0,.3);
-  // 少数の火の粉を口から進行方向へ流す。
-  const q=(now*2.7)%1,tip=m.clone().addScaledVector(dir,L*q);
-  flame(tip,1,.35+q*.5,.2,dir.clone().multiplyScalar(22),0,.8);
+// 主人公の通常弾。口元の種火と飛ぶ火球は、同じ球面を別の大きさで使う。
+var HERO_ACTION_1219;
+function heroKit1219(){
+ if(HERO_ACTION_1219)return HERO_ACTION_1219;
+ const geo=new THREE.SphereGeometry(1,22,15),lava=new THREE.ShaderMaterial({
+  vertexShader:`varying vec3 pointOnBall;varying vec3 eyeNormal;
+   void main(){pointOnBall=position;eyeNormal=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 pointOnBall;varying vec3 eyeNormal;
+   void main(){
+    vec3 p=pointOnBall;
+    float band=sin(10.*p.y+3.*sin(5.*p.x+2.*p.z)+2.*cos(4.*p.z-p.x));
+    float crack=abs(band+.37*sin(13.*p.z+8.*p.x+2.*p.y));
+    float face=max(0.,normalize(eyeNormal).z);
+    float warm=smoothstep(.06,.94,face);
+    vec3 c=mix(vec3(1.,.17,.012),vec3(1.,.77,.1),warm);
+    c=mix(c,vec3(1.,.99,.81),(1.-smoothstep(.04,.49,crack))*.9);
+    c+=vec3(.1,.25,.38)*pow(face,5.);
+    gl_FragColor=vec4(c,1.);
+   }`
+ });
+ const halo=new THREE.SpriteMaterial({map:GT,color:0xff8025,opacity:.74,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+ const prep=new THREE.Group(),seed=new THREE.Mesh(geo,lava),aura=new THREE.Sprite(halo);
+ prep.name='口元の火球';prep.add(seed,aura);aura.scale.setScalar(4.9);
+ const dots=new THREE.BufferGeometry(),pos=new THREE.BufferAttribute(new Float32Array(36),3);
+ dots.setAttribute('position',pos);
+ const sparks=new THREE.Points(dots,new THREE.PointsMaterial({size:.26,map:GT,color:0xffd870,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ sparks.frustumCulled=false;prep.add(sparks);prep.visible=false;scene.add(prep);
+ return HERO_ACTION_1219={prep,seed,aura,geo,lava,halo,sparks,pos,claw:null};
+}
+function heroClearAction1219(){
+ if(window.HERO_SALVO_1219)heroSalvoReset1219();
+ if(HERO_ACTION_1219){HERO_ACTION_1219.prep.visible=false;HERO_ACTION_1219.claw=null;}
+}
+function heroOrb1219(m,v){
+ const kit=heroKit1219();m.geometry=kit.geo;m.material=kit.lava;
+ const halo=new THREE.Sprite(kit.halo);halo.scale.setScalar(4.15);m.add(halo);
+ m.name='レッドドラゴンの火球';
+}
+function heroChargeView1219(h,f){
+ const s=HERO_SALVO_1219;
+ if(!h||!s.active||s.owner!==D||charKey!=='dragon'||state!=='play'||CINE.k||!D.g.visible||!f.headB){
+  if(HERO_ACTION_1219)HERO_ACTION_1219.prep.visible=false;return;
  }
-};}
-{const base=breatheProjectiles;breatheProjectiles=function(tg){
- const r=base.apply(this,arguments);if(charKey==='dragon'&&state==='play'){
- const now=performance.now()/1000;HERO_BREATH_1219.until=now+.2;
- HERO_BREATH_1219.cone=false;
- }return r;
-};}
-window.HERO_BREATH_1219=HERO_BREATH_1219;
+ const kit=heroKit1219(),c=s.charge,t=h.t;
+ const p=f.headB.getWorldPosition(kit.prep.position);
+ if(s.target){const d=RV.copy(s.target).sub(p);if(d.lengthSq()>.01)p.addScaledVector(d.normalize(),.22+c*.56);}
+ kit.prep.visible=c>.003;kit.seed.rotation.set(2*t,8*t,-3*t);
+ kit.seed.scale.setScalar(.075+c*.72);kit.aura.scale.setScalar(.55+c*3.65);
+ for(let i=0;i<12;i++){
+  const a=i*2.4+5*t,r=(1-c)*(1.28+.6*Math.cos(3*i))+c*.68;
+  kit.pos.setXYZ(i,Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*2+i)*.52*r);
+ }
+ kit.pos.needsUpdate=true;kit.sparks.material.opacity=.95*Math.sin(Math.PI*c);
+}
+// 爪を引く→交差する三本の軌跡→回収。噛みつきは既存の0.24秒の判定を使う。
+function heroClawStart1219(ad){
+ const k=heroKit1219();
+ k.claw={owner:D,stage,t:0,side:P.melS,at:P.pos.clone(),dir:ad.clone(),reach:C.mel.r,damage:C.mel.dmg};
+ sfx('whoosh',P.pos,.34);
+}
+function heroClawTick1219(dt){
+ const q=HERO_ACTION_1219?.claw;if(!q)return;
+ if(q.owner!==D||charKey!=='dragon'||stage!==q.stage||P.hp<=0||state!=='play'||CINE.k||P.melA<=0){
+  HERO_ACTION_1219.claw=null;return;
+ }
+ if(dt<=0||!formPlaying())return;
+ q.t+=dt;
+ if(!q.drawn&&q.t>=.115){q.drawn=true;heroSlashMark1219(q);}
+ if(q.t<.18)return;
+ HERO_ACTION_1219.claw=null;
+ const p=q.at,a=q.dir,damage=q.damage,reach=q.reach;
+ treeDamageMelee(p,a,reach,damage);
+ let n=0;
+ for(const e of EN){
+  if(e.dead)continue;
+  const c=cpos(e),v=tmp.subVectors(c,p);
+  if(Math.abs(v.y)>12+e.r)continue;
+  v.y=0;const dist=v.length();
+  if(dist>reach+e.r||(dist>3&&v.normalize().dot(a)<-.2))continue;
+  hitEnemy(e,damage);n++;burst(c,5,SPARK,1.6,12,.2);
+ }
+ const bt=bldAt(p.x+a.x*4,p.z+a.z*4,reach*.6);
+ if(bt.hit&&p.y-C.gOff<bt.top)hitBld(bt.hit,damage*.6);
+ meleeRock(a);sfx('slash',p,.75);
+ if(n){const point=p.clone().addScaledVector(a,6);point.y+=1.3;
+  glowFlash(point,0xffbc64,2.7,.10);point.y+=1.7;ono(point,C.mel.ono,'#fff',37);shake(.12);}
+}
+function heroSlashMark1219(q){
+ const v=[],rgb=[],ix=[];
+ for(let band=-1;band<=1;band++){
+  for(let i=0;i<=18;i++){
+   const u=i/18,a=(u-.5)*1.92,r=6.3-.4*band,base=v.length/3;
+   const w=.34*Math.sin(u*Math.PI);
+   for(const edge of [-1,1]){
+    v.push(q.side*Math.sin(a)*r,band*.71+q.side*Math.sin(a)*1.9+w*edge,Math.cos(a)*r);
+    rgb.push(1,edge<0?.27:.98,edge<0?.03:.73);
+   }
+   if(i)ix.push(base-2,base-1,base,base,base-1,base+1);
+  }
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));g.setIndex(ix);
+ const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+ m.name="redClaw1219";m.position.copy(q.at).addScaledVector(q.dir,1.7);m.position.y+=.6;
+ const yaw=Math.atan2(q.dir.x,q.dir.z);m.rotation.y=yaw-.65*q.side;m.scale.setScalar(.65);
+ fxAdd(m,.235,(o,k)=>{
+  o.rotation.y=yaw+q.side*(-.65+1.3*rigSm(k*1.6));
+  o.scale.setScalar(.65+.47*rigSm(k*2));o.material.opacity=1-rigSm((k-.38)/.62);
+ });
+}
+function heroFangMark1219(p,d){
+ const g=new THREE.Group();g.position.copy(p);g.rotation.y=Math.atan2(d.x,d.z);
+ for(const side of [-1,1]){
+  const m=new THREE.Mesh(new THREE.RingGeometry(1.26,1.47,18,1,.39,2.36),new THREE.MeshBasicMaterial({color:0xffe3a6,side:THREE.DoubleSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  m.scale.y=side;g.add(m);
+ }
+ fxAdd(g,.17,(o,k)=>{o.scale.setScalar(1+.6*k);o.children.forEach(m=>m.material.opacity=1-k);});
+}
+// 接地直前に足を伸ばし、荷重を受けてから翼を畳む。飛び立つ時は後足で地面を蹴る。
+function heroFootwork1219(f,h,dt){
+ const grounded=!!P.onGround;
+ h.lock=Math.max(0,(h.lock||0)-dt);h.launch=Math.max(0,(h.launch||0)-dt);
+ const groundY=DUN.on?DUN.y+dunSt(P.pos.x,P.pos.z):floorAt(P.pos.x,P.pos.z);
+ const vy=P.vel.y||0,clearance=Math.max(0,P.pos.y-C.gOff-groundY);
+ h.low=1-rigSm(clearance/2.5);
+ const closing=!grounded&&vy<-.8?rigSm(1-clearance/(3.5+Math.min(9,-vy*.22))):0;
+ h.brake=(h.brake||0)+(closing-(h.brake||0))*(1-Math.exp(-dt*16));
+ if(h.ground!==grounded){
+  const landed=grounded,force=landed?clamp(-(h.vy||0)/30,.38,1):.65;
+  if(landed){h.land=1;h.launch=0;h.weight=force;}else{h.land=0;h.launch=.55;f.ph=0;}
+  if(!h.lock&&(landed||vy>1)&&clearance<4&&formPlaying()){
+   h.lock=.34;heroDust1219(force,landed,groundY);
+  }
+ }
+ h.vy=vy;
+}
+function heroDust1219(force,landed,groundY){
+ const p=P.pos.clone();p.y=groundY+.12;
+ const r=landed?3.6:4.5;
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+.26,q=p.clone();q.x+=Math.cos(a)*r*.57;q.z+=Math.sin(a)*r*.57;
+  smoke(q,1,1.25+force,.32+.14*force,0xbc9b77,1.4);
+ }
+ const m=new THREE.Mesh(new THREE.RingGeometry(.89,1,38),new THREE.MeshBasicMaterial({color:0xf5d6a0,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide}));
+ m.position.copy(p);m.rotation.x=-1.571;m.scale.setScalar(1.1);
+ fxAdd(m,.36,(o,k)=>{o.scale.setScalar(1.1+(r+force*2)*(1-(1-k)**2));o.material.opacity=.31*(1-k)**2;});
+ sfx(landed?'step':'flap',p,landed?.24+.16*force:.39);
+}
+function heroPose1219(f,h,A,air){
+ const c=HERO_SALVO_1219.charge,brake=h.brake||0;
+ const u=1-h.launch/.55,reach=Math.sin(Math.PI*rigSm(u*2.7)),kick=Math.sin(Math.PI*rigSm((u-.22)/.78));
+ const down=Math.sin(h.land*Math.PI)*(h.weight||.5);
+ const spring=h.launch>0?Math.sin(Math.PI*u):0;
+ h.heave+=.18*(1-air)-.32*down-.07*reach+.36*kick-.09*c;
+ const low=air*h.low;
+ const target=HERO_SALVO_1219.target;
+ let aimY=0,aimX=0;
+ if(target&&c>0){
+  const x=target.x-P.pos.x,z=target.z-P.pos.z,angle=Math.atan2(x,z)-P.yaw;
+  aimY=clamp(Math.atan2(Math.sin(angle),Math.cos(angle)),-.65,.65)*c;
+  aimX=-clamp(Math.atan2(target.y-P.pos.y-2,Math.hypot(x,z)),-.55,.55)*c;
+ }
+ const claw=A.dk===0,biting=A.dk===1;
+ const wind=claw?Math.sin(Math.PI*rigSm(A.m/.45)):0,cut=claw?Math.sin(Math.PI*rigSm((A.m-.26)/.6)):0;
+ const side=A.sd||1;
+ for(const w of f.wings){
+  const s=w.sd,brace=(claw?s*side*(.19*wind-.17*cut):0);
+  rigRot(w.j[0],s*(brake*.33+.20*down+.38*reach-.30*kick+.11*c+brace),s*(-.27*brake-.26*spring-.08*c));
+  rigRot(w.j[3],s*(.21*brake+.18*down+.24*reach-.17*kick),s*(-.18*brake-.24*spring));
+ }
+ for(const j of f.legF)rigRot(j,-.84*brake+.21*down-.57*spring);
+ for(const j of f.legF2)rigRot(j,.11*brake-.34*down-.22*reach);
+ for(const j of f.legH)rigRot(j,-.65*brake+.20*down-.62*reach-.23*kick);
+ for(const j of f.legH2)rigRot(j,-.22*brake-.36*down+.38*kick);
+ const yaw=claw?side*(-.074*wind+.092*cut):aimY*.14;
+ const pitch=.15*aimX-.064*c+.063*down-.041*brake-.045*spring;
+ for(const j of f.neck)rigRot(j,pitch,yaw);
+ for(const j of f.head)rigRot(j,-pitch*.86+.17*aimX,.15*aimY);
+ for(const j of f.tail){rigRot(j,-yaw*.87);rigTw(j,.052*low);}
+ if(claw){
+  const i=side>0?0:1;
+  rigRot(f.legF[i],.45*wind-.74*cut,side*(.58*wind-.69*cut));
+  rigRot(f.legF2[i],-.63*wind+.38*cut);
+  rigRot(f.legF3[i],.36*wind-.48*cut);
+  rigRot(f.legF[1-i],.24*cut);
+ }
+ if(biting)for(const j of f.legF)rigRot(j,-.31*A.c);
+}
 
 
-// レッドドラゴンの翼・首・尾。重ねる回転も毎フレーム基準姿勢から作る。
+
 function heroFlight1219(f,dt,rate,amp,glide){
  const h=f.flight1219||(f.flight1219={rate,amp,t:0,bank:0,turn:0,tail:new Float32Array(6),
    lift:0,drive:0,flame:0,heave:0,land:0,ground:!!P.onGround});
@@ -27829,8 +28016,8 @@ function heroFlight1219(f,dt,rate,amp,glide){
  for(let i=0;i<h.tail.length;i++)h.tail[i]=approach(h.tail[i],i?h.tail[i-1]:h.turn,14);
  h.lift=approach(h.lift,clamp(P.vel.y/36,-1,1),6);
  h.drive=approach(h.drive,thrust?1:rigSm((speed-.82)/.60),thrust?14:6);
- h.flame=approach(h.flame,P.firing||ultT>0||HERO_BREATH_1219.until>performance.now()*.001?1:0,12);
- if(!h.ground&&P.onGround)h.land=1;
+ h.flame=approach(h.flame,(P.atkM>0||ultT>0)?1:HERO_SALVO_1219.charge,12);
+ heroFootwork1219(f,h,dt);
  h.ground=!!P.onGround;
  h.land=Math.max(0,h.land-dt*2.8);
  return h;
@@ -27839,7 +28026,8 @@ function heroBend1219(f,h,air,A){
  const still=1-air,breath=Math.sin(h.t*2.45),press=Math.sin(h.land*Math.PI);
  const beat=wvDn(f.ph-.55,.4),power=air*(1-.85*f.gl);
  const free=(A.dk>=0||P.melA>0||P.hitM>0||ultT>0||P.spM>0) ? .16 : 1;
- h.heave=still*(breath*.045-.20*press)+power*(-.12*beat+.035*Math.sin(f.ph*2));
+ h.heave=still*(breath*.045-.12*press)+power*(-.12*beat+.035*Math.sin(f.ph*2));
+ heroPose1219(f,h,A,air);
  for(const wing of f.wings){
   const j=wing.j,s=wing.sd,inside=s*h.bank;
   // 旋回の内側は翼を引き、外側は広く残す。羽先は肩より遅れて返る。
@@ -27862,7 +28050,7 @@ function heroBend1219(f,h,air,A){
  for(const j of f.legF2)rigRot(j,air*free*(.13*h.drive+.06*power*wvDn(f.ph-.92,.4)));
 }
 // 風の筋は両翼の実座標から作る。左右を1枚にまとめ、停止・転移・交代時は残さない。
-var HERO_WAKE_1219, HERO_PLUME_1219;
+var HERO_WAKE_1219;
 function heroWakeReset1219(){
  const q=HERO_WAKE_1219;
  if(q){q.mesh.visible=false;q.count=0;q.owner=null;}
@@ -27878,27 +28066,9 @@ function heroRibbonMap1219(fire){
  x.globalCompositeOperation='destination-in';x.fillStyle=fade;x.fillRect(0,0,96,32);
  return new THREE.CanvasTexture(c);
 }
-function heroFireTail1219(m,vel){
- if(!HERO_PLUME_1219){
-  const geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0,0,1,0,0,0,-6.6,-1,0,0,1,0,0,0,0,-6.6],3));
-  geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,.5,0,0,0,1,1,.5],2));
-  HERO_PLUME_1219=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:heroRibbonMap1219(true),
-    transparent:true,opacity:.86,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
- }
- const tail=HERO_PLUME_1219.clone();tail.quaternion.setFromUnitVectors(new V3(0,0,1),vel.clone().normalize());m.add(tail);
-}
 function heroWake1219(dt){
  const f=D?.g?.userData.flap,h=f?.flight1219,N=22;
- // 姿勢計算後、炎の根元と光の位置を最終的な頭の位置へ追従させる。
- if(h&&f.headB&&D.g.visible&&!CINE.k&&state==='play'){
-  const b=HERO_BREATH_1219,lip=f.headB.getWorldPosition(b.mouth);
-  if(CVFX.a?.visible){CVFX.a.position.copy(lip);CVFX.b.position.copy(lip);}
-  if(b.cone&&BRC.m?.visible&&b.until>=performance.now()*.001){
-   const m=BRC.m,d=FBD.subVectors(b.target,lip),length=d.length();
-   if(length>.001){m.position.copy(lip);m.scale.y=length;m.quaternion.setFromUnitVectors(UPV,d.multiplyScalar(1/length));}
-  }
- }
+ heroChargeView1219(h,f);
  if(!h||charKey!=='dragon'||state!=='play'||!D.g.visible||P.onGround||CINE.k||h.drive<.07||P.hp<=0){
   heroWakeReset1219();return;
  }
